@@ -44,3 +44,13 @@ against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen
   (they follow other calendars). The Gujarat state and bank holiday list for 2024-2030 was not checked against the
   official notifications: please check the annual list once and report differences. Bank annual closing (1 April) is
   tagged `holiday` but is a working day in some places.
+
+## API v2 and share cards (workstream G)
+- **Share card wording and look**: please look at a few `/share/ahmedabad/{date}.png` cards (Gujarati and `.en.png`). Check the
+  labels (સૂર્યોદય, સૂર્યાસ્ત, વિક્રમ સંવત), the long festival names that are cut with "…", and whether you want other cities in
+  the default set (ahmedabad, vadodara, surat, rajkot, next 90 days).
+- **Font coverage**: cards use a Gujarati plus Latin subset of Anek Gujarati Bold. A rare conjunct or a character outside it
+  would show as a blank box; tell us if you see one.
+- **WhatsApp preview**: not yet tested on a phone; a direct PNG link should preview inline.
+- **Daily refresh**: `today.json`, `next-festivals.json` and the share-card window move forward only on a deployment, so a daily
+  scheduled deploy has to be set up (workstream H or the owner).

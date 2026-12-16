@@ -1,0 +1,19 @@
+# API changelog and schema policy
+
+## Policy
+- The URL prefix (`/api/v1`) and the `schema` integer in every document are the contract version.
+- **Additive changes** (new optional fields, new endpoints, new files) do not bump `schema`. Clients must ignore unknown fields.
+- **Breaking changes** (removing or renaming a field, changing units or meaning) bump `schema` and ship under a new prefix
+  (`/api/v2`) while `/api/v1` keeps being generated for at least six months.
+- JSON Schemas live in `api-spec/schema/` and are published at `/api/v1/schema/kalachakra-v1.schema.json`; the OpenAPI
+  description is published at `/api/v1/openapi.yaml`. CI validates generator output against them (`cargo test -p gen`).
+
+## 1.1.0 (API v1, schema 1)
+- Added `{city}/today.json`, `{city}/next-festivals.json`, `{city}/{year}/{MM}.json` and `{city}/{year}.min.json` (columnar).
+- Added share cards `/share/{city}/{date}[.en].{png,svg}` for a limited set of cities and dates.
+- Added OpenAPI 3.1 and JSON Schema files; `meta.json` gained `api`, `openapi` and `schema_file`.
+- `/share` gets open CORS like `/api` and `/ics`.
+- No existing field changed.
+
+## 1.0.0
+- `meta.json`, `cities.json`, `festivals.json`, `{city}/{year}.json` and `.ics` feeds.
