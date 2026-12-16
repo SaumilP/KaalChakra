@@ -57,6 +57,46 @@ pub struct DayRecord {
     pub utc_offset: i32,
     /// Ids of the festivals and vrats observed on this day (see `FestivalInfo`).
     pub festivals: Vec<String>,
+    /// `midnight_sun` or `polar_night` when the Sun neither rises nor sets; sunrise, sunset and the limbs
+    /// then use nominal 06:00 and 18:00 local mean solar time and must not be shown as real sunrise or sunset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub polar: Option<String>,
+    /// Eclipses whose greatest phase (as seen here, or globally if not visible) falls on this day.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub eclipses: Vec<EclipseRecord>,
+}
+
+/// A solar or lunar eclipse on a day. Times are wall-clock minutes since the midnight that starts this
+/// day's date, and can be negative (Sutak starting the evening before) or above 1440.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct EclipseRecord {
+    /// `solar` or `lunar`.
+    pub kind: String,
+    /// Global type: `total`, `annular`, `hybrid`, `partial` or `penumbral`.
+    #[serde(rename = "type")]
+    pub typ: String,
+    /// True if any phase can be seen from the city (Sun or Moon above the horizon).
+    pub visible: bool,
+    /// Greatest eclipse (as seen from the city when visible, otherwise globally).
+    pub max: i32,
+    /// First visible contact; visible eclipses only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<i32>,
+    /// Last visible contact; visible eclipses only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub end: Option<i32>,
+    /// What the city sees: `total`, `annular`, `partial` or `penumbral`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub local_type: Option<String>,
+    /// Magnitude at greatest eclipse from the city (umbral for lunar), three decimals.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub magnitude: Option<f64>,
+    /// Share of the Sun's disc covered, solar eclipses only, three decimals.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub obscuration: Option<f64>,
+    /// Start of Sutak (12 hours before a solar and 9 before a lunar eclipse); it ends at `end`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sutak_start: Option<i32>,
 }
 
 /// One calendar year of data for one city.

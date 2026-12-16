@@ -1,7 +1,7 @@
 //! KalaChakra data generator.
 //!
 //! ```text
-//! cargo run --release -p gen -- --out dist --from 2016 --to 2036 [--cities ahmedabad,vadodara]
+//! cargo run --release -p gen -- --out dist --from 2016 --to 2036 [--cities ahmedabad,vadodara] [--ayanamsa lahiri|raman|kp]
 //! ```
 //!
 //! Writes the static API: `api/v1/cities.json`, `api/v1/festivals.json`, `api/v1/meta.json`,
@@ -13,7 +13,7 @@
 //! `--share-days N` (share cards cover `today` and the N-1 days after it, default 90, for a few cities;
 //! see `DEFAULT_SHARE_CITIES`).
 
-use astro::SwissBackend;
+use astro::{Ayanamsa, SwissBackend};
 use calendar_data::{city, City, YearData, CITIES, FIRST_YEAR, LAST_YEAR, SCHEMA_VERSION};
 use festivals::{catalogue, load_rules};
 use gen::{build_year, endpoints, ics, share, utc_offset_minutes, write};
@@ -42,6 +42,7 @@ struct Args {
     today: Option<String>,
     share_cities: Vec<&'static City>,
     share_days: usize,
+    ayanamsa: Ayanamsa,
 }
 
 /// Cities that get share cards by default (a card is about 30 KB, so the set stays small).
@@ -65,6 +66,7 @@ fn parse_args() -> Args {
     let mut today = None;
     let mut share_cities: Option<Vec<&'static City>> = None;
     let mut share_days = DEFAULT_SHARE_DAYS;
+    let mut ayanamsa = Ayanamsa::Lahiri;
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         match a.as_str() {
@@ -92,6 +94,11 @@ fn parse_args() -> Args {
                     .and_then(|v| v.parse().ok())
                     .expect("--share-days needs a count")
             }
+            "--ayanamsa" => {
+                let id = it.next().expect("--ayanamsa needs lahiri, raman or kp");
+                ayanamsa =
+                    Ayanamsa::from_id(&id).unwrap_or_else(|| panic!("unknown ayanamsa {id}"));
+            }
             other => panic!("unknown argument {other}"),
         }
     }
@@ -103,6 +110,7 @@ fn parse_args() -> Args {
         today,
         share_cities: share_cities.unwrap_or_else(|| city_list(&DEFAULT_SHARE_CITIES.join(","))),
         share_days,
+        ayanamsa,
     }
 }
 
@@ -111,7 +119,7 @@ const ICS_FIRST_YEAR: i32 = 2024;
 
 fn main() {
     let args = parse_args();
-    let eph = SwissBackend::new().expect("ephemeris");
+    let eph = SwissBackend::with_ayanamsa(args.ayanamsa).expect("ephemeris");
     let rules = load_rules().expect("festival rules");
     let info = catalogue(&rules);
     let api = args.out.join("api/v1");
@@ -128,7 +136,7 @@ fn main() {
         api.join("meta.json"),
         serde_json::to_vec(&serde_json::json!({
             "schema": SCHEMA_VERSION, "first_year": args.from, "last_year": args.to,
-            "ayanamsa": "lahiri", "month_system": "amanta", "ephemeris": "swiss-ephemeris (moshier)",
+            "ayanamsa": args.ayanamsa.id(), "month_system": "amanta", "ephemeris": "swiss-ephemeris (moshier)",
             "api": "v1", "openapi": "openapi.yaml", "schema_file": "schema/kalachakra-v1.schema.json",
         }))
         .unwrap(),

@@ -1,9 +1,9 @@
 //! KalaChakra data generator library: builds year data, festival resolution and `.ics` feeds.
 
+use astro::eclipse::{Eclipse, EclipseKind};
 use astro::{calendar_date, julian_day, GeoLocation, SwissBackend};
 use calendar_data::{
-    minutes_since_local_midnight as minutes, City, DayRecord, FestivalInfo, LimbRecord, YearData,
-    SCHEMA_VERSION,
+    City, DayRecord, EclipseRecord, FestivalInfo, LimbRecord, YearData, SCHEMA_VERSION,
 };
 use festivals::{resolve, DayContext, Rule};
 use panchang::{day_panchang, DayPanchang};
@@ -29,6 +29,26 @@ pub fn utc_offset_minutes(c: &City, y: i32, m: u32, d: u32) -> i32 {
     off.local_minus_utc() / 60
 }
 
+/// UTC offset in minutes at an exact instant (JD, UT). Used so limb times on a daylight-saving switch day
+/// are shown in the wall-clock time in force at that moment, not at noon.
+pub fn utc_offset_at(c: &City, jd_ut: f64) -> i32 {
+    use chrono::{DateTime, Offset, TimeZone};
+    let tz: chrono_tz::Tz = c.tz.parse().expect("valid IANA zone");
+    let secs = ((jd_ut - 2440587.5) * 86400.0).round() as i64;
+    let utc = DateTime::from_timestamp(secs, 0).expect("representable instant");
+    tz.offset_from_utc_datetime(&utc.naive_utc())
+        .fix()
+        .local_minus_utc()
+        / 60
+}
+
+/// Wall-clock minutes since 00:00 of the civil date whose naive midnight is `date_jd` (a plain calendar JD),
+/// using the offset in force at the instant itself.
+pub fn wall_minutes(c: &City, jd_ut: f64, date_jd: f64) -> i32 {
+    let off = utc_offset_at(c, jd_ut) as f64;
+    ((jd_ut + off / 1440.0 - date_jd) * 1440.0).round() as i32
+}
+
 /// The city's location with the UTC offset valid on the given civil date.
 pub fn location(c: &City, offset_minutes: i32) -> GeoLocation {
     GeoLocation {
@@ -39,17 +59,20 @@ pub fn location(c: &City, offset_minutes: i32) -> GeoLocation {
     }
 }
 
-pub fn limb(l: panchang::Limb, midnight: f64) -> LimbRecord {
+pub fn limb(c: &City, l: panchang::Limb, date_jd: f64) -> LimbRecord {
     LimbRecord {
         index: l.index,
-        ends: minutes(l.ends, midnight),
+        ends: wall_minutes(c, l.ends, date_jd),
     }
 }
 
 pub struct Computed {
     date: (i32, u32, u32),
     offset: i32,
+    /// Local midnight using the noon offset (for festival rules).
     midnight: f64,
+    /// Naive calendar JD of the date at 00:00, the zero of wall-clock minutes.
+    date_jd: f64,
     p: DayPanchang,
 }
 
@@ -71,6 +94,7 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
             date: (y, m, d),
             offset,
             midnight: julian_day(y, m, d as f64) - offset as f64 / 1440.0,
+            date_jd: julian_day(y, m, d as f64),
             p,
         });
     }
@@ -87,6 +111,12 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
         .collect();
     let fest = resolve(eph, rules, &ctx).expect("festival resolution");
 
+    // Eclipses, bucketed by the civil date of their greatest phase.
+    let loc0 = location(c, utc_offset_minutes(c, year, 1, 1));
+    let jd_lo = first - MARGIN_BEFORE as f64 - 2.0;
+    let jd_hi = last + 3.0;
+    let eclipses = eph.eclipses(jd_lo, jd_hi, &loc0).expect("eclipse search");
+
     let records = days
         .iter()
         .zip(fest)
@@ -98,15 +128,15 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
             DayRecord {
                 date: format!("{:04}-{:02}-{:02}", d.date.0, d.date.1, d.date.2),
                 weekday: p.weekday,
-                sunrise: minutes(p.sunrise, d.midnight),
-                sunset: minutes(p.sunset, d.midnight),
-                next_sunrise: minutes(p.next_sunrise, d.midnight),
-                moonrise: p.moonrise.map(|t| minutes(t, d.midnight)),
-                moonset: p.moonset.map(|t| minutes(t, d.midnight)),
-                tithi: limb(p.tithi, d.midnight),
-                nakshatra: limb(p.nakshatra, d.midnight),
-                yoga: limb(p.yoga, d.midnight),
-                karana: limb(p.karana, d.midnight),
+                sunrise: wall_minutes(c, p.sunrise, d.date_jd),
+                sunset: wall_minutes(c, p.sunset, d.date_jd),
+                next_sunrise: wall_minutes(c, p.next_sunrise, d.date_jd),
+                moonrise: p.moonrise.map(|t| wall_minutes(c, t, d.date_jd)),
+                moonset: p.moonset.map(|t| wall_minutes(c, t, d.date_jd)),
+                tithi: limb(c, p.tithi, d.date_jd),
+                nakshatra: limb(c, p.nakshatra, d.date_jd),
+                yoga: limb(c, p.yoga, d.date_jd),
+                karana: limb(c, p.karana, d.date_jd),
                 month: cal.month.number,
                 adhik: cal.month.adhik,
                 paksha: (cal.paksha == panchang::calendar::Paksha::Krishna) as u8,
@@ -115,6 +145,8 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
                 shaka: cal.shaka,
                 utc_offset: d.offset,
                 festivals,
+                polar: p.polar.map(|k| k.id().to_string()),
+                eclipses: eclipse_records(c, &eclipses, d.date_jd),
             }
         })
         .collect();
@@ -125,6 +157,51 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
         tz: c.tz.to_string(),
         days: records,
     }
+}
+
+/// Eclipse records for the civil date whose naive midnight is `date_jd`.
+fn eclipse_records(c: &City, all: &[Eclipse], date_jd: f64) -> Vec<EclipseRecord> {
+    let day_of = |t: f64| {
+        let off = utc_offset_at(c, t) as f64 / 1440.0;
+        (t + off - date_jd).floor() == 0.0
+    };
+    let round3 = |x: f64| (x * 1000.0).round() / 1000.0;
+    let kind = |k: EclipseKind| match k {
+        EclipseKind::Solar => "solar",
+        EclipseKind::Lunar => "lunar",
+    };
+    all.iter()
+        .filter_map(|e| {
+            let wm = |t: f64| wall_minutes(c, t, date_jd);
+            match e.local {
+                Some(l) if day_of(l.max) => Some(EclipseRecord {
+                    kind: kind(e.kind).into(),
+                    typ: e.typ.id().into(),
+                    visible: true,
+                    max: wm(l.max),
+                    start: Some(wm(l.start)),
+                    end: Some(wm(l.end)),
+                    local_type: Some(l.kind.id().into()),
+                    magnitude: Some(round3(l.magnitude)),
+                    obscuration: (e.kind == EclipseKind::Solar).then(|| round3(l.obscuration)),
+                    sutak_start: l.sutak_start.map(wm),
+                }),
+                None if day_of(e.greatest) => Some(EclipseRecord {
+                    kind: kind(e.kind).into(),
+                    typ: e.typ.id().into(),
+                    visible: false,
+                    max: wm(e.greatest),
+                    start: None,
+                    end: None,
+                    local_type: None,
+                    magnitude: None,
+                    obscuration: None,
+                    sutak_start: None,
+                }),
+                _ => None,
+            }
+        })
+        .collect()
 }
 
 pub fn write(path: PathBuf, contents: impl AsRef<[u8]>) {

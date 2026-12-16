@@ -1,7 +1,10 @@
 //! Astronomy layer for KalaChakra: Julian days, geographic locations and the `Ephemeris` trait,
 //! with a Swiss Ephemeris backend (pure-Rust port, Moshier theory, no data files).
 //!
-//! All longitudes returned by [`Ephemeris`] are sidereal (Lahiri/Chitrapaksha ayanamsa) in degrees.
+//! All longitudes returned by [`Ephemeris`] are sidereal in degrees. The ayanamsa defaults to
+//! Lahiri (Chitrapaksha); see [`Ayanamsa`] for the alternatives.
+
+pub mod eclipse;
 
 use swisseph::flags::{CalcFlags, RiseSetFlags};
 use swisseph::types::SiderealMode;
@@ -90,19 +93,79 @@ pub trait Ephemeris {
     fn moonset(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
 }
 
-/// Swiss Ephemeris backend (Moshier theory, sidereal Lahiri).
+/// Sidereal zodiac offset (ayanamsa) used for all longitudes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Ayanamsa {
+    /// Lahiri / Chitrapaksha, the Indian government standard and the default everywhere.
+    #[default]
+    Lahiri,
+    /// B. V. Raman's ayanamsa (about 1.4 degrees less than Lahiri).
+    Raman,
+    /// Krishnamurti (KP) ayanamsa, within a few arc-minutes of Lahiri.
+    Krishnamurti,
+}
+
+impl Ayanamsa {
+    /// Every supported ayanamsa.
+    pub const ALL: [Ayanamsa; 3] = [Ayanamsa::Lahiri, Ayanamsa::Raman, Ayanamsa::Krishnamurti];
+
+    /// Stable lowercase id used in the API and on the command line.
+    pub fn id(self) -> &'static str {
+        match self {
+            Ayanamsa::Lahiri => "lahiri",
+            Ayanamsa::Raman => "raman",
+            Ayanamsa::Krishnamurti => "kp",
+        }
+    }
+
+    /// Parse an id from [`Ayanamsa::id`] (case-insensitive; `krishnamurti` is accepted for `kp`).
+    pub fn from_id(id: &str) -> Option<Self> {
+        match id.to_ascii_lowercase().as_str() {
+            "lahiri" => Some(Ayanamsa::Lahiri),
+            "raman" => Some(Ayanamsa::Raman),
+            "kp" | "krishnamurti" => Some(Ayanamsa::Krishnamurti),
+            _ => None,
+        }
+    }
+
+    fn mode(self) -> SiderealMode {
+        match self {
+            Ayanamsa::Lahiri => SiderealMode::Lahiri,
+            Ayanamsa::Raman => SiderealMode::Raman,
+            Ayanamsa::Krishnamurti => SiderealMode::Krishnamurti,
+        }
+    }
+}
+
+/// Swiss Ephemeris backend (Moshier theory, sidereal; Lahiri unless another [`Ayanamsa`] is chosen).
 pub struct SwissBackend {
     eph: Swe,
+    ayanamsa: Ayanamsa,
 }
 
 impl SwissBackend {
-    /// Create the backend. Needs no data files.
+    /// Create the backend with the Lahiri ayanamsa. Needs no data files.
     pub fn new() -> Result<Self, Error> {
+        Self::with_ayanamsa(Ayanamsa::Lahiri)
+    }
+
+    /// Create the backend with a chosen ayanamsa.
+    pub fn with_ayanamsa(ayanamsa: Ayanamsa) -> Result<Self, Error> {
         let mut config = EphemerisConfig::default();
-        // Fills the Lahiri reference epoch and offset from the library's table.
-        config.set_sidereal_mode(SiderealMode::Lahiri as i32, 0.0, 0.0);
+        // Fills the reference epoch and offset from the library's table.
+        config.set_sidereal_mode(ayanamsa.mode() as i32, 0.0, 0.0);
         let eph = Swe::new(config).map_err(|e| Error::Backend(e.to_string()))?;
-        Ok(Self { eph })
+        Ok(Self { eph, ayanamsa })
+    }
+
+    /// The ayanamsa in use.
+    pub fn ayanamsa(&self) -> Ayanamsa {
+        self.ayanamsa
+    }
+
+    /// The underlying Swiss Ephemeris handle (for modules in this crate).
+    pub(crate) fn swe(&self) -> &Swe {
+        &self.eph
     }
 
     fn rise_set(
@@ -182,6 +245,26 @@ mod tests {
         let b = SwissBackend::new().unwrap();
         let (sun, _) = b.sun_moon(2451545.0).unwrap();
         assert!((sun - 256.5).abs() < 0.2, "sun = {sun}");
+    }
+
+    #[test]
+    fn ayanamsa_options_differ_as_published() {
+        // Raman is about 1.4 degrees below Lahiri, KP within a few arc-minutes (Lahiri 23.86 at J2000).
+        let get = |a| {
+            let b = SwissBackend::with_ayanamsa(a).unwrap();
+            b.sun_moon(2451545.0).unwrap().0
+        };
+        let (l, r, k) = (
+            get(Ayanamsa::Lahiri),
+            get(Ayanamsa::Raman),
+            get(Ayanamsa::Krishnamurti),
+        );
+        assert!((r - l - 1.4).abs() < 0.1, "raman - lahiri = {}", r - l);
+        assert!((k - l).abs() < 0.1, "kp - lahiri = {}", k - l);
+        assert_eq!(Ayanamsa::from_id("KP"), Some(Ayanamsa::Krishnamurti));
+        for a in Ayanamsa::ALL {
+            assert_eq!(Ayanamsa::from_id(a.id()), Some(a));
+        }
     }
 
     #[test]

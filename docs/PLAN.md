@@ -30,8 +30,8 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | ID | Workstream | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | A | [UI v2: modern design system and views](workstreams/ws-a-ui-v2.md) | 1 | none (B adds footer links later) | Not started |
-| B | [Legal, help and about pages plus SEO](workstreams/ws-b-pages-seo.md) | 1 | A for the footer slot (add links additively) | Not started |
-| C | [Engine accuracy, eclipses and ayanamsa options](workstreams/ws-c-engine-accuracy.md) | 1 | none | Not started |
+| B | [Legal, help and about pages plus SEO](workstreams/ws-b-pages-seo.md) | 1 | A for the footer slot (add links additively) | Done: PR #16 |
+| C | [Engine accuracy, eclipses and ayanamsa options](workstreams/ws-c-engine-accuracy.md) | 1 | none | PR open: Bhadra, Vaishnava Ekadashi, eclipses/Sutak, ayanamsa, DST, 6-city oracle |
 | D | [Festival and observance data coverage](workstreams/ws-d-festival-data.md) | 1 | C for new engine features (Bhadra, Smarta/Vaishnava) | In PR: +25 rules, descriptions, sect tags, Ekadashi month fix; date audit pending family |
 | E | [More languages and fonts](workstreams/ws-e-languages.md) | 2 | A (string keys stable), F (regional month names) | Not started |
 | F | [Regional calendar systems](workstreams/ws-f-regional-calendars.md) | 2 | C merged (shares panchang internals) | Not started |
