@@ -236,9 +236,17 @@ fn main() {
             .cloned()
             .collect();
         for tradition in ["all", "hindu", "gujarati", "jain", "vrat", "holiday"] {
+            let feed = ics(c, tradition, &years, &info);
+            // `{tradition}-alarm.ics`: the same events with a 07:00 reminder on the day (static hosting
+            // cannot take an `?alarm=` parameter, so the variant is its own file).
+            write(
+                args.out
+                    .join(format!("ics/{}/{}-alarm.ics", c.id, tradition)),
+                reminders::ics::add_alarms(&feed, reminders::ics::Trigger::AfterStart(420)),
+            );
             write(
                 args.out.join(format!("ics/{}/{}.ics", c.id, tradition)),
-                ics(c, tradition, &years, &info),
+                feed,
             );
         }
     }

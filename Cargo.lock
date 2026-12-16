@@ -773,6 +773,7 @@ dependencies = [
  "jsonschema",
  "panchang",
  "png",
+ "reminders",
  "resvg",
  "serde_json",
 ]

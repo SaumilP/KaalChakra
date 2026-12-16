@@ -93,7 +93,7 @@ Vrats appear in `festivals` only when enabled in `vrats`; other festivals follow
 
 The `.ics` generator (crate `gen`, owned by workstream G) writes all-day events. `reminders::ics::add_alarms(feed, trigger)` adds one `VALARM` to
 each event that has none and is idempotent. `Trigger::AfterStart(420)` fires at 07:00 that day, `Trigger::BeforeStart(300)` at 19:00 the evening before.
-The generator does not call it yet; G can offer an `?alarm=` option on the feeds or the apps can post-process the downloaded feed.
+The generator writes a `{tradition}-alarm.ics` twin of every feed with `Trigger::AfterStart(420)` (07:00); static hosting cannot take an `?alarm=` parameter, so it is a separate file.
 
 ## Not verified / owner items
 

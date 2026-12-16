@@ -8,6 +8,9 @@
 - JSON Schemas live in `api-spec/schema/` and are published at `/api/v1/schema/kalachakra-v1.schema.json`; the OpenAPI
   description is published at `/api/v1/openapi.yaml`. CI validates generator output against them (`cargo test -p gen`).
 
+## 1.2.0
+- Added `/ics/{city}/{tradition}-alarm.ics` (same events with a 07:00 `VALARM`).
+
 ## 1.1.0 (API v1, schema 1)
 - Added `{city}/today.json`, `{city}/next-festivals.json`, `{city}/{year}/{MM}.json` and `{city}/{year}.min.json` (columnar).
 - Added share cards `/share/{city}/{date}[.en].{png,svg}` for a limited set of cities and dates.
