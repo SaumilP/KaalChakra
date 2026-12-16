@@ -626,7 +626,7 @@ h1,h2,h3{text-wrap:balance}
 .intro-sub{margin:0;max-width:34em;color:var(--muted)}
 .intro-cta{display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-2)}
 .intro-art{display:grid;place-items:center;min-width:0}
-@media (min-width:900px){.wheel{width:min(100%,400px)}.intro{padding-bottom:0}}
+
 .wheel{width:min(100%,440px);height:auto;overflow:visible}
 .w-ring{fill:none;stroke:var(--accent);stroke-opacity:.6;stroke-width:1.3}
 .w-div{stroke:var(--accent);stroke-opacity:.5;stroke-width:1}
@@ -643,17 +643,30 @@ h1,h2,h3{text-wrap:balance}
 /* ambient life (slow, transform/opacity only, paused off screen, removed by reduced motion) */
 .w-glow{transform-box:fill-box;transform-origin:center;animation:breathe 9s ease-in-out infinite alternate}
 .w-spin,.w-spin-r{transform-box:view-box;transform-origin:50% 50%}
-.w-spin{animation:spin 220s linear infinite}
-.w-spin-r{animation:spin 320s linear infinite reverse}
-.w-rays{transform-box:view-box;transform-origin:50% 50%;animation:ray-pulse 5s ease-in-out infinite alternate}
+.w-spin{animation:spin 60s linear infinite}
+.w-spin-r{animation:spin 90s linear infinite reverse}
+.w-rays{transform-box:view-box;transform-origin:50% 50%;animation:ray-pulse 12s ease-in-out infinite alternate}
+.w-sunhalo{fill:#F5A623;fill-opacity:.3;transform-box:fill-box;transform-origin:center;animation:sun-glow 12s ease-in-out infinite alternate}
 .w-orn{animation:twinkle 5s ease-in-out infinite}
 .w-orn:nth-of-type(3n){animation-delay:-1.7s}.w-orn:nth-of-type(3n+1){animation-delay:-3.3s}
 .w-halo{fill:#F4C77A;fill-opacity:.35;transform-box:fill-box;transform-origin:center;animation:breathe 4s ease-in-out infinite alternate}
 .intro-art.paused *{animation-play-state:paused!important}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes ray-pulse{from{transform:scale(.97);opacity:.8}to{transform:scale(1.05);opacity:1}}
+@keyframes ray-pulse{from{transform:scale(1) rotate(0deg)}to{transform:scale(1.04) rotate(8deg)}}
+@keyframes sun-glow{from{transform:scale(1);opacity:.5}to{transform:scale(1.25);opacity:1}}
 @keyframes wheel-in{from{transform:rotate(-26deg) scale(.92)}to{transform:none}}
 @keyframes sun-in{from{transform:scale(.72)}to{transform:none}}
+/* the band as a full background: warm sky gradient, the wheel large and bleeding off the top right */
+:root{--intro-bg:linear-gradient(120deg,#fffdf9 0%,#fdf2e3 55%,#f9dec0 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--intro-bg:linear-gradient(120deg,#1A2230 0%,#241F2C 55%,#3A2A28 100%)}}
+:root[data-theme=dark]{--intro-bg:linear-gradient(120deg,#1A2230 0%,#241F2C 55%,#3A2A28 100%)}
+.intro{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-lg);padding:var(--s-5);margin-top:var(--s-3);background:var(--intro-bg);box-shadow:var(--edge),var(--shadow-1)}
+@media (min-width:900px){
+  .intro{grid-template-columns:1fr;min-height:540px;align-content:center;padding:var(--s-6) var(--s-6)}
+  .intro-text{position:relative;z-index:1;max-width:46%}
+  .intro-art{position:absolute;right:-7%;top:-13%;width:min(58%,800px);z-index:0;pointer-events:none}
+  .intro-art .wheel{width:100%;max-width:none}
+}
 /* night: the same band after dark, with a large Moon in the middle and stars */
 .intro.night{background:radial-gradient(90% 120% at 80% 30%,#24385C,#0F1829 70%);border-radius:var(--r-lg);padding:var(--s-5);margin-top:var(--s-3);box-shadow:var(--shadow-2)}
 .intro.night .eyebrow{color:#F0B27A}
@@ -664,7 +677,6 @@ h1,h2,h3{text-wrap:balance}
 .w-star:nth-of-type(3n){animation-delay:-1.4s}.w-star:nth-of-type(3n+1){animation-delay:-2.9s}
 .w-night-moon .w-halo{fill:#9DB3CF;fill-opacity:.22}
 .intro.night .wm-dark{fill:#33405C}
-@media (min-width:900px){.intro{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-top:var(--s-5)}}
 
 .quad{display:grid;gap:var(--s-3);grid-template-columns:1fr}
 @media (min-width:700px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
