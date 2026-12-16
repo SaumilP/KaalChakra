@@ -159,6 +159,11 @@ fn App() -> impl IntoView {
         async move { fetch::<YearData>(format!("/api/v1/{c}/{y}.json")).await }
     });
 
+    let today_data = LocalResource::new(move || {
+        let c = city_id.get();
+        async move { fetch::<YearData>(format!("/api/v1/{c}/{ty}.json")).await }
+    });
+
     let shift_month = move |delta: i32| {
         let idx = year.get_untracked() * 12 + month.get_untracked() as i32 - 1 + delta;
         let (y, m) = (idx.div_euclid(12), idx.rem_euclid(12) as u32 + 1);
@@ -228,6 +233,19 @@ fn App() -> impl IntoView {
                 </button>
             </div>
         </header>
+
+        {
+            let today_iso = today_iso.clone();
+            move || {
+                let yd = today_data.get()?.ok()?;
+                let day = yd.days.into_iter().find(|d| d.date == today_iso)?;
+                let cat: HashMap<String, FestivalInfo> = match catalogue.get() {
+                    Some(Ok(v)) => v.into_iter().map(|f| (f.id.clone(), f)).collect(),
+                    _ => HashMap::new(),
+                };
+                Some(hero(day, cat, lang, filters, selected))
+            }
+        }
 
         <nav class="bar">
             <div class="tabs" role="tablist">
@@ -310,6 +328,51 @@ fn App() -> impl IntoView {
     }
 }
 
+fn hero(
+    d: DayRecord,
+    cat: HashMap<String, FestivalInfo>,
+    lang: RwSignal<Lang>,
+    filters: RwSignal<Filters>,
+    selected: RwSignal<Option<String>>,
+) -> impl IntoView {
+    let l = lang.get();
+    let f = filters.get();
+    let date = d.date.clone();
+    let chips: Vec<_> = d
+        .festivals
+        .iter()
+        .filter_map(|id| cat.get(id))
+        .filter(|x| f.shows(x))
+        .map(|x| view! { <span class=chip_class(x)>{fest_name(x, l)}</span> })
+        .collect();
+    let line = format!(
+        "{} {} {} · {} {}",
+        i18n::month(l, d.month, d.adhik),
+        i18n::paksha(l, d.paksha == 0),
+        i18n::number(l, d.tithi_in_paksha as i64),
+        i18n::nakshatra(l, d.nakshatra.index),
+        ui(l, "nakshatra")
+    );
+    view! {
+        <button class="hero" on:click=move |_| selected.set(Some(date.clone()))>
+            <span class="hero-num">{i18n::number(l, day_of(&d.date) as i64)}</span>
+            <span class="hero-body">
+                <span class="hero-top">
+                    {i18n::weekday(l, d.weekday)} " · " {i18n::gregorian_month(l, month_of(&d.date))}
+                </span>
+                <span class="hero-tithi">
+                    {i18n::tithi(l, d.tithi.index)} " " {i18n::paksha(l, d.paksha == 0)}
+                </span>
+                <span class="hero-line">{line}</span>
+                <span class="hero-sun">
+                    "☀ " {i18n::clock(l, d.sunrise)} "  ·  🌇 " {i18n::clock(l, d.sunset)}
+                </span>
+                <span class="chips row-chips">{chips}</span>
+            </span>
+        </button>
+    }
+}
+
 fn month_grid(
     days: Vec<DayRecord>,
     cat: HashMap<String, FestivalInfo>,
@@ -337,6 +400,7 @@ fn month_grid(
                 .filter(|x| f.shows(x))
                 .map(|x| view! { <span class=chip_class(x)>{fest_name(x, l)}</span> })
                 .collect();
+            let has_fest = !chips.is_empty();
             let moon = match d.tithi_in_paksha {
                 15 if d.paksha == 0 => "○",
                 15 => "●",
@@ -356,6 +420,7 @@ fn month_grid(
             view! {
                 <button
                     class="cell"
+                    class:has-fest=has_fest
                     class:sun=d.weekday == 0
                     class:today=is_today
                     class:sel=move || selected.get().as_deref() == Some(is_sel.as_str())

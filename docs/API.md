@@ -24,3 +24,11 @@ curl https://<your-site>/api/v1/ahmedabad/2026.json | jq '.days[0]'
 Subscribe in Google or Apple Calendar with `https://<your-site>/ics/ahmedabad/all.ics`.
 
 Cities are Indian only for now (fixed IST). Diaspora cities with daylight saving are planned.
+
+## Security headers
+
+`vercel.json` sets a strict CSP (no third-party origins, `object-src 'none'`, `frame-ancestors 'none'`),
+HSTS, `nosniff`, `Referrer-Policy: no-referrer`, a locked-down Permissions-Policy and COOP. `/api` and `/ics`
+add open CORS and `Cross-Origin-Resource-Policy: cross-origin`. `script-src` keeps `'unsafe-inline'` only because
+trunk injects an inline module loader with hashed file names; the app renders no user-supplied HTML and
+`connect-src` is `'self'`. Replacing it with a per-build hash is a possible hardening step.
