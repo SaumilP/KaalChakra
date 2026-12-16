@@ -194,7 +194,7 @@ fn indexed_png(pixmap: &resvg::tiny_skia::Pixmap) -> Vec<u8> {
     use std::collections::HashMap;
     let px = pixmap.data(); // premultiplied RGBA; the card is fully opaque so this is plain RGB
     let mut count: HashMap<[u8; 3], u32> = HashMap::new();
-    for p in px.chunks_exact(4) {
+    for p in px.as_chunks::<4>().0 {
         *count.entry([p[0], p[1], p[2]]).or_default() += 1;
     }
     let mut by_use: Vec<([u8; 3], u32)> = count.into_iter().collect();
@@ -206,7 +206,9 @@ fn indexed_png(pixmap: &resvg::tiny_skia::Pixmap) -> Vec<u8> {
     };
     let mut cache: HashMap<[u8; 3], u8> = HashMap::new();
     let indices: Vec<u8> = px
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .map(|p| {
             let c = [p[0], p[1], p[2]];
             *cache.entry(c).or_insert_with(|| nearest(c))
