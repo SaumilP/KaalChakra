@@ -496,9 +496,9 @@ a.result:hover{background:var(--surface-2)}
 .up-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;min-height:76px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--edge),var(--shadow-1);transition:transform .2s var(--ease),box-shadow var(--dur),border-color var(--dur);animation:lift .5s var(--ease) both}
 .up-grid li:nth-child(2) .up-card{animation-delay:40ms}.up-grid li:nth-child(3) .up-card{animation-delay:80ms}.up-grid li:nth-child(4) .up-card{animation-delay:120ms}.up-grid li:nth-child(n+5) .up-card{animation-delay:160ms}
 .up-card:hover{transform:translateY(-3px);box-shadow:var(--edge),var(--shadow-2);border-color:var(--primary-solid)}
-.up-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:56px;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 30%,var(--surface)),var(--surface-2));border:1px solid var(--line)}
+.up-date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:56px;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 30%,var(--surface)),var(--surface-2));border:1px solid var(--line)}
 .up-date b{font-family:var(--f-display);font-size:1.45rem;line-height:1;color:var(--primary);font-variant-numeric:tabular-nums}
-.up-date span{font-size:var(--t-xs);color:var(--muted);line-height:1.2}
+.up-date span{font-size:.68rem;color:var(--muted);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
 .up-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .up-t .chips{flex-direction:row}
 .up-card .thumb{width:38px;height:46px;transition:transform .25s var(--ease)}
@@ -654,6 +654,16 @@ h1,h2,h3{text-wrap:balance}
 @keyframes ray-pulse{from{transform:scale(.97);opacity:.8}to{transform:scale(1.05);opacity:1}}
 @keyframes wheel-in{from{transform:rotate(-26deg) scale(.92)}to{transform:none}}
 @keyframes sun-in{from{transform:scale(.72)}to{transform:none}}
+/* night: the same band after dark, with a large Moon in the middle and stars */
+.intro.night{background:radial-gradient(90% 120% at 80% 30%,#24385C,#0F1829 70%);border-radius:var(--r-lg);padding:var(--s-5);margin-top:var(--s-3);box-shadow:var(--shadow-2)}
+.intro.night .eyebrow{color:#F0B27A}
+.intro.night h1{color:#F7E3D2}
+.intro.night .intro-alt{color:#F2A98C}
+.intro.night .intro-sub{color:#C9D3E0}
+.w-star{fill:#fff;animation:twinkle 4.4s ease-in-out infinite}
+.w-star:nth-of-type(3n){animation-delay:-1.4s}.w-star:nth-of-type(3n+1){animation-delay:-2.9s}
+.w-night-moon .w-halo{fill:#9DB3CF;fill-opacity:.22}
+.intro.night .wm-dark{fill:#33405C}
 @media (min-width:900px){.intro{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-top:var(--s-5)}}
 
 .quad{display:grid;gap:var(--s-3);grid-template-columns:1fr}

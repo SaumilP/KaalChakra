@@ -2,7 +2,7 @@
 //! (12 signs, 27 nakshatras, 8 moon phases, the Sun and the Moon at today's tithi), the Today, Panchang, Moon and
 //! Festivals cards and the quick-link strip. All art is original SVG; motion is a one-time CSS reveal.
 
-use super::sky::{elongation, moon_lit_path};
+use super::sky::{elongation, moon_lit_path, phase_at, Phase};
 use super::visible;
 use crate::state::AppState;
 use crate::util::*;
@@ -53,7 +53,7 @@ fn pt(cx: f64, cy: f64, r: f64, deg: f64) -> (f64, f64) {
 }
 
 /// The orbital wheel. `tithi` places the Moon on its orbit and highlights the matching phase.
-pub fn wheel(l: Lang, tithi: Option<u8>) -> impl IntoView {
+pub fn wheel(l: Lang, tithi: Option<u8>, night: bool) -> impl IntoView {
     let (cx, cy) = (200.0, 200.0);
     let e = elongation(tithi.unwrap_or(8));
     let cur = ((e / 45.0).round() as usize) % 8;
@@ -99,6 +99,36 @@ pub fn wheel(l: Lang, tithi: Option<u8>) -> impl IntoView {
         })
         .collect_view();
     let (mx, my) = pt(cx, cy, 98.0, e);
+    let stars = night.then(|| {
+        (0..16)
+            .map(|i| {
+                let a = i as f64 * 22.5 + (i % 3) as f64 * 5.0;
+                let r = 196.0 + ((i * 7) % 5) as f64 * 4.0;
+                let (x, y) = pt(cx, cy, r, a);
+                view! { <circle class="w-star" cx=format!("{x:.1}") cy=format!("{y:.1}") r=format!("{:.1}", 1.2 + (i % 3) as f64 * 0.5)/> }
+            })
+            .collect_view()
+    });
+    let centre = if night {
+        view! {
+            <g class="w-sun w-night-moon">
+                <circle class="w-halo" cx="200" cy="200" r="64"/>
+                <circle class="wm-dark" cx="200" cy="200" r="46"/>
+                <g transform="translate(200 200)"><path class="wm-lit" d=moon_lit_path(e, 46.0)/></g>
+            </g>
+        }
+        .into_any()
+    } else {
+        view! {
+            <g class="w-sun"><g class="w-rays">{rays}</g><circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
+            <g class="w-moon" transform=format!("translate({mx:.1} {my:.1})")>
+                <circle class="w-halo" r="26"/>
+                <circle class="wm-dark" r="17"/>
+                <path class="wm-lit" d=moon_lit_path(e, 17.0)/>
+            </g>
+        }
+        .into_any()
+    };
     view! {
         <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label=t(l, "wheel_alt")>
             <defs>
@@ -114,18 +144,21 @@ pub fn wheel(l: Lang, tithi: Option<u8>) -> impl IntoView {
                 <g class="w-spin-r">{ticks}</g>
             </g>
             <circle class="w-orbit" cx="200" cy="200" r="98"/>
-            <g class="w-sun"><g class="w-rays">{rays}</g><circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
-            <g class="w-moon" transform=format!("translate({mx:.1} {my:.1})")>
-                <circle class="w-halo" r="26"/>
-                <circle class="wm-dark" r="17"/>
-                <path class="wm-lit" d=moon_lit_path(e, 17.0)/>
-            </g>
+            {centre}
+            {stars}
         </svg>
     }
 }
 
 /// Welcome band. Headline in the reader's language, the other language as the subline.
-pub fn intro(s: AppState, tithi: Option<u8>) -> impl IntoView {
+pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
+    let tithi = day.as_ref().map(|d| d.tithi.index);
+    let night = day.as_ref().is_some_and(|d| {
+        let tz = calendar_data::city(&s.city.get_untracked())
+            .map(|c| c.tz)
+            .unwrap_or("Asia/Kolkata");
+        phase_at(minutes_now_in(tz), d.sunrise, d.sunset, d.polar.as_deref()) == Phase::Night
+    });
     let l = s.lang.get();
     let o = other(l);
     let today = s.today_iso.get();
@@ -146,7 +179,7 @@ pub fn intro(s: AppState, tithi: Option<u8>) -> impl IntoView {
     window_event_listener(leptos::ev::scroll, move |_| check());
     window_event_listener_untyped("visibilitychange", move |_| check());
     view! {
-        <section class="intro" aria-labelledby="intro-h">
+        <section class="intro" class:night=night aria-labelledby="intro-h">
             <div class="intro-text">
                 <p class="eyebrow">{t(l, "intro_eyebrow")}</p>
                 <h1 id="intro-h">{t(l, "intro_h")}</h1>
@@ -157,7 +190,7 @@ pub fn intro(s: AppState, tithi: Option<u8>) -> impl IntoView {
                     <a class="btn ghost" href="#/month">{t(l, "intro_cta2")}</a>
                 </div>
             </div>
-            <div class="intro-art" node_ref=node class:paused=move || !live.get()>{wheel(l, tithi)}</div>
+            <div class="intro-art" node_ref=node class:paused=move || !live.get()>{wheel(l, tithi, night)}</div>
         </section>
     }
 }

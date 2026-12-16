@@ -15,8 +15,8 @@ pub fn TodayView() -> impl IntoView {
         <section class="view view-today">
             {move || {
                 let _ = s.lang.get();
-                let tithi = ahead.get().and_then(|r| r.ok()).and_then(|v| v.first().map(|d| d.tithi.index));
-                intro::intro(s, tithi)
+                let day = ahead.get().and_then(|r| r.ok()).and_then(|v| v.first().cloned());
+                intro::intro(s, day)
             }}
             <div class="today-main">
                 {resource_view(s, ahead, 6, move |days| {
