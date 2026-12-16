@@ -7,7 +7,7 @@ This folder records what the owner must confirm before launch; none of it is leg
 - **Terms and disclaimer**: jurisdiction and governing-law wording (none is stated today), and whether to add one.
 - **Privacy**: the hosting paragraph says Vercel may keep standard request logs. Confirm that matches the Vercel plan settings.
 - **Contact**: GitHub issues only. If an email address is wanted for security reports or privacy requests, add it to `contact.html`.
-- **Canonical domain**: `apps/web/pages/pages.json` uses `https://kaal-chakra.vercel.app`. Set the real production origin there (or `SITE_URL`
+- **Canonical domain**: `apps/web/pages/pages.json` uses `https://kaal-chakra-kappa.vercel.app`. Set the real production origin there (or `SITE_URL`
   in Vercel) once a domain is chosen, and in `apps/web/assets/robots.txt`.
 - **Accessibility statement**: says WCAG 2.2 AA is the aim and lists a known gap (no full screen-reader review yet).
 

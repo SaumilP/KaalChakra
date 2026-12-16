@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /ics/
 
-Sitemap: https://kaal-chakra.vercel.app/sitemap.xml
+Sitemap: https://kaal-chakra-kappa.vercel.app/sitemap.xml

@@ -1,5 +1,5 @@
 {
-  "site": "https://kaal-chakra.vercel.app",
+  "site": "https://kaal-chakra-kappa.vercel.app",
   "name": "KalaChakra",
   "pages": [
     { "slug": "about", "title": "About KalaChakra", "description": "KalaChakra is a free, open-source Gujarati Panchang calendar: tithi, nakshatra, choghadiya, festivals and vrat, computed from astronomy.", "footer": "About" },
