@@ -79,6 +79,29 @@ pub fn today_in(tz: &str) -> (i32, u32, u32) {
     )
 }
 
+/// Minutes since local midnight right now in the given IANA time zone (the selected city's, not the browser's).
+pub fn minutes_now_in(tz: &str) -> i32 {
+    let opts = js_sys::Object::new();
+    let _ = js_sys::Reflect::set(&opts, &"timeZone".into(), &tz.into());
+    let _ = js_sys::Reflect::set(&opts, &"hour".into(), &"2-digit".into());
+    let _ = js_sys::Reflect::set(&opts, &"minute".into(), &"2-digit".into());
+    let _ = js_sys::Reflect::set(&opts, &"hourCycle".into(), &"h23".into());
+    // `en-GB` formats as `HH:MM`.
+    let text: String = js_sys::Date::new_0()
+        .to_locale_string("en-GB", &opts.into())
+        .into();
+    parse_hhmm(&text)
+}
+
+/// `"14:05"` to minutes since midnight; anything unreadable becomes noon so the scene stays in daylight.
+pub fn parse_hhmm(text: &str) -> i32 {
+    let mut it = text.trim().split(':').map(|p| p.trim().parse::<i32>());
+    match (it.next(), it.next()) {
+        (Some(Ok(h)), Some(Ok(m))) if (0..24).contains(&h) && (0..60).contains(&m) => h * 60 + m,
+        _ => 720,
+    }
+}
+
 pub fn tz_of(city_id: &str) -> &'static str {
     calendar_data::city(city_id)
         .map(|c| c.tz)
@@ -232,6 +255,14 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clock_text_parses() {
+        assert_eq!(parse_hhmm("00:05"), 5);
+        assert_eq!(parse_hhmm("23:59"), 1439);
+        assert_eq!(parse_hhmm("garbage"), 720);
+        assert_eq!(parse_hhmm("24:00"), 720);
+    }
 
     #[test]
     fn date_math() {

@@ -5,6 +5,8 @@ pub mod filters;
 pub mod footer;
 pub mod lang_picker;
 pub mod panel;
+pub mod sky;
+mod sky_art;
 pub mod topbar;
 
 use crate::state::{AppState, Filters};

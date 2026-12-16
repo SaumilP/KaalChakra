@@ -108,6 +108,11 @@ pub const KEYS: &[&str] = &[
     "legend_jain",
     "legend_holiday",
     "more",
+    "sky_dawn",
+    "sky_day",
+    "sky_dusk",
+    "sky_night",
+    "sky_note",
 ];
 
 /// Keys that non-Gujarati, non-English languages deliberately show in English until a native reviewer supplies text.

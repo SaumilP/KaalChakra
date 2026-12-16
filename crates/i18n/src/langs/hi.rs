@@ -236,5 +236,13 @@ pub static DATA: Data = Data {
         ("legend_jain", "जैन"),
         ("legend_holiday", "छुट्टी"),
         ("more", "और"),
+        ("sky_dawn", "भोर"),
+        ("sky_day", "दिन"),
+        ("sky_dusk", "संध्या"),
+        ("sky_night", "रात"),
+        (
+            "sky_note",
+            "यहाँ के स्थानीय समय के अनुसार काल्पनिक आकाश। पैमाने के अनुसार नहीं।",
+        ),
     ],
 };
