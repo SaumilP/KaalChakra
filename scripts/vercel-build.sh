@@ -13,7 +13,7 @@ rustup target add wasm32-unknown-unknown
 TRUNK_VERSION="${TRUNK_VERSION:-0.22.2}"
 if ! command -v trunk >/dev/null 2>&1; then
   mkdir -p "$HOME/.local/bin"
-  curl -sSfL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-gnu.tar.gz" \
+  curl -sSfL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-musl.tar.gz" \
     | tar -xz -C "$HOME/.local/bin"
   export PATH="$HOME/.local/bin:$PATH"
 fi
