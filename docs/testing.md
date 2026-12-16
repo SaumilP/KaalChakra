@@ -12,7 +12,7 @@
 | Accessibility (axe, WCAG 2.2 A/AA) | `tests/e2e/specs/a11y.spec.ts` | same |
 | Lighthouse budgets | `.github/lighthouse/lighthouserc.json` | CI `web` |
 | Licences, advisories, sources | `deny.toml` | CI `supply-chain`, nightly |
-| MSRV (1.85) | CI `msrv` | every PR |
+| MSRV (1.89, set by uuid and swisseph-rs) | CI `msrv` | every PR |
 
 ## Required checks for `main`
 `gate`, `web`, `supply-chain`, `msrv`. The repository owner enables these in branch protection (Settings, Branches).

@@ -9,7 +9,7 @@ scripts/check.sh            # fast gate: fmt, clippy, tests, wasm check, headers
 scripts/check.sh --full     # also builds with trunk, runs the browser smoke test and the Playwright e2e suite
 cd apps/web && trunk serve  # develop the web app
 ```
-Requires Rust stable (MSRV 1.85), the `wasm32-unknown-unknown` target, [trunk](https://trunkrs.dev) 0.22 and Node 22 for e2e.
+Requires Rust stable (MSRV 1.89), the `wasm32-unknown-unknown` target, [trunk](https://trunkrs.dev) 0.22 and Node 22 for e2e.
 
 ## Pull requests
 - One focused branch, ideally one comprehensive PR, against `main`. Fill in the PR template honestly.

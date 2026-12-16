@@ -5,7 +5,12 @@ targets = []
 [advisories]
 version = 2
 yanked = "deny"
-ignore = []
+# Unmaintained (not vulnerable) crates used only at build time by the `gen` crate for time zones. Replacing them with
+# jiff is tracked for workstream G/C. Remove these entries when that lands; do not add others without an owner and reason.
+ignore = [
+  { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained; used by gen for build-time zone offsets" },
+  { id = "RUSTSEC-2026-0555", reason = "chrono-tz unmaintained; used by gen for build-time zone offsets" },
+]
 
 [licenses]
 version = 2
