@@ -3,6 +3,9 @@
 //! Conventions: sidereal Lahiri zodiac, udaya (sunrise) tithi names the civil day, all instants are
 //! Julian Days (UT). Indices are 1-based: tithi 1..=30, nakshatra 1..=27, yoga 1..=27, karana 1..=60.
 
+pub mod calendar;
+pub mod muhurat;
+
 use astro::{julian_day, Ephemeris, Error, GeoLocation};
 
 const NAKSHATRA_SPAN: f64 = 360.0 / 27.0; // 13 deg 20 min
@@ -89,14 +92,17 @@ pub struct DayPanchang {
     pub karana: Limb,
     /// Sidereal longitudes (Sun, Moon) at sunrise, degrees.
     pub sun_moon_at_sunrise: (f64, f64),
+    /// Lunar month, paksha, Vikram Samvat and Shaka year.
+    pub calendar: calendar::CalendarDay,
 }
 
 /// Find when `angle(jd)` (an increasing angle in degrees, wrapping at 360) next crosses a multiple of
 /// `span`, searching forward from `jd`. Accurate to about one millisecond.
-fn next_boundary<E: Ephemeris>(
+pub(crate) fn next_boundary<E: Ephemeris>(
     eph: &E,
     jd: f64,
     span: f64,
+    step: f64,
     angle: impl Fn(f64, f64) -> f64,
 ) -> Result<f64, Error> {
     let eval = |t: f64| -> Result<f64, Error> {
@@ -111,7 +117,6 @@ fn next_boundary<E: Ephemeris>(
         let a = eval(t)?;
         Ok((a - slot_start + 180.0).rem_euclid(360.0) - 180.0)
     };
-    let step = 0.05;
     let mut lo = jd;
     let mut hi = jd + step;
     let mut guard = 0;
@@ -119,7 +124,7 @@ fn next_boundary<E: Ephemeris>(
         lo = hi;
         hi += step;
         guard += 1;
-        if guard > 100 {
+        if guard > 400 {
             return Err(Error::Backend("boundary search did not converge".into()));
         }
     }
@@ -137,7 +142,7 @@ fn next_boundary<E: Ephemeris>(
 /// Limb at instant `jd` with its end time.
 pub fn tithi_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (s, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, TITHI_SPAN, elongation)?;
+    let ends = next_boundary(eph, jd, TITHI_SPAN, 0.05, elongation)?;
     Ok(Limb {
         index: tithi(s, m),
         ends,
@@ -147,7 +152,7 @@ pub fn tithi_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
 /// Nakshatra at `jd` with its end time.
 pub fn nakshatra_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (_, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, |_, moon| norm(moon))?;
+    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, 0.05, |_, moon| norm(moon))?;
     Ok(Limb {
         index: nakshatra(m),
         ends,
@@ -157,7 +162,7 @@ pub fn nakshatra_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
 /// Yoga at `jd` with its end time.
 pub fn yoga_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (s, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, |sun, moon| norm(sun + moon))?;
+    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, 0.05, |sun, moon| norm(sun + moon))?;
     Ok(Limb {
         index: yoga(s, m),
         ends,
@@ -167,7 +172,7 @@ pub fn yoga_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
 /// Karana at `jd` with its end time.
 pub fn karana_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (s, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, KARANA_SPAN, elongation)?;
+    let ends = next_boundary(eph, jd, KARANA_SPAN, 0.05, elongation)?;
     Ok(Limb {
         index: karana(s, m),
         ends,
@@ -205,6 +210,7 @@ pub fn day_panchang<E: Ephemeris>(
         yoga: yoga_at(eph, sunrise)?,
         karana: karana_at(eph, sunrise)?,
         sun_moon_at_sunrise,
+        calendar: calendar::calendar_day(eph, sunrise, year, month)?,
     })
 }
 
