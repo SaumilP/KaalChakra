@@ -376,6 +376,16 @@ fn App() -> impl IntoView {
                 " · "
                 <a href="https://github.com/SaumilP/KaalChakra" rel="noopener">{ui(Lang::En, "source")}</a>
             </p>
+            <nav class="foot-links" aria-label="Footer">
+                <a href="/about">"About"</a>
+                <a href="/help">"Help"</a>
+                <a href="/privacy">"Privacy"</a>
+                <a href="/cookies">"Cookies"</a>
+                <a href="/terms">"Terms"</a>
+                <a href="/accessibility">"Accessibility"</a>
+                <a href="/licences">"Licences"</a>
+                <a href="/contact">"Contact"</a>
+            </nav>
         </footer>
     }
 }

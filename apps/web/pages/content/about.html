@@ -1,0 +1,22 @@
+    <p><strong>KalaChakra</strong> (કાળચક્ર, "the wheel of time") is a free Gujarati Panchang calendar. It shows the tithi, nakshatra, yoga, karana, sunrise and sunset, choghadiya, Rahu kaal and the Hindu, Gujarati and Jain festivals for each day, for Gujarat and for Gujarati communities around the world.</p>
+    <h2>Why it exists</h2>
+    <p>Printed almanacs are trusted but hard to search, and many apps are full of ads or collect data. KalaChakra is built to be accurate first, easy to read second, and respectful of your privacy always. It is non-commercial and has no ads, no accounts and no tracking.</p>
+    <h2>How dates are worked out</h2>
+    <p>Nothing is copied from an almanac. Every day is computed from the positions of the Sun and Moon:</p>
+    <ul>
+      <li><strong>Ephemeris:</strong> the Swiss Ephemeris (Moshier mode, no data files needed), through the pure-Rust <code>swisseph-rs</code> library.</li>
+      <li><strong>Zodiac:</strong> sidereal, with the Lahiri (Chitrapaksha) ayanamsa.</li>
+      <li><strong>Months:</strong> Amanta (months end on the new moon), the Gujarati convention. Vikram Samvat begins on Kartik Sud 1.</li>
+      <li><strong>Day names:</strong> the tithi, nakshatra, yoga and karana shown for a day are the ones prevailing at local sunrise, with their end times.</li>
+      <li><strong>Festivals:</strong> rules (for example "Chaitra Sud 9") kept as plain data files in the open repository, so anyone can read and correct them.</li>
+      <li><strong>Places:</strong> sunrise, sunset and daylight saving use each city's own coordinates and time zone.</li>
+    </ul>
+    <div class="callout"><p><strong>Accuracy.</strong> Sun and Moon positions are accurate to a few arc-seconds, which keeps tithi end times within about a minute. The harder part is interpretation: where traditions differ, such as Smarta against Vaishnava observance, Bhadra on Holika Dahan or sect-specific Jain dates, results can differ from your family's almanac by a day. Known cases are listed in the project's <a href="https://github.com/SaumilP/KaalChakra/blob/main/docs/REVIEW.md" rel="noopener">review notes</a>. For religious ceremonies, please confirm with your family priest.</p></div>
+    <h2>What you can do with it</h2>
+    <ul>
+      <li>Browse months and days, in Gujarati or English, for 60 cities. It works offline once opened and can be installed to your home screen.</li>
+      <li>Subscribe to a festival feed in Google, Apple or Outlook Calendar. See <a href="/help#feeds">Help</a>.</li>
+      <li>Build your own tools on the open, free <a href="/help#api">data files</a>.</li>
+    </ul>
+    <h2>Open source</h2>
+    <p>The code and data are published under the AGPL-3.0-or-later licence at <a href="https://github.com/SaumilP/KaalChakra" rel="noopener">github.com/SaumilP/KaalChakra</a>. Corrections, translations and new festival rules are welcome. See <a href="/licences">Licences and credits</a> and <a href="/contact">Contact</a>.</p>
