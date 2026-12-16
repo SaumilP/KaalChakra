@@ -120,7 +120,7 @@ pub fn wheel(l: Lang, tithi: Option<u8>, night: bool) -> impl IntoView {
         .into_any()
     } else {
         view! {
-            <g class="w-sun"><g class="w-rays">{rays}</g><circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
+            <g class="w-sun"><circle class="w-sunhalo" cx="200" cy="200" r="74"/><g class="w-rays">{rays}</g><circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
             <g class="w-moon" transform=format!("translate({mx:.1} {my:.1})")>
                 <circle class="w-halo" r="26"/>
                 <circle class="wm-dark" r="17"/>
