@@ -222,11 +222,7 @@ pub fn city_name(c: &City, lang: Lang) -> &'static str {
 }
 
 pub fn fest_name(f: &FestivalInfo, lang: Lang) -> String {
-    if lang == Lang::Gu {
-        f.name_gu.clone()
-    } else {
-        f.name_en.clone()
-    }
+    f.name(lang.code()).to_string()
 }
 
 pub fn chip_class(f: &FestivalInfo) -> &'static str {

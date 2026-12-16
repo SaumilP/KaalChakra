@@ -125,6 +125,7 @@ pub fn FestivalsView() -> impl IntoView {
                                 q.is_empty()
                                     || x.name_en.to_lowercase().contains(&q)
                                     || x.name_gu.contains(&q)
+                                    || x.names.values().any(|n| n.to_lowercase().contains(&q))
                             })
                             .map(move |x| (d, x))
                             .collect::<Vec<_>>()

@@ -129,11 +129,7 @@ fn classify(prefs: &Preferences, id: &str, info: &FestivalInfo) -> Option<Kind> 
 }
 
 fn name(lang: Lang, f: &FestivalInfo) -> &str {
-    match lang {
-        Lang::Gu => &f.name_gu,
-        // Festival names exist in Gujarati and English only; other languages show the English name.
-        _ => &f.name_en,
-    }
+    f.name(lang.code())
 }
 
 fn lead_text(lang: Lang, days_before: u8) -> String {

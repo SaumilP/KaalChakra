@@ -164,6 +164,9 @@ pub struct UpcomingFestival {
     pub name_gu: String,
     /// English name.
     pub name_en: String,
+    /// Names in the other interface languages by language code (optional; machine drafts).
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub names: std::collections::BTreeMap<String, String>,
     /// Tradition tags (`hindu`, `gujarati`, `jain`, `vrat`, `holiday`).
     pub tags: Vec<String>,
     /// Tithi index at sunrise, 1..=30.
@@ -888,6 +891,22 @@ pub struct FestivalInfo {
     /// True while the Gujarati wording still awaits review by the owner or family.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub needs_review: bool,
+    /// Names in the other interface languages, keyed by language code (`hi`, `mr`, `ta`, `te`, `kn`, `ml`,
+    /// `bn`). Optional and additive; all of them are machine drafts awaiting a native reader.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub names: std::collections::BTreeMap<String, String>,
+}
+
+impl FestivalInfo {
+    /// Name in the language with BCP 47 code `lang`: Gujarati and English from their own fields, other
+    /// languages from [`names`](Self::names), falling back to English when no translation exists.
+    pub fn name(&self, lang: &str) -> &str {
+        match lang {
+            "gu" => &self.name_gu,
+            "en" => &self.name_en,
+            _ => self.names.get(lang).unwrap_or(&self.name_en),
+        }
+    }
 }
 
 /// Minutes since local midnight for a Julian Day (UT), rounded to the nearest minute.

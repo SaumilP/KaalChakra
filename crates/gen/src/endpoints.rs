@@ -142,6 +142,7 @@ pub fn next_festivals(
                 id: f.id.clone(),
                 name_gu: f.name_gu.clone(),
                 name_en: f.name_en.clone(),
+                names: f.names.clone(),
                 tags: f.tags.clone(),
                 tithi: d.tithi.index,
                 month: d.month,

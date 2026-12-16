@@ -8,6 +8,9 @@
 - JSON Schemas live in `api-spec/schema/` and are published at `/api/v1/schema/kalachakra-v1.schema.json`; the OpenAPI
   description is published at `/api/v1/openapi.yaml`. CI validates generator output against them (`cargo test -p gen`).
 
+## 1.3.0
+- Added optional `names` (language code to name, for `hi mr ta te kn ml bn`) to `festivals.json` entries and `next-festivals.json` entries. Machine drafts awaiting native review; absent or incomplete means use `name_en`.
+
 ## 1.2.0
 - Added `/ics/{city}/{tradition}-alarm.ics` (same events with a 07:00 `VALARM`).
 
