@@ -40,4 +40,4 @@ the product: a wrong tithi is a worse bug than a missing feature.
 - Times in the API are minutes since local midnight in the city's own zone, plus `utc_offset`.
 - Commit trailer and PR body attribution come from the session context; keep them exactly.
 - Prefer few, comprehensive commits and PRs over many small ones (the owner's preference).
-- Rust 2021, MSRV 1.85, `cargo fmt`, clippy `-D warnings`. Wasm crates must stay free of native-only deps.
+- Rust 2021, MSRV 1.89, `cargo fmt`, clippy `-D warnings`. Wasm crates must stay free of native-only deps.
