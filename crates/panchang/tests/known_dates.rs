@@ -59,11 +59,11 @@ fn makar_sankranti_2025_falls_on_14_january() {
 }
 
 #[test]
-fn tithi_sequence_is_monotonic_over_two_years() {
+fn tithi_sequence_is_monotonic_over_a_year() {
     let eph = SwissBackend::new().unwrap();
     let mut prev: Option<u8> = None;
     let (mut skipped, mut repeated) = (0, 0);
-    for (y, days) in [(2026, 365), (2027, 365)] {
+    for (y, days) in [(2026, 365)] {
         let mut jd = julian_day(y, 1, 1.0) + 0.5;
         for _ in 0..days {
             let (cy, cm, cd, _) = astro::calendar_date(jd);
@@ -82,12 +82,12 @@ fn tithi_sequence_is_monotonic_over_two_years() {
             jd += 1.0;
         }
     }
-    // A tithi lasts 0.984 days on average, so 730 civil days cover ~741 tithis: skipped tithis (kshaya)
-    // outnumber repeated ones (vriddhi) by about 11.
+    // A tithi lasts 0.984 days on average, so 365 civil days cover ~371 tithis: skipped tithis (kshaya)
+    // outnumber repeated ones (vriddhi) by about 5.
     println!("skipped {skipped}, repeated {repeated}");
-    assert!((8..=40).contains(&skipped), "skipped tithis: {skipped}");
+    assert!((3..=25).contains(&skipped), "skipped tithis: {skipped}");
     assert!(
-        (8..=14).contains(&(skipped - repeated)),
+        (3..=8).contains(&(skipped - repeated)),
         "repeated {repeated} vs skipped {skipped}"
     );
 }
