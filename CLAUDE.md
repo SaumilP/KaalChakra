@@ -24,7 +24,7 @@ the product: a wrong tithi is a worse bug than a missing feature.
    update a fixture with a cited public source (a fact, never copied text). Unverified dates go in `docs/REVIEW.md`.
 4. Security: no new third-party origins, no inline `style` attributes, no `unsafe-eval`, no secrets in git (`.env*`,
    `.vercel/`), no analytics or cookies without an approved privacy update. Keep `vercel.json` headers intact.
-5. Privacy: the site stores only `kc_lang` and `kc_city` in localStorage. Anything more needs `docs` + privacy page updates.
+5. Privacy: the site stores only `kc_lang`, `kc_city` and, when chosen in Settings, `kc_theme` and `kc_motion` in localStorage. Anything more needs `docs` + privacy page updates.
 6. Stay inside the files your workstream owns (see its brief). For shared files (`Cargo.toml`, `i18n`, README) make small
    additive edits and rebase on `main` before opening the PR.
 7. Licences: AGPL-3.0-or-later project; fonts and data must be OFL/CC0/MIT-compatible and attributed. No Kalnirnay (or any

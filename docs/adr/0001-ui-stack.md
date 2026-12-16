@@ -34,5 +34,5 @@ contributors start working on styles at once.
 ## Consequences
 - All user-visible strings go through `crates/i18n` (new keys live in `crates/i18n/src/web.rs` to avoid merge conflicts with
   the languages workstream; `util::t` falls back to it).
-- Only `kc_lang` and `kc_city` are stored; theme follows `prefers-color-scheme` (a stored theme toggle would need a privacy update).
+- Only `kc_lang` and `kc_city` were stored at first and the theme followed `prefers-color-scheme`. Settings now offers a light/dark theme and reduced-motion choice; they are stored as `kc_theme` and `kc_motion` only when changed from "match my device", and the privacy and cookies pages say so.
 - Dynamic per-element styles use the CSSOM (`style:` directive), never `style=""` attributes.

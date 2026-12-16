@@ -122,3 +122,10 @@ after 2026.
 
 - **Sky hero wording (Gujarati approved 2026-12-16; the seven other languages are still machine drafts):** `sky_dawn` (પરોઢ), `sky_day` (દિવસ), `sky_dusk` (સાંજ), `sky_night` (રાત) and
   `sky_note` (the "illustrative sky" tooltip) are new. Please have a fluent reader confirm the Gujarati; the other seven are machine drafts like the rest.
+- **Explore pages wording (Gujarati):** about 90 new interface strings for the Explore hub, Choghadiya, Moon, Nakshatra, Search and Settings
+  pages exist in Gujarati and English only (the other seven languages show English until reviewed; they are listed in `FALLBACK_TO_EN`). Please have a
+  fluent reader check them, especially `cho_note`, `moon_note`, `nak_note`, `set_stored` and the nine planet names.
+- **Nakshatra deity and symbol** (`i18n::nakshatra_lore`) follow the common Vedic tradition but sources differ for some (for example Ardra, Swati, Ashadha
+  pairs); confirm against your family almanac before relying on them.
+- **Learn guides** (eight English articles in `apps/web/pages/content/learn/`): facts are standard conventions (12 degree tithi, 13 degrees 20 minutes
+  nakshatras, 60 karanas, Rahu kaal parts, Amanta months). Please have them read by someone who knows the Gujarati tradition; Gujarati translations are not written.

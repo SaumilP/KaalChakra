@@ -52,3 +52,11 @@ details[open] summary{margin-bottom:.4rem}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.top,.foot,.skip{display:none}body{background:#fff;color:#000}}
 @media (forced-colors:active){.page h1{color:CanvasText;background:none}}
+.crumbs{margin:0 0 4px;font-size:.9rem;color:var(--muted)}
+.guides{list-style:none;padding:0;display:grid;gap:10px}
+.guides li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.guides a{text-decoration:none}.guides a:hover{text-decoration:underline}
+.guides span{color:var(--muted);font-size:.95rem}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:2rem}
+.pager a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;min-height:44px}
+th,td{overflow-wrap:anywhere}@media (max-width:480px){table{font-size:.85rem}th,td{padding:6px}}

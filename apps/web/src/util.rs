@@ -57,6 +57,13 @@ pub fn load_pref(key: &str) -> Option<String> {
     storage()?.get_item(key).ok()?
 }
 
+/// Forget a saved choice (used when a setting goes back to following the device).
+pub fn remove_pref(key: &str) {
+    if let Some(s) = storage() {
+        let _ = s.remove_item(key);
+    }
+}
+
 pub fn save_pref(key: &str, value: &str) {
     if let Some(s) = storage() {
         let _ = s.set_item(key, value);

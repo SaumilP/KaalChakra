@@ -3,11 +3,13 @@
 // Usage: node apps/web/pages/smoke.mjs dist     (SHOTS=/some/dir saves screenshots)
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = process.argv[2] ?? "dist";
-const slugs = ["about", "help", "privacy", "cookies", "terms", "accessibility", "licences", "contact"];
+const cfg = JSON.parse(readFileSync(new URL("./pages.json", import.meta.url), "utf8"));
+const slugs = ["about", "help", "privacy", "cookies", "terms", "accessibility", "licences", "contact", "learn", ...cfg.learn.articles.map((a) => `learn/${a.slug}`)];
 const types = { ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
 const server = createServer(async (req, res) => {
   let p = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
@@ -32,7 +34,7 @@ for (const [name, viewport, colorScheme] of [["phone-dark", { width: 390, height
     if (resp.status() !== want) failures.push(`${name}/${slug}: status ${resp.status()}`);
     if ((await page.locator("h1").count()) !== 1) failures.push(`${name}/${slug}: need exactly one h1`);
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) failures.push(`${name}/${slug}: horizontal overflow`);
-    if ((await page.locator("footer a").count()) < slugs.length) failures.push(`${name}/${slug}: footer links missing`);
+    if ((await page.locator("footer a").count()) < cfg.pages.length + 1) failures.push(`${name}/${slug}: footer links missing`);
     await page.keyboard.press("Tab");
     const focused = await page.evaluate(() => document.activeElement?.getAttribute("href"));
     if (focused !== "#main") failures.push(`${name}/${slug}: first Tab stop is not the skip link (${focused})`);

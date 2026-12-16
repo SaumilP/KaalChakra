@@ -17,7 +17,7 @@ pub fn FestivalsView() -> impl IntoView {
     let s = expect_context::<AppState>();
     let data = use_year(s, move || s.year.get());
     let scope = RwSignal::new(Scope::Month);
-    let query = RwSignal::new(String::new());
+    let query = s.fest_q;
     let from = RwSignal::new(String::new());
     let to = RwSignal::new(String::new());
     let shift = move |n: i32| {

@@ -27,7 +27,7 @@ function layout({ slug, title, description, body, noindex = false }) {
   const path = slug ? `/${slug}` : "";
   const url = `${site}${path}`;
   const fullTitle = `${title} · KaalChakra`;
-  const footerLinks = cfg.pages.map((p) => `<a href="/${p.slug}">${esc(p.footer)}</a>`).join("\n        ");
+  const footerLinks = [`<a href="/learn">Learn</a>`, ...cfg.pages.map((p) => `<a href="/${p.slug}">${esc(p.footer)}</a>`)].join("\n        ");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +57,7 @@ function layout({ slug, title, description, body, noindex = false }) {
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <a class="brand" href="/"><img src="/icons/icon.svg" width="36" height="36" alt=""><span><strong>KaalChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
-    <nav aria-label="Primary"><a href="/">Open calendar</a><a href="/help">Help</a><a href="/about">About</a></nav>
+    <nav aria-label="Primary"><a href="/">Open calendar</a><a href="/learn">Learn</a><a href="/help">Help</a><a href="/about">About</a></nav>
   </header>
   <main id="main" class="page">
 ${body}
@@ -83,19 +83,50 @@ for (const p of cfg.pages) {
 write("404.html", layout({ slug: "", title: "Page not found", description: "This page does not exist on KaalChakra. Use the links below to find the calendar, help and about pages.", noindex: true,
   body: `    <h1>Page not found</h1>\n    <p>That address does not exist. Try the <a href="/">calendar</a>, the <a href="/help">help page</a> or the links below.</p>` }));
 
-const urls = ["", ...cfg.pages.map((p) => `/${p.slug}`)];
+
+// ---- knowledge library: /learn and /learn/<slug>, plus learn/index.json for the app's search ----
+const learn = cfg.learn;
+const readLearn = (slug) => readFileSync(join(here, "content", "learn", `${slug}.html`), "utf8");
+const minutes = (html) => Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200));
+const topicSlug = (t) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+const learnIndexBody = `    <h1>${esc(learn.title)}</h1>
+    <p class="meta">Last updated ${updated}</p>
+    <p>Short, plain-language guides to the ideas behind the calendar. They describe the common conventions; for religious use, confirm with your family priest or almanac.</p>
+    <ul class="toc">${learn.topics.map((t) => `<li><a href="#${topicSlug(t)}">${esc(t)}</a></li>`).join("")}</ul>
+${learn.topics.map((t) => `    <h2 id="${topicSlug(t)}">${esc(t)}</h2>
+    <ul class="guides">
+${learn.articles.filter((a) => a.topic === t).map((a) => `      <li><a href="/learn/${a.slug}"><strong>${esc(a.title)}</strong></a><br><span>${esc(a.summary)}</span></li>`).join("\n")}
+    </ul>`).join("\n")}`;
+write("learn/index.html", layout({ slug: "learn", title: learn.title, description: learn.description, body: learnIndexBody }));
+learn.articles.forEach((a, i) => {
+  const html = readLearn(a.slug);
+  const heads = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)];
+  const toc = heads.length ? `    <ul class="toc" aria-label="In this guide">${heads.map(([, id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ul>\n` : "";
+  const prev = learn.articles[i - 1], next = learn.articles[i + 1];
+  const pager = `    <nav class="pager" aria-label="More guides">${prev ? `<a href="/learn/${prev.slug}">&larr; ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="/learn/${next.slug}">${esc(next.title)} &rarr;</a>` : "<span></span>"}</nav>`;
+  const body = `    <p class="crumbs"><a href="/learn">Learn</a> &rsaquo; ${esc(a.topic)}</p>
+    <h1>${esc(a.title)}</h1>
+    <p class="meta">${esc(a.topic)} &middot; ${minutes(html)} min read &middot; Last updated ${updated}</p>
+${toc}${html}
+    <p class="callout">Written for KaalChakra from standard Panchang conventions. Traditions differ; confirm with your family priest or almanac for religious use. Spotted a mistake? <a href="/contact">Tell us</a>.</p>
+${pager}`;
+  write(`learn/${a.slug}/index.html`, layout({ slug: `learn/${a.slug}`, title: a.title, description: a.description, body }));
+});
+write("learn/index.json", JSON.stringify(learn.articles.map(({ slug, title, summary, topic }) => ({ slug, title, summary, topic }))));
+
+const urls = ["", "/learn", ...learn.articles.map((a) => `/learn/${a.slug}`), ...cfg.pages.map((p) => `/${p.slug}`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site}${u || "/"}</loc><lastmod>${updated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /ics/\n\nSitemap: ${site}/sitemap.xml\n`);
 write(cssName, cssText.toString());
 
-if (!check) { console.log(`pages: wrote ${cfg.pages.length} pages + 404, sitemap.xml, robots.txt to ${out}/`); process.exit(0); }
+if (!check) { console.log(`pages: wrote ${cfg.pages.length + 1 + learn.articles.length} pages + 404, sitemap.xml, robots.txt to ${out}/`); process.exit(0); }
 
 // ---- validation (fast gate) ----
 const problems = [];
-const known = new Set(["/", ...cfg.pages.map((p) => `/${p.slug}`)]);
-const passthrough = [`/${cssName}`, "/api/", "/ics/", "/icons/", "/fonts/", "/manifest.webmanifest", "/sitemap.xml", "/robots.txt"];
+const known = new Set(["/", "/learn", ...learn.articles.map((a) => `/learn/${a.slug}`), ...cfg.pages.map((p) => `/${p.slug}`)]);
+const passthrough = [`/${cssName}`, "/learn/index.json", "/api/", "/ics/", "/icons/", "/fonts/", "/manifest.webmanifest", "/sitemap.xml", "/robots.txt"];
 const allowedExternal = [REPO];
-const files = [...cfg.pages.map((p) => `${p.slug}/index.html`), "404.html"];
+const files = [...cfg.pages.map((p) => `${p.slug}/index.html`), "learn/index.html", ...learn.articles.map((a) => `learn/${a.slug}/index.html`), "404.html"];
 const titles = new Set();
 for (const f of files) {
   const html = readFileSync(join(out, f), "utf8");

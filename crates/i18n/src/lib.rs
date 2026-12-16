@@ -274,6 +274,72 @@ pub fn ui(lang: Lang, key: &'static str) -> &'static str {
         .unwrap_or(key)
 }
 
+/// English deity and symbol of a nakshatra (1..=27), after the common Vedic tradition. These are proper names and
+/// descriptions, shown in English in every language until a native reviewer supplies translations.
+pub fn nakshatra_lore(index: u8) -> (&'static str, &'static str) {
+    const LORE: [(&str, &str); 27] = [
+        ("Ashwini Kumaras, physicians of the gods", "A horse's head"),
+        ("Yama, lord of restraint", "The yoni"),
+        ("Agni, the sacred fire", "A razor or flame"),
+        ("Brahma, the creator", "A chariot or ox-cart"),
+        ("Soma, the Moon", "A deer's head"),
+        ("Rudra, the storm", "A teardrop"),
+        ("Aditi, mother of the gods", "A quiver of arrows"),
+        (
+            "Brihaspati, teacher of the gods",
+            "A flower or a cow's udder",
+        ),
+        ("The Nagas, serpents", "A coiled serpent"),
+        ("The Pitris, ancestors", "A royal throne"),
+        ("Bhaga, lord of fortune", "The front legs of a bed"),
+        ("Aryaman, lord of contracts", "The back legs of a bed"),
+        ("Savitar, the Sun as inspirer", "An open hand"),
+        ("Tvashtar, the divine craftsman", "A bright jewel"),
+        ("Vayu, the wind", "A young shoot swaying in the wind"),
+        ("Indra and Agni", "A triumphal arch"),
+        ("Mitra, lord of friendship", "A lotus"),
+        ("Indra, king of the gods", "A circular amulet"),
+        ("Nirriti, the dissolver", "A bunch of tied roots"),
+        ("Apas, the waters", "A fan or elephant tusk"),
+        ("The Vishvadevas, all-gods", "An elephant tusk"),
+        ("Vishnu, the preserver", "An ear"),
+        ("The eight Vasus", "A drum"),
+        ("Varuna, lord of the waters", "An empty circle"),
+        (
+            "Aja Ekapada, the one-footed goat",
+            "The front of a funeral cot",
+        ),
+        (
+            "Ahir Budhnya, the serpent of the deep",
+            "The back of a funeral cot",
+        ),
+        ("Pushan, protector of travellers", "A fish or drum"),
+    ];
+    LORE[(index.clamp(1, 27) - 1) as usize]
+}
+
+/// Interface key of the planet that rules a nakshatra in the Vimshottari order (Ketu, Venus, Sun, Moon, Mars, Rahu,
+/// Jupiter, Saturn, Mercury, repeating three times).
+pub fn nakshatra_lord_key(index: u8) -> &'static str {
+    const LORDS: [&str; 9] = [
+        "pl_ketu",
+        "pl_venus",
+        "pl_sun",
+        "pl_moon",
+        "pl_mars",
+        "pl_rahu",
+        "pl_jupiter",
+        "pl_saturn",
+        "pl_mercury",
+    ];
+    LORDS[((index.clamp(1, 27) - 1) % 9) as usize]
+}
+
+/// Start of a nakshatra's span in sidereal degrees (each is 13 degrees 20 minutes wide).
+pub fn nakshatra_start_degrees(index: u8) -> f64 {
+    (index.clamp(1, 27) - 1) as f64 * 360.0 / 27.0
+}
+
 /// A short plain-language explanation of a Panchang element (`tithi`, `nakshatra`, `yoga`, `karana`).
 pub fn why(lang: Lang, key: &'static str) -> &'static str {
     let k = match key {
@@ -306,6 +372,17 @@ mod tests {
         assert_eq!(tithi(Lang::Gu, 30), "અમાસ");
         assert_eq!(tithi(Lang::En, 11), "Ekadashi");
         assert_eq!(tithi(Lang::En, 26), "Ekadashi");
+    }
+
+    #[test]
+    fn nakshatra_lore_lords_and_spans() {
+        assert_eq!(nakshatra_lore(1).1, "A horse's head");
+        assert_eq!(nakshatra_lore(27).0, "Pushan, protector of travellers");
+        assert_eq!(nakshatra_lord_key(1), "pl_ketu");
+        assert_eq!(nakshatra_lord_key(10), "pl_ketu");
+        assert_eq!(nakshatra_lord_key(27), "pl_mercury");
+        assert!((nakshatra_start_degrees(2) - 13.3333).abs() < 1e-3);
+        assert!((nakshatra_start_degrees(27) - 346.6667).abs() < 1e-3);
     }
 
     #[test]
