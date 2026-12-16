@@ -7,7 +7,7 @@ any CDN (Vercel free tier included) and from WhatsApp bots, mobile apps and widg
 | --- | --- |
 | `/api/v1/meta.json` | ayanamsa, ephemeris, month system, first/last year, schema version |
 | `/api/v1/cities.json` | bundled cities with coordinates |
-| `/api/v1/festivals.json` | festival catalogue: `id`, `name_gu`, `name_en`, `tags` |
+| `/api/v1/festivals.json` | festival catalogue: `id`, `name_gu`, `name_en`, `tags`; optional `desc_gu`, `desc_en`, `needs_review` (additive in this release) |
 | `/api/v1/{city}/{year}.json` | one `YearData` document: a `DayRecord` per civil day |
 | `/ics/{city}/{tradition}.ics` | iCalendar feed; `tradition` is `all`, `hindu`, `gujarati`, `jain`, `vrat` or `holiday` |
 
