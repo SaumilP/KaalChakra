@@ -128,6 +128,22 @@ paths:
           description: iCalendar
           content:
             text/calendar: { schema: { type: string } }
+  /ics/{city}/{tradition}-alarm.ics:
+    get:
+      summary: The same feed with a 07:00 reminder on each event day
+      description: Alarms are VALARM display reminders, shown by most calendar apps; some ignore alarms on subscribed feeds.
+      operationId: getIcsWithAlarm
+      parameters:
+        - { $ref: "#/components/parameters/city" }
+        - name: tradition
+          in: path
+          required: true
+          schema: { type: string, enum: [all, hindu, gujarati, jain, vrat, holiday] }
+      responses:
+        "200":
+          description: iCalendar with alarms
+          content:
+            text/calendar: { schema: { type: string } }
   /share/{city}/{date}.png:
     get:
       summary: Share card image, Gujarati (1200x630 PNG, about 100 KB)

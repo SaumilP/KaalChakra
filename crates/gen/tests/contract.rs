@@ -167,3 +167,18 @@ fn share_cards_render_in_both_languages() {
         1
     );
 }
+
+#[test]
+fn alarm_feed_adds_one_valarm_per_event() {
+    let eph = SwissBackend::new().unwrap();
+    let rules = load_rules().unwrap();
+    let info = catalogue(&rules);
+    let c = city("ahmedabad").unwrap();
+    let years = vec![build_year(&eph, &rules, c, 2026)];
+    let feed = gen::ics(c, "all", &years, &info);
+    let with = reminders::ics::add_alarms(&feed, reminders::ics::Trigger::AfterStart(420));
+    let events = feed.matches("BEGIN:VEVENT").count();
+    assert!(events > 20);
+    assert_eq!(with.matches("BEGIN:VALARM").count(), events);
+    assert!(with.contains("TRIGGER;RELATED=START:PT7H"));
+}
