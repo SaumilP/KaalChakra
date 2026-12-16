@@ -52,6 +52,9 @@ pub const KEYS: &[&str] = &[
     "tomorrow",
     "days_later",
     "rahu_alert",
+    "open_app",
+    "quit",
+    "notifications_on",
     "source",
     "why_tithi",
     "why_nakshatra",
@@ -111,6 +114,9 @@ pub const KEYS: &[&str] = &[
 /// The footer and the long explanatory paragraphs are English-only by decision (see docs/i18n-review.md).
 pub const FALLBACK_TO_EN: &[&str] = &[
     "install_hint",
+    "notifications_on",
+    "open_app",
+    "quit",
     "source",
     "subscribe",
     "verify",

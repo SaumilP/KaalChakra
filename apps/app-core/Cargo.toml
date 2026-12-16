@@ -1,0 +1,20 @@
+[package]
+name = "app-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Shared native-shell logic for KaalChakra (desktop now, Android and iOS later): preferences, data loading, tray summary, due notifications and deep links. Pure Rust, no windowing or OS dependencies."
+
+[dependencies]
+calendar-data.workspace = true
+i18n.workspace = true
+reminders.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+gen = { path = "../../crates/gen" }
+festivals.workspace = true
+astro.workspace = true

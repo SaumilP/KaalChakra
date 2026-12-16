@@ -82,6 +82,12 @@ against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen
   Mar 4 and Oct 26 2027) are pinned as regression snapshots and have not been cross-checked against two almanacs.
 - **Bhadra Puchchha fraction** (65% to 75%) was calibrated on Holika Dahan 2017-2026; 2027 (Mar 22) is held out and agrees.
 
+## Desktop app (workstream J) — please verify
+
+- Gujarati wording of the three desktop menu strings in `crates/i18n/src/lib.rs`: `open_app` (કાળચક્ર ખોલો), `quit` (બહાર નીકળો),
+  `notifications_on` (સૂચનાઓ ચાલુ). Drafts, not read by a native speaker.
+- Desktop notification and tray behaviour on macOS and Windows has not been run on real machines; see `docs/desktop.md`.
+
 ## Regional calendars (workstream F) — please verify
 
 Computed with the same engine and checked by an independent agent against public listings (sources are in the test file

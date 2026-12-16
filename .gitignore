@@ -7,3 +7,7 @@
 .vercel/
 .env
 .env.*
+
+# Tauri desktop shell (separate cargo workspace)
+/apps/desktop/src-tauri/target/
+/apps/desktop/src-tauri/gen/
