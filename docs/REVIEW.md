@@ -81,3 +81,28 @@ against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen
 - **Vaishnava Ekadashi twins** computed for 2024-2027 (Mar 7, Jun 3, Jun 18, Oct 28 2024; Mar 26 2025; May 27 2026;
   Mar 4 and Oct 26 2027) are pinned as regression snapshots and have not been cross-checked against two almanacs.
 - **Bhadra Puchchha fraction** (65% to 75%) was calibrated on Holika Dahan 2017-2026; 2027 (Mar 22) is held out and agrees.
+
+## Regional calendars (workstream F) — please verify
+
+Computed with the same engine and checked by an independent agent against public listings (sources are in the test file
+headers). Still unchecked, please compare with a Telugu, Marathi, Tamil, Kerala and Bengali almanac: Puthandu 2016 to
+2022 and 2028 to 2036, Pohela Boishakh 2016 and 2028 to 2036, Malayalam month starts other than Vishu, and all dates
+after 2026.
+
+- **Vishu 2026**: the engine gives 14 April, Wikipedia gives 15 April. Mesha sankranti is 09:32 IST on 14 April (Lahiri,
+  true Sun); the Aparahna rule keeps the month on that date. Kerala almanacs use their own computation. Pinned in
+  `crates/panchang/tests/regional_dates.rs` so that it cannot change unnoticed. Malayalam month starts can be a day off
+  in other years too.
+- **Gudi Padwa / Ugadi 2017** (28 or 29 March): Pratipada begins after the 28 March sunrise and ends before the 29 March
+  sunrise. The engine says 28 March (Mumbailive and Drik agree); some Gulf and European listings print 29 March. Pinned
+  as 28 March. The same rule gives 19 March 2026, which matches Wikipedia.
+- **Ugadi / Gudi Padwa** 2016 to 2026 (Pune) are confirmed from at least one public source (2016 from one only). The
+  engine's 2027 to 2036 dates are unchecked.
+- **Pohela Boishakh (West Bengal)**: 14 April in 2016, 2020, 2024, 2028, 2032, 2036 and 15 April in other years. The
+  Bangladesh civil calendar always uses 14 April and is not modelled.
+- **Puthandu**: 14 April in every year 2016 to 2036.
+- **Bengali, Malayalam and Tamil sankranti rules** are as documented in `docs/regional-calendars.md`. The Bengali
+  rule is stated in sources in terms of midnight; please confirm it against the printed West Bengal panchang.
+- **Purnimanta labels** around an Adhik month, **Samvatsara names** where Gujarati or North Indian almanacs use Jupiter's
+  true motion, and **Kollam / Bangabda year numbers on the changeover day** are not verified.
+

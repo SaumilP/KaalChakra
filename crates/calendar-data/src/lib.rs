@@ -3,6 +3,7 @@
 //! 1440 for events after midnight). The crate has no astronomy dependencies.
 
 pub mod muhurat;
+pub mod regional;
 
 use serde::{Deserialize, Serialize};
 

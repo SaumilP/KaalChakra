@@ -18,6 +18,7 @@
 - `/share` gets open CORS like `/api` and `/ics`.
 - Schema now describes the optional `polar` and `eclipses` day fields (added by the engine workstream, additive).
 - The columnar `*.min.json` omits `polar` and `eclipses`; use the year or month files for those.
+- New file `/api/v1/{city}/regional/{year}.json` (`RegionalYear`): Ugadi, Gudi Padwa and other lunisolar new years, Tamil, Malayalam and Bengali month starts, era years and Samvatsara ids. Metadata only; day records are not duplicated.
 - No existing field changed.
 
 ## 1.0.0

@@ -4,6 +4,7 @@
 //! Julian Days (UT). Indices are 1-based: tithi 1..=30, nakshatra 1..=27, yoga 1..=27, karana 1..=60.
 
 pub mod calendar;
+pub mod regional;
 pub use calendar_data::muhurat;
 
 use astro::{julian_day, Ephemeris, Error, GeoLocation};

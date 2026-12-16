@@ -70,6 +70,18 @@ paths:
             application/json:
               schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/NextFestivals" }
         "404": { description: Unknown city }
+  /api/v1/{city}/regional/{year}.json:
+    get:
+      summary: Regional calendar metadata (Ugadi, Gudi Padwa, Puthandu, Vishu, Pohela Boishakh, Samvatsara names)
+      operationId: getRegionalYear
+      parameters: [{ $ref: "#/components/parameters/city" }, { $ref: "#/components/parameters/year" }]
+      responses:
+        "200":
+          description: Lunisolar new years and solar month starts for the Gregorian year
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/RegionalYear" }
+        "404": { description: Unknown city or year }
   /api/v1/{city}/{year}.json:
     get:
       summary: A full year, one record per civil day
