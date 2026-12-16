@@ -26,3 +26,7 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
+
+# Tests and the oracle comparisons run the pure-Rust ephemeris thousands of times; optimise it even in debug builds.
+[profile.dev.package.swisseph-rs]
+opt-level = 3

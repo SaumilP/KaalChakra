@@ -1,0 +1,53 @@
+    <ul class="toc">
+      <li><a href="#terms">Reading a day</a></li>
+      <li><a href="#muhurat">Choghadiya and Rahu kaal</a></li>
+      <li><a href="#calendars">Amanta, Samvat</a></li>
+      <li><a href="#feeds">Calendar feeds</a></li>
+      <li><a href="#api">Data files</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <h2 id="terms">Reading a day</h2>
+    <h3>Tithi</h3>
+    <p>A lunar day. The Moon gains 12 degrees on the Sun for each tithi, so there are 30 in a lunar month, and each lasts between roughly 19 and 26 hours. The first 15 belong to the bright half (<strong>Shukla paksha</strong>, "Sud" in Gujarati) ending on Purnima, the last 15 to the dark half (<strong>Krishna paksha</strong>, "Vad") ending on Amavasya. A day is named by the tithi at sunrise. A tithi can start and end within one day (it is "skipped") or span two sunrises (it is "repeated").</p>
+    <h3>Nakshatra</h3>
+    <p>The Moon's position among 27 equal divisions of the sky, each 13 degrees 20 minutes wide, such as Ashwini, Rohini or Pushya.</p>
+    <h3>Yoga</h3>
+    <p>One of 27 periods based on the sum of the Sun's and Moon's longitudes, again in steps of 13 degrees 20 minutes, such as Vishkambha or Siddhi.</p>
+    <h3>Karana</h3>
+    <p>Half a tithi, so about 60 per month, drawn from 11 names (seven that repeat and four fixed ones).</p>
+    <h3>Times</h3>
+    <p>Times are local to the selected city. A time past midnight (for example when a tithi ends at 01:30 the next morning) is shown against the day it belongs to.</p>
+    <h2 id="muhurat">Choghadiya, Rahu kaal and other windows</h2>
+    <ul>
+      <li><strong>Choghadiya:</strong> daytime (sunrise to sunset) and night (sunset to next sunrise) are each split into eight equal parts, each given one of seven names: <em>Amrit, Shubh, Labh</em> (considered good), <em>Chal</em> (neutral) and <em>Udveg, Kaal, Rog</em> (considered inauspicious). The first name depends on the weekday.</li>
+      <li><strong>Rahu kaal, Yamaganda, Gulika:</strong> three windows, each one eighth of the daytime, whose position depends on the weekday. Many families avoid starting new work in them.</li>
+      <li><strong>Abhijit muhurat:</strong> the window around local solar noon, often considered favourable.</li>
+      <li><strong>Brahma muhurta:</strong> the pre-dawn window before sunrise used for prayer and study.</li>
+    </ul>
+    <p>These windows are traditional guidance, not predictions. Practices differ between families and regions.</p>
+    <h2 id="calendars">Amanta, Purnimanta and the Samvat years</h2>
+    <p>In the <strong>Amanta</strong> scheme (used in Gujarat, Maharashtra and the south) a month runs from one new moon to the next. In the <strong>Purnimanta</strong> scheme (used across most of north India) the dark half is counted with the following month, so the same day carries a different month name for 15 days of every month. KalaChakra uses Amanta, with Vad and Sud as Gujaratis use them.</p>
+    <p><strong>Vikram Samvat</strong> is 56 or 57 years ahead of the Gregorian year, and in Gujarat the new year starts on Kartik Sud 1 (the day after Diwali). <strong>Shaka Samvat</strong> is 78 or 79 years behind, and starts on Chaitra Sud 1.</p>
+    <h2 id="feeds">Subscribing with calendar feeds</h2>
+    <p>Every city has iCalendar feeds, one per tradition: <code>all</code>, <code>hindu</code>, <code>gujarati</code>, <code>jain</code>, <code>vrat</code> and <code>holiday</code>. The address looks like this:</p>
+    <pre><code>https://&lt;this site&gt;/ics/ahmedabad/all.ics</code></pre>
+    <ul>
+      <li><strong>Google Calendar:</strong> Other calendars, then From URL, then paste the address.</li>
+      <li><strong>Apple Calendar:</strong> File, then New Calendar Subscription.</li>
+      <li><strong>Outlook:</strong> Add calendar, then Subscribe from web.</li>
+    </ul>
+    <p>Your calendar app fetches the feed on its own schedule; KalaChakra does not know who subscribes. Use the link in the calendar's footer to copy the address for your selected city.</p>
+    <h2 id="api">Using the data files</h2>
+    <p>All data is pre-computed and served as static JSON with open CORS, so it works from websites, bots and apps. No key and no sign-up. For example:</p>
+    <pre><code>/api/v1/meta.json
+/api/v1/cities.json
+/api/v1/festivals.json
+/api/v1/ahmedabad/2026.json</code></pre>
+    <p>The format is documented in <a href="https://github.com/SaumilP/KaalChakra/blob/main/docs/API.md" rel="noopener">docs/API.md</a>. (Search engines are asked to skip these files; that does not limit you.) Please cache responses and be kind to the free hosting.</p>
+    <h2 id="faq">FAQ</h2>
+    <details><summary>A date differs from my family's almanac. Who is right?</summary><p>Possibly neither: traditions differ. Check the <a href="https://github.com/SaumilP/KaalChakra/blob/main/docs/REVIEW.md" rel="noopener">known differences</a>, then see <a href="/contact">Contact</a> to report it with the almanac's name and year.</p></details>
+    <details><summary>Why is a festival on a different day than the tithi suggests?</summary><p>Some festivals follow the tithi at a particular time of day (for example moonrise or midnight), not at sunrise. Rules are in the open data files.</p></details>
+    <details><summary>Does it work offline?</summary><p>Yes. After the first visit the app and any years you have viewed are saved in your browser's cache, so they open without a connection.</p></details>
+    <details><summary>My city is missing.</summary><p>Ask for it on GitHub. Cities need coordinates, altitude and a time zone.</p></details>
+    <details><summary>How do I change language or city?</summary><p>Use the selectors at the top of the calendar. The choice is remembered on your device only. See <a href="/cookies">Cookies and local storage</a>.</p></details>
+    <details><summary>Is there a mobile app?</summary><p>You can install the website to your home screen now. Android, iOS and desktop apps are planned.</p></details>
