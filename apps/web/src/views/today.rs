@@ -1,8 +1,9 @@
-use crate::components::day_detail::day_detail;
+use crate::components::day_detail::day_detail_ex;
+use crate::components::intro;
+use crate::components::sky::Sky;
 use crate::components::{chips, resource_view, visible};
 use crate::state::{use_range, AppState};
 use crate::util::*;
-use crate::views::hero;
 use leptos::prelude::*;
 
 #[component]
@@ -12,12 +13,27 @@ pub fn TodayView() -> impl IntoView {
     let ahead = use_range(s, move || s.today_iso.get(), 90);
     view! {
         <section class="view view-today">
+            {move || {
+                let _ = s.lang.get();
+                let day = ahead.get().and_then(|r| r.ok()).and_then(|v| v.first().cloned());
+                intro::intro(s, day)
+            }}
             <div class="today-main">
                 {resource_view(s, ahead, 6, move |days| {
                     let _ = (s.lang.get(), s.filters.get());
-                    days.into_iter()
-                        .next()
-                        .map(|d| view! { {hero(s, d.clone())} <div class="today-detail">{day_detail(s, d)}</div> })
+                    days.first().cloned().map(|d| {
+                        view! {
+                            <div class="quad">
+                                {intro::today_card(s, &d)}
+                                {intro::panchang_card(s, &d)}
+                                {intro::moon_card(s, &d)}
+                                {intro::fest_card(s, &days)}
+                            </div>
+                            {intro::quicklinks(s)}
+                            <div class="today-detail">{day_detail_ex(s, d.clone(), true)}</div>
+                            <div class="hero-stage scene"><Sky day=d/></div>
+                        }
+                    })
                 })}
             </div>
             <section class="upcoming">
@@ -36,22 +52,28 @@ pub fn TodayView() -> impl IntoView {
                         .flat_map(|d| visible(d, &cat, f).into_iter().map(move |x| (d.date.clone(), d.weekday, x)))
                         .take(8)
                         .map(|(date, wd, x)| {
+                            let motif = intro::motif(&x.id);
                             view! {
                                 <li>
-                                    <a class="row" href=format!("#/day/{date}") on:click={
+                                    <a class="up-card" href=format!("#/day/{date}") on:click={
                                         let date = date.clone();
                                         move |_| s.focus.set(date.clone())
                                     }>
-                                        <span class="rd">{i18n::number(l, day_of(&date) as i64)}</span>
-                                        <span class="rw">{i18n::weekday_short(l, wd)}</span>
-                                        <span class="rn">{chips(&[x], l)}</span>
-                                        <span class="rt">{i18n::gregorian_month(l, month_of(&date))}</span>
+                                        <span class="up-date">
+                                            <b>{i18n::number(l, day_of(&date) as i64)}</b>
+                                            <span>{i18n::gregorian_month(l, month_of(&date))}</span>
+                                        </span>
+                                        <span class="up-t">
+                                            <span class="chips wrap">{chips(&[x], l)}</span>
+                                            <span class="muted">{i18n::weekday(l, wd)}</span>
+                                        </span>
+                                        {intro::thumb(motif)}
                                     </a>
                                 </li>
                             }
                         })
                         .collect();
-                    view! { <ul class="list">{rows}</ul> }.into_any()
+                    view! { <ul class="up-grid">{rows}</ul> }.into_any()
                     }
                 }}
             </section>
