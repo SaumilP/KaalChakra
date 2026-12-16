@@ -5,3 +5,4 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+description = "Names and numerals for the Panchang in Gujarati and English. No dependencies."
