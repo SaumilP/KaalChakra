@@ -36,7 +36,8 @@ function layout({ slug, title, description, body, noindex = false }) {
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-  <meta name="theme-color" content="#2E1A6B">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141A22" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KaalChakra">
   <meta property="og:title" content="${esc(fullTitle)}">

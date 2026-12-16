@@ -11,16 +11,20 @@ Source of truth: the `:root` tokens at the top of `apps/web/assets/style.css`. T
 ## Colour tokens
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--bg` / `--bg-2` | `#F6F3FC` / `#EEE8FA` | `#0D0919` / `#150F2B` | page |
-| `--surface` / `--surface-2` | `#FFFFFF` / `#F3EFFB` | `#1A1432` / `#241C45` | cards, wells |
-| `--ink` | `#1B1534` | `#F3EFFF` | text (>= 14:1) |
-| `--muted` | `#5B5576` | `#B7AED6` | secondary text (>= 5.5:1) |
-| `--primary` (text) / `--primary-solid` | `#4527C8` | `#BBAEFF` / `#6A4DF5` | links, active pills |
-| `--accent` | `#C4246A` | `#FF7DAB` | highlights |
-| `--saffron` / `--saffron-ink` | `#F97316` / `#B34100` | `#F97316` / `#FFB070` | today ring; text variant for contrast |
-| `--teal` | `#0F766E` | `#4FD1BF` | Jain, auspicious |
-| `--bad` | `#B42318` | `#FF8F85` | Sundays, inauspicious |
-Festival chips: default indigo to magenta, vrat deep orange, Jain teal, holiday red; all carry white text at >= 5:1.
+| `--bg` / `--bg-2` | `#FAF7F0` / `#F3EDE1` | `#141A22` / `#1A222D` | page (porcelain / night slate) |
+| `--surface` / `--surface-2` | `#FFFFFF` / `#F6F1E7` | `#1F2833` / `#27323F` | cards, wells |
+| `--ink` | `#242D35` | `#F2EDE3` | text (>= 12:1) |
+| `--muted` | `#5E666B` | `#B4B9BC` | secondary text (>= 5.5:1) |
+| `--primary` (text) / `--primary-solid` | `#A34428` | `#EBA588` / `#B5502F` | terracotta: links, active pills, primary buttons |
+| `--accent` | `#DCA45B` | `#E7B877` | gold, decorative only (never small text) |
+| `--saffron` / `--saffron-ink` | `#D9822B` / `#8A3F12` | `#E39A4C` / `#F0B27A` | today ring; text variant for contrast |
+| `--teal` / `--good` | `#35664D` | `#7FC4A0` | Jain, favourable |
+| `--bad` | `#963F36` | `#F0948A` | Sundays, caution |
+| `--celestial` / `--neutral` | `#24364D` / `#526579` | `#9DB3CF` | restrained indigo for night and astronomy |
+| `--ring` | `#235A96` | `#7FB2E6` | focus ring |
+Festival chips: default terracotta, vrat ochre, Jain green, holiday brick; all carry white text at >= 5:1. Palette from the independent design kit
+(Dec 2026); fonts stay Anek Gujarati, Hind Vadodara and Plus Jakarta Sans (the kit's serif headings were not adopted: Saumil asked for calm, legible
+Gujarati). The logo is the kit's orbital mark on porcelain (`scripts/gen_icons.py`); its trademark and identity still need an independent check.
 
 ## Type
 Scale: 12, 14, 16, 20, 25.6, 35, 67 px (`--t-xs` to `--t-hero`). Display font only for headings and big numerals. English pairs Plus Jakarta Sans.
