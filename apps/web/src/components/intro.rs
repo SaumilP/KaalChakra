@@ -511,3 +511,86 @@ pub fn quicklinks(s: AppState) -> impl IntoView {
         </nav>
     }
 }
+
+/// "Right now" strip for today: the running choghadiya, Rahu kaal and the next auspicious interval.
+/// Computed once per render from the city's local time; hidden for other days.
+pub fn now_strip(s: AppState, d: &DayRecord) -> impl IntoView {
+    use calendar_data::muhurat;
+    let l = s.lang.get();
+    if d.date != s.today_iso.get_untracked() {
+        return ().into_any();
+    }
+    let tz = calendar_data::city(&s.city.get_untracked())
+        .map(|c| c.tz)
+        .unwrap_or("Asia/Kolkata");
+    let now = minutes_now_in(tz);
+    let min = |w: f64| (w * 1440.0).round() as i32;
+    let (rise, set, next) = (
+        d.sunrise as f64 / 1440.0,
+        d.sunset as f64 / 1440.0,
+        d.next_sunrise as f64 / 1440.0,
+    );
+    let mut slots = muhurat::day_choghadiya(d.weekday, rise, set);
+    slots.extend(muhurat::night_choghadiya(d.weekday, set, next));
+    let running = slots
+        .iter()
+        .find(|(_, w)| min(w.start) <= now && now < min(w.end))
+        .cloned();
+    let upcoming = slots
+        .iter()
+        .find(|(k, w)| k.is_auspicious() && min(w.start) > now)
+        .cloned();
+    let rahu = muhurat::rahu_kaal(d.weekday, rise, set);
+    let (rs, re) = (min(rahu.start), min(rahu.end));
+    let tile =
+        |cls: &'static str, ico: &'static str, label: &'static str, value: String, sub: String| {
+            view! {
+                <li class=format!("ns {cls}")>
+                    <span class="ns-i">{icon(ico)}</span>
+                    <span class="ns-t"><b>{label}</b><strong>{value}</strong><i>{sub}</i></span>
+                </li>
+            }
+        };
+    let now_tile = running.map(|(k, w)| {
+        let cls = if k.is_auspicious() { "good" } else { "bad" };
+        tile(
+            cls,
+            "chogh",
+            t(l, "cho_now"),
+            i18n::choghadiya(l, k as u8).to_string(),
+            format!("{} {}", t(l, "until"), i18n::clock(l, min(w.end))),
+        )
+    });
+    let rahu_tile = (now < re).then(|| {
+        let running = now >= rs;
+        tile(
+            "bad",
+            "moon",
+            t(l, "rahu"),
+            if running {
+                t(l, "cho_now").to_string()
+            } else {
+                format!("{} – {}", i18n::clock(l, rs), i18n::clock(l, re))
+            },
+            if running {
+                format!("{} {}", t(l, "until"), i18n::clock(l, re))
+            } else {
+                String::new()
+            },
+        )
+    });
+    let next_tile = upcoming.map(|(k, w)| {
+        tile(
+            "good",
+            "sun",
+            t(l, "next_good"),
+            i18n::choghadiya(l, k as u8).to_string(),
+            format!(
+                "{} – {}",
+                i18n::clock(l, min(w.start)),
+                i18n::clock(l, min(w.end))
+            ),
+        )
+    });
+    view! { <ul class="nowstrip plain" aria-label=t(l, "next_good")>{now_tile}{rahu_tile}{next_tile}</ul> }.into_any()
+}

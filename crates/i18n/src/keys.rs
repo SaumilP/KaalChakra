@@ -126,6 +126,7 @@ pub const KEYS: &[&str] = &[
     "ex_moon_d",
     "ex_nak_d",
     "ex_learn_d",
+    "next_good",
     "intro_eyebrow",
     "intro_h",
     "intro_sub",
@@ -210,6 +211,7 @@ pub const KEYS: &[&str] = &[
 /// Keys that non-Gujarati, non-English languages deliberately show in English until a native reviewer supplies text.
 /// The footer and the long explanatory paragraphs are English-only by decision (see docs/i18n-review.md).
 pub const FALLBACK_TO_EN: &[&str] = &[
+    "next_good",
     "wheel_alt",
     "cho_wheel",
     "cho_selected",
