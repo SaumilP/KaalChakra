@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /ics/
+
+Sitemap: https://kaal-chakra.vercel.app/sitemap.xml

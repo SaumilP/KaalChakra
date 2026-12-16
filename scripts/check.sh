@@ -38,10 +38,15 @@ step "generator smoke test (2 cities, 1 year)"
 OUT="$(mktemp -d)"; cargo run -q --release -p gen -- --out "$OUT" --from 2026 --to 2026 --cities ahmedabad,london >/dev/null
 test -s "$OUT/api/v1/ahmedabad/2026.json" && test -s "$OUT/ics/london/all.ics" && echo ok; rm -rf "$OUT"
 
+step "info pages build and validate (links, SEO tags, CSP-safe markup)"
+node apps/web/pages/build.mjs --check
+
 if [ "$FULL" = 1 ]; then
   step "trunk build and browser smoke test"
   (cd apps/web && trunk build --release)
   cargo run -q --release -p gen -- --out dist --from 2026 --to 2026 --cities ahmedabad,london
+  node apps/web/pages/build.mjs dist
   node scripts/smoke.mjs dist
+  node apps/web/pages/smoke.mjs dist
 fi
 printf '\nALL CHECKS PASSED\n'

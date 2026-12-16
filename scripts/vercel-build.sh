@@ -21,4 +21,6 @@ fi
 rm -rf dist
 (cd apps/web && trunk build --release)
 cargo run --release -p gen -- --out dist
+command -v node >/dev/null || { echo "node is required to build the info pages" >&2; exit 1; }
+node apps/web/pages/build.mjs dist   # info pages, sitemap.xml, robots.txt (set SITE_URL for the production origin)
 echo "built $(du -sh dist | cut -f1) into dist/"
