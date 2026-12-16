@@ -23,6 +23,7 @@ pub fn TodayView() -> impl IntoView {
                     let _ = (s.lang.get(), s.filters.get());
                     days.first().cloned().map(|d| {
                         view! {
+                            {intro::now_strip(s, &d)}
                             <div class="bento">
                             <div class="quad">
                                 {intro::today_card(s, &d)}

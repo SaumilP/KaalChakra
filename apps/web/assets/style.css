@@ -830,8 +830,8 @@ h1,h2,h3{text-wrap:balance}
 .bento .today-detail .card:nth-child(2){grid-row:auto}
 @media (min-width:700px) and (max-width:1099px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bento .suncard,.bento .kaalcard,.bento .cho-card,.bento .quick{grid-column:1/-1}
-  .bento .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bento .suncard,.bento .cho-card{grid-column:1/-1}
+  .bento .quick{order:6;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 }
 @media (min-width:1100px){
   .bento{grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -846,3 +846,18 @@ h1,h2,h3{text-wrap:balance}
   .bento .suncard .sc-moons{grid-template-columns:repeat(3,minmax(0,1fr))}
   .bento .suncard .sc-m{flex-direction:column;text-align:center}.bento .suncard .sc-m span:last-child{align-items:center}
 }
+
+/* "right now" strip above the bento grid (today only) */
+.nowstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-3);margin:0 0 var(--s-3)}
+.ns{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);box-shadow:var(--edge),var(--shadow-1);animation:lift .5s var(--ease) both}
+.ns:nth-child(2){animation-delay:60ms}.ns:nth-child(3){animation-delay:120ms}
+.ns.good{background:linear-gradient(135deg,var(--good-bg),var(--surface) 80%)}
+.ns.bad{background:linear-gradient(135deg,var(--bad-bg),var(--surface) 80%)}
+.ns-i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--primary);border:1px solid var(--line)}
+.ns-i .ico-svg{width:22px;height:22px}
+.ns-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.ns-t b{font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+:root:lang(gu) .ns-t b,:root:lang(hi) .ns-t b{text-transform:none;letter-spacing:0}
+.ns-t strong{font-family:var(--f-display);font-size:var(--t-lg)}
+.ns-t i{font-style:normal;font-size:var(--t-sm);color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.nowstrip{grid-template-columns:minmax(0,1fr);gap:var(--s-2)}.ns{padding:10px 14px}.ns-i{width:34px;height:34px}.ns-t{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.ns-t b{grid-column:1/-1}.ns-t strong{font-size:var(--t-md)}}

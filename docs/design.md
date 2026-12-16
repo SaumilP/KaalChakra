@@ -90,3 +90,6 @@ Welcome band as a full background (from Saumil's snippet): warm sky gradient (`-
 
 ## Bento home and sun/moon card
 The Today page is one 12-column CSS grid (`.bento`, 2 columns on tablets, 1 on phones): date card (3 columns, 2 rows), Panchang (5), moon (4), sun and moon (5), upcoming festivals (4), Rahu/Abhijit (4), day and night choghadiya (8 each) and quick links (4). `.quad` and `.detail` use `display: contents` so their cards join the grid, and `order` sets the reading order. The sun and moon card shows sunrise, an arc over hills and sunset on top, and moonrise, moonset and the paksha below. Pages scroll to the top when the view changes.
+
+## Right now strip
+Today shows a strip above the bento grid with the running choghadiya, Rahu kaal (running or next window) and the next auspicious interval (Amrit, Shubh or Labh). It is computed once per render from the city's local time (`intro::now_strip`) and is hidden on other days. On phones the tiles are compact and stacked. Before sunrise the running tile is omitted, because the previous night's intervals are not in today's record.

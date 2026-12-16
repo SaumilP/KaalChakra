@@ -147,6 +147,7 @@ pub static DATA: Data = Data {
         ("ex_moon_d", "Moon phase, tithi, moonrise and moonset"),
         ("ex_nak_d", "The 27 nakshatras and when each is current"),
         ("ex_learn_d", "Plain-language guides to the Panchang"),
+        ("next_good", "Next auspicious"),
         ("intro_eyebrow", "THE INDIAN CALENDAR"),
         ("intro_h", "Time, tradition and cosmic rhythm"),
         ("intro_sub", "Your complete Panchang, calendar and cultural guide, rooted in Indian wisdom."),
