@@ -2,8 +2,8 @@
 # Vercel build: compile the Leptos web app with trunk, generate the static data API (JSON + .ics), then make the
 # HTML CSP-clean. Vercel has no Rust toolchain, so install a pinned one first.
 #
-# Caching (see docs/deploy.md): Vercel restores node_modules between builds of a project, so toolchain, cargo
-# registry, target/ and the generated data live in node_modules/.cache/kalachakra. The data is keyed by a hash of
+# Data comes from the prebuilt archive when one exists (docs/deploy.md). Caching: Vercel restores node_modules between
+# builds of a project, so toolchain, cargo registry, target/ and the data live in node_modules/.cache/kalachakra. The data is keyed by a hash of
 # everything that can change it, so a web-only change skips the long generation step.
 # Set KC_NO_CACHE=1 to force a cold build. Local runs can use KC_CACHE_DIR=/some/dir.
 set -euo pipefail
@@ -53,24 +53,45 @@ rm -rf dist
 (cd apps/web && trunk build --release --locked)
 lap "trunk build"
 
-# Generated data, keyed by everything that can change it.
-KEY=$(
-  { git ls-files -z crates/astro crates/panchang crates/festivals crates/calendar-data crates/i18n crates/gen data Cargo.lock \
-      2>/dev/null || find crates data Cargo.lock -type f -print0; } \
-  | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-24
-)
+# Static data (API JSON, .ics). Three sources, fastest first; the first that works wins:
+#  1. the build cache (node_modules/.cache), keyed by KEY;
+#  2. the archive prebuilt by .github/workflows/data.yml, published as release `data-KEY` and checksum-verified;
+#  3. generating it here (slow, about 8 minutes on 2 vCPUs). KC_NO_PREBUILT=1 skips step 2.
+KEY=$(bash scripts/data-key.sh)
 DATA="$CACHE/data-$KEY"
+REPO="${KC_DATA_REPO:-SaumilP/KaalChakra}"
 if [ -f "$DATA/.complete" ]; then
   echo "[build] data cache hit ($KEY)"
 else
-  echo "[build] data cache miss ($KEY): generating"
   rm -rf "$CACHE"/data-* "$CACHE/data-tmp"
-  cargo run --release --locked -p gen -- --out "$CACHE/data-tmp"
+  mkdir -p "$CACHE/data-tmp"
+  NAME="kalachakra-data-$KEY.tar.gz"
+  URL="https://github.com/$REPO/releases/download/data-$KEY"
+  if [ "${KC_NO_PREBUILT:-0}" != 1 ] \
+     && curl --proto '=https' --tlsv1.2 -sSfL --retry 3 -o "$CACHE/dl-$NAME" "$URL/$NAME" \
+     && curl --proto '=https' --tlsv1.2 -sSfL --retry 3 -o "$CACHE/dl-$NAME.sha256" "$URL/$NAME.sha256" \
+     && echo "$(cut -d' ' -f1 "$CACHE/dl-$NAME.sha256")  $CACHE/dl-$NAME" | sha256sum -c --quiet - \
+     && tar -xzf "$CACHE/dl-$NAME" -C "$CACHE/data-tmp" \
+     && [ "$(cat "$CACHE/data-tmp/.data-key")" = "$KEY" ]; then
+    echo "[build] prebuilt data downloaded ($KEY)"
+    rm -f "$CACHE/data-tmp/.data-key"
+  else
+    echo "[build] no usable prebuilt data for $KEY: generating (see docs/deploy.md)"
+    rm -rf "$CACHE/data-tmp" && mkdir -p "$CACHE/data-tmp"
+    cargo run --release --locked -p gen -- --out "$CACHE/data-tmp" --part static
+  fi
+  rm -f "$CACHE"/dl-*
   touch "$CACHE/data-tmp/.complete"
   mv "$CACHE/data-tmp" "$DATA"
 fi
 cp -a "$DATA/." dist/ && rm -f dist/.complete
-lap "data"
+lap "static data"
+
+# Date-dependent files (today.json, next-festivals.json, share cards) are generated on every build, but only for the
+# current and next year, so a daily deploy stays cheap.
+YEAR=$(date -u +%Y)
+cargo run --release --locked -p gen -- --out dist --part dynamic --from "$YEAR" --to "$((YEAR + 1))"
+lap "dynamic data"
 
 command -v node >/dev/null || { echo "node is required to build the info pages" >&2; exit 1; }
 node apps/web/pages/build.mjs dist   # info pages, sitemap.xml, robots.txt (set SITE_URL for the production origin)

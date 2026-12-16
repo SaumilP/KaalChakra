@@ -12,6 +12,11 @@
 //! Extra flags: `--today YYYY-MM-DD` (date for today.json, default: now), `--share-cities a,b|none`,
 //! `--share-days N` (share cards cover `today` and the N-1 days after it, default 90, for a few cities;
 //! see `DEFAULT_SHARE_CITIES`).
+//!
+//! `--part static|dynamic|all` (default `all`) splits the output so the slow, input-only half can be prebuilt:
+//! `static` is everything that depends only on the engine, rules and city list; `dynamic` is what depends on the
+//! date (`today.json`, `next-festivals.json`, share cards) and only needs the years around `--today`.
+//! See docs/deploy.md.
 
 use astro::{Ayanamsa, SwissBackend};
 use calendar_data::{city, City, YearData, CITIES, FIRST_YEAR, LAST_YEAR, SCHEMA_VERSION};
@@ -43,6 +48,10 @@ struct Args {
     share_cities: Vec<&'static City>,
     share_days: usize,
     ayanamsa: Ayanamsa,
+    /// Write the input-only files (catalogues, yearly data, `.ics`).
+    emit_static: bool,
+    /// Write the date-dependent files (`today.json`, `next-festivals.json`, share cards).
+    emit_dynamic: bool,
 }
 
 /// Cities that get share cards by default (a card is about 30 KB, so the set stays small).
@@ -67,6 +76,7 @@ fn parse_args() -> Args {
     let mut share_cities: Option<Vec<&'static City>> = None;
     let mut share_days = DEFAULT_SHARE_DAYS;
     let mut ayanamsa = Ayanamsa::Lahiri;
+    let (mut emit_static, mut emit_dynamic) = (true, true);
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         match a.as_str() {
@@ -99,6 +109,12 @@ fn parse_args() -> Args {
                 ayanamsa =
                     Ayanamsa::from_id(&id).unwrap_or_else(|| panic!("unknown ayanamsa {id}"));
             }
+            "--part" => match it.next().as_deref() {
+                Some("static") => (emit_static, emit_dynamic) = (true, false),
+                Some("dynamic") => (emit_static, emit_dynamic) = (false, true),
+                Some("all") => (emit_static, emit_dynamic) = (true, true),
+                _ => panic!("--part needs static, dynamic or all"),
+            },
             other => panic!("unknown argument {other}"),
         }
     }
@@ -111,6 +127,8 @@ fn parse_args() -> Args {
         share_cities: share_cities.unwrap_or_else(|| city_list(&DEFAULT_SHARE_CITIES.join(","))),
         share_days,
         ayanamsa,
+        emit_static,
+        emit_dynamic,
     }
 }
 
@@ -124,32 +142,34 @@ fn main() {
     let info = catalogue(&rules);
     let api = args.out.join("api/v1");
 
-    write(
-        api.join("cities.json"),
-        serde_json::to_vec(&CITIES.to_vec()).unwrap(),
-    );
-    write(
-        api.join("festivals.json"),
-        serde_json::to_vec(&info).unwrap(),
-    );
-    write(
-        api.join("meta.json"),
-        serde_json::to_vec(&serde_json::json!({
-            "schema": SCHEMA_VERSION, "first_year": args.from, "last_year": args.to,
-            "ayanamsa": args.ayanamsa.id(), "month_system": "amanta", "ephemeris": "swiss-ephemeris (moshier)",
-            "api": "v1", "openapi": "openapi.yaml", "schema_file": "schema/kalachakra-v1.schema.json",
-        }))
-        .unwrap(),
-    );
+    if args.emit_static {
+        write(
+            api.join("cities.json"),
+            serde_json::to_vec(&CITIES.to_vec()).unwrap(),
+        );
+        write(
+            api.join("festivals.json"),
+            serde_json::to_vec(&info).unwrap(),
+        );
+        write(
+            api.join("meta.json"),
+            serde_json::to_vec(&serde_json::json!({
+                "schema": SCHEMA_VERSION, "first_year": args.from, "last_year": args.to,
+                "ayanamsa": args.ayanamsa.id(), "month_system": "amanta", "ephemeris": "swiss-ephemeris (moshier)",
+                "api": "v1", "openapi": "openapi.yaml", "schema_file": "schema/kalachakra-v1.schema.json",
+            }))
+            .unwrap(),
+        );
 
-    write(
-        api.join("openapi.yaml"),
-        include_str!("../../../api-spec/openapi.yaml"),
-    );
-    write(
-        api.join("schema/kalachakra-v1.schema.json"),
-        include_str!("../../../api-spec/schema/kalachakra-v1.schema.json"),
-    );
+        write(
+            api.join("openapi.yaml"),
+            include_str!("../../../api-spec/openapi.yaml"),
+        );
+        write(
+            api.join("schema/kalachakra-v1.schema.json"),
+            include_str!("../../../api-spec/schema/kalachakra-v1.schema.json"),
+        );
+    }
 
     let renderer = share::Renderer::new();
     let now = std::time::SystemTime::now()
@@ -177,25 +197,27 @@ fn main() {
                 let i = next.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
                 let Some((c, year)) = jobs.get(i) else { break };
                 let data = build_year(&eph, &rules, c, *year);
-                write(
-                    api.join(format!("{}/{}.json", c.id, year)),
-                    serde_json::to_vec(&data).unwrap(),
-                );
-                write(
-                    api.join(format!("{}/{}.min.json", c.id, year)),
-                    serde_json::to_vec(&endpoints::columnar(&data)).unwrap(),
-                );
-                write(
-                    api.join(format!("{}/regional/{}.json", c.id, year)),
-                    serde_json::to_vec(&gen::regional::build_regional(&eph, c, &data)).unwrap(),
-                );
-                for (m, month) in endpoints::months(&data) {
+                if args.emit_static {
                     write(
-                        api.join(format!("{}/{}/{:02}.json", c.id, year, m)),
-                        serde_json::to_vec(&month).unwrap(),
+                        api.join(format!("{}/{}.json", c.id, year)),
+                        serde_json::to_vec(&data).unwrap(),
                     );
+                    write(
+                        api.join(format!("{}/{}.min.json", c.id, year)),
+                        serde_json::to_vec(&endpoints::columnar(&data)).unwrap(),
+                    );
+                    write(
+                        api.join(format!("{}/regional/{}.json", c.id, year)),
+                        serde_json::to_vec(&gen::regional::build_regional(&eph, c, &data)).unwrap(),
+                    );
+                    for (m, month) in endpoints::months(&data) {
+                        write(
+                            api.join(format!("{}/{}/{:02}.json", c.id, year, m)),
+                            serde_json::to_vec(&month).unwrap(),
+                        );
+                    }
                 }
-                if args.share_cities.iter().any(|s| s.id == c.id) {
+                if args.emit_dynamic && args.share_cities.iter().any(|s| s.id == c.id) {
                     let from = today_for(c);
                     let to = endpoints::add_days(&from, args.share_days as i64);
                     for day in data.days.iter().filter(|d| d.date >= from && d.date < to) {
@@ -221,17 +243,22 @@ fn main() {
     for c in &args.cities {
         let years_of_city: Vec<YearData> = all.iter().filter(|y| y.city == c.id).cloned().collect();
         let today = today_for(c);
-        if let Some(t) = endpoints::today(&years_of_city, &today) {
-            write(
-                api.join(format!("{}/today.json", c.id)),
-                serde_json::to_vec(&t).unwrap(),
-            );
+        if args.emit_dynamic {
+            if let Some(t) = endpoints::today(&years_of_city, &today) {
+                write(
+                    api.join(format!("{}/today.json", c.id)),
+                    serde_json::to_vec(&t).unwrap(),
+                );
+            }
+            if let Some(n) = endpoints::next_festivals(&years_of_city, &info, &today) {
+                write(
+                    api.join(format!("{}/next-festivals.json", c.id)),
+                    serde_json::to_vec(&n).unwrap(),
+                );
+            }
         }
-        if let Some(n) = endpoints::next_festivals(&years_of_city, &info, &today) {
-            write(
-                api.join(format!("{}/next-festivals.json", c.id)),
-                serde_json::to_vec(&n).unwrap(),
-            );
+        if !args.emit_static {
+            continue;
         }
         // Calendar feeds only cover recent and future years; the JSON API has the full range.
         let years: Vec<YearData> = all
