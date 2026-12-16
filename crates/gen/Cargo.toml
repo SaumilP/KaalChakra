@@ -1,0 +1,24 @@
+[package]
+name = "gen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Generates the static JSON API, .ics feeds and festival catalogue (see README)."
+
+[dependencies]
+astro.workspace = true
+panchang.workspace = true
+festivals.workspace = true
+calendar-data.workspace = true
+i18n.workspace = true
+serde_json.workspace = true
+
+[lib]
+name = "gen"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gen"
+path = "src/main.rs"

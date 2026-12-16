@@ -5,6 +5,11 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+description = "Festival and vrat rule engine: rules are data (TOML), resolved per place against computed Panchang days."
 
 [dependencies]
+astro.workspace = true
 panchang.workspace = true
+calendar-data.workspace = true
+serde.workspace = true
+toml.workspace = true

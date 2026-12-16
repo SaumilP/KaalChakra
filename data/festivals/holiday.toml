@@ -1,0 +1,92 @@
+# Fixed-date holidays observed in Gujarat. Religious holidays that follow other calendars (for example
+# Islamic dates) are not included in v1.
+
+[[festival]]
+id = "new_year"
+name_gu = "નવું વર્ષ (અંગ્રેજી)"
+name_en = "New Year's Day"
+tags = ["holiday"]
+kind = "fixed"
+month = 1
+day = 1
+
+[[festival]]
+id = "uttarayan"
+name_gu = "ઉત્તરાયણ"
+name_en = "Uttarayan (Makar Sankranti)"
+tags = ["hindu", "gujarati", "holiday"]
+kind = "fixed"
+month = 1
+day = 14
+
+[[festival]]
+id = "vasi_uttarayan"
+name_gu = "વાસી ઉત્તરાયણ"
+name_en = "Vasi Uttarayan"
+tags = ["hindu", "gujarati"]
+kind = "fixed"
+month = 1
+day = 15
+
+[[festival]]
+id = "republic_day"
+name_gu = "પ્રજાસત્તાક દિન"
+name_en = "Republic Day"
+tags = ["holiday"]
+kind = "fixed"
+month = 1
+day = 26
+
+[[festival]]
+id = "ambedkar_jayanti"
+name_gu = "આંબેડકર જયંતી"
+name_en = "Ambedkar Jayanti"
+tags = ["holiday"]
+kind = "fixed"
+month = 4
+day = 14
+
+[[festival]]
+id = "gujarat_day"
+name_gu = "ગુજરાત સ્થાપના દિન"
+name_en = "Gujarat Foundation Day"
+tags = ["gujarati", "holiday"]
+kind = "fixed"
+month = 5
+day = 1
+
+[[festival]]
+id = "independence_day"
+name_gu = "સ્વાતંત્ર્ય દિન"
+name_en = "Independence Day"
+tags = ["holiday"]
+kind = "fixed"
+month = 8
+day = 15
+
+[[festival]]
+id = "gandhi_jayanti"
+name_gu = "ગાંધી જયંતી"
+name_en = "Gandhi Jayanti"
+tags = ["gujarati", "holiday"]
+kind = "fixed"
+month = 10
+day = 2
+
+[[festival]]
+id = "sardar_jayanti"
+name_gu = "સરદાર પટેલ જયંતી (રાષ્ટ્રીય એકતા દિવસ)"
+name_en = "Sardar Patel Jayanti (National Unity Day)"
+tags = ["gujarati", "holiday"]
+kind = "fixed"
+month = 10
+day = 31
+
+[[festival]]
+id = "christmas"
+name_gu = "નાતાલ"
+name_en = "Christmas"
+tags = ["holiday"]
+kind = "fixed"
+month = 12
+day = 25

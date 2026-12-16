@@ -1,0 +1,392 @@
+# Hindu festivals. Lunar months are Amanta numbers: 1 Chaitra, 2 Vaishakha, 3 Jyeshtha, 4 Ashadha,
+# 5 Shravana, 6 Bhadrapada, 7 Ashwin, 8 Kartik, 9 Margashirsha, 10 Pausha, 11 Magha, 12 Phalguna.
+# `tithi` counts inside the paksha (1..15; Krishna 15 is Amavasya). `at` is the time of day the tithi
+# must prevail: udaya (sunrise, default), madhyahna, aparahna, pradosh, nishita, moonrise.
+
+[[festival]]
+id = "chaitra_navratri"
+name_gu = "ચૈત્રી નવરાત્રિ"
+name_en = "Chaitra Navratri begins"
+tags = ["hindu", "gujarati"]
+month = 1
+paksha = "shukla"
+tithi = 1
+days = 9
+
+[[festival]]
+id = "ram_navami"
+name_gu = "રામ નવમી"
+name_en = "Ram Navami"
+tags = ["hindu", "gujarati", "holiday"]
+month = 1
+paksha = "shukla"
+tithi = 9
+at = "madhyahna"
+
+[[festival]]
+id = "hanuman_jayanti"
+name_gu = "હનુમાન જયંતી"
+name_en = "Hanuman Jayanti"
+tags = ["hindu", "gujarati"]
+month = 1
+paksha = "shukla"
+tithi = 15
+
+[[festival]]
+id = "gangaur"
+name_gu = "ગણગૌર"
+name_en = "Gangaur"
+tags = ["hindu"]
+month = 1
+paksha = "shukla"
+tithi = 3
+
+[[festival]]
+id = "akshaya_tritiya"
+name_gu = "અક્ષય તૃતીયા"
+name_en = "Akshaya Tritiya"
+tags = ["hindu", "gujarati", "jain"]
+month = 2
+paksha = "shukla"
+tithi = 3
+
+[[festival]]
+id = "buddha_purnima"
+name_gu = "બુદ્ધ પૂર્ણિમા"
+name_en = "Buddha Purnima"
+tags = ["hindu", "holiday"]
+month = 2
+paksha = "shukla"
+tithi = 15
+
+[[festival]]
+id = "ganga_dussehra"
+name_gu = "ગંગા દશેરા"
+name_en = "Ganga Dussehra"
+tags = ["hindu"]
+month = 3
+paksha = "shukla"
+tithi = 10
+
+[[festival]]
+id = "vat_savitri"
+name_gu = "વટ સાવિત્રી (વટ પૂર્ણિમા)"
+name_en = "Vat Savitri (Vat Purnima)"
+tags = ["hindu", "gujarati"]
+month = 3
+paksha = "shukla"
+tithi = 15
+at = "aparahna"
+
+[[festival]]
+id = "rath_yatra"
+name_gu = "રથયાત્રા (અષાઢી બીજ)"
+name_en = "Rath Yatra (Ashadhi Bij)"
+tags = ["hindu", "gujarati", "holiday"]
+month = 4
+paksha = "shukla"
+tithi = 2
+
+[[festival]]
+id = "jaya_parvati_start"
+name_gu = "જયા પાર્વતી વ્રત પ્રારંભ"
+name_en = "Jaya Parvati Vrat begins"
+tags = ["hindu", "gujarati", "vrat"]
+month = 4
+paksha = "shukla"
+tithi = 13
+days = 5
+
+[[festival]]
+id = "guru_purnima"
+name_gu = "ગુરુ પૂર્ણિમા"
+name_en = "Guru Purnima"
+tags = ["hindu", "gujarati"]
+month = 4
+paksha = "shukla"
+tithi = 15
+
+[[festival]]
+id = "nag_panchami"
+name_gu = "નાગ પાંચમ"
+name_en = "Nag Panchami"
+tags = ["hindu", "gujarati"]
+month = 5
+paksha = "krishna"
+tithi = 5
+
+[[festival]]
+id = "randhan_chhath"
+name_gu = "રાંધણ છઠ"
+name_en = "Randhan Chhath"
+tags = ["hindu", "gujarati"]
+month = 5
+paksha = "krishna"
+tithi = 6
+
+[[festival]]
+id = "shitala_satam"
+name_gu = "શીતળા સાતમ"
+name_en = "Shitala Satam"
+tags = ["hindu", "gujarati"]
+month = 5
+paksha = "krishna"
+tithi = 7
+
+[[festival]]
+id = "janmashtami"
+name_gu = "જન્માષ્ટમી"
+name_en = "Janmashtami"
+tags = ["hindu", "gujarati", "holiday"]
+month = 5
+paksha = "krishna"
+tithi = 8
+
+[[festival]]
+id = "raksha_bandhan"
+name_gu = "રક્ષાબંધન (બળેવ)"
+name_en = "Raksha Bandhan (Balev)"
+tags = ["hindu", "gujarati", "holiday"]
+month = 5
+paksha = "shukla"
+tithi = 15
+
+[[festival]]
+id = "ganesh_chaturthi"
+name_gu = "ગણેશ ચતુર્થી"
+name_en = "Ganesh Chaturthi"
+tags = ["hindu", "gujarati", "holiday"]
+month = 6
+paksha = "shukla"
+tithi = 4
+at = "madhyahna"
+
+[[festival]]
+id = "rishi_pancham"
+name_gu = "ઋષિ પાંચમ"
+name_en = "Rishi Pancham"
+tags = ["hindu", "gujarati"]
+month = 6
+paksha = "shukla"
+tithi = 5
+at = "madhyahna"
+
+[[festival]]
+id = "anant_chaturdashi"
+name_gu = "અનંત ચતુર્દશી"
+name_en = "Anant Chaturdashi"
+tags = ["hindu", "gujarati"]
+month = 6
+paksha = "shukla"
+tithi = 14
+
+[[festival]]
+id = "pitru_paksha_start"
+name_gu = "શ્રાદ્ધ પક્ષ પ્રારંભ"
+name_en = "Shraddha (Pitru) Paksha begins"
+tags = ["hindu", "gujarati"]
+month = 6
+paksha = "krishna"
+tithi = 1
+at = "aparahna"
+
+[[festival]]
+id = "sarva_pitru_amavasya"
+name_gu = "સર્વપિતૃ અમાસ"
+name_en = "Sarva Pitru Amavasya"
+tags = ["hindu", "gujarati"]
+month = 6
+paksha = "krishna"
+tithi = 15
+at = "aparahna"
+
+[[festival]]
+id = "navratri"
+name_gu = "નવરાત્રિ (શારદીય)"
+name_en = "Navratri begins"
+tags = ["hindu", "gujarati"]
+month = 7
+paksha = "shukla"
+tithi = 1
+days = 9
+
+[[festival]]
+id = "durgashtami"
+name_gu = "દુર્ગાષ્ટમી"
+name_en = "Durgashtami"
+tags = ["hindu", "gujarati"]
+month = 7
+paksha = "shukla"
+tithi = 8
+
+[[festival]]
+id = "dussehra"
+name_gu = "દશેરા (વિજયાદશમી)"
+name_en = "Dussehra (Vijayadashami)"
+tags = ["hindu", "gujarati", "holiday"]
+month = 7
+paksha = "shukla"
+tithi = 10
+at = "aparahna"
+
+[[festival]]
+id = "sharad_purnima"
+name_gu = "શરદ પૂર્ણિમા"
+name_en = "Sharad Purnima"
+tags = ["hindu", "gujarati"]
+month = 7
+paksha = "shukla"
+tithi = 15
+at = "pradosh"
+
+[[festival]]
+id = "karva_chauth"
+name_gu = "કરવા ચોથ"
+name_en = "Karva Chauth"
+tags = ["hindu"]
+month = 7
+paksha = "krishna"
+tithi = 4
+at = "moonrise"
+
+[[festival]]
+id = "dhanteras"
+name_gu = "ધનતેરસ"
+name_en = "Dhanteras"
+tags = ["hindu", "gujarati"]
+month = 7
+paksha = "krishna"
+tithi = 13
+at = "pradosh"
+
+[[festival]]
+id = "kali_chaudas"
+name_gu = "કાળી ચૌદસ"
+name_en = "Kali Chaudas (Naraka Chaturdashi)"
+tags = ["hindu", "gujarati"]
+month = 7
+paksha = "krishna"
+tithi = 14
+
+[[festival]]
+id = "diwali"
+name_gu = "દિવાળી"
+name_en = "Diwali (Lakshmi Pujan)"
+tags = ["hindu", "gujarati", "jain", "holiday"]
+month = 7
+paksha = "krishna"
+tithi = 15
+at = "pradosh"
+
+[[festival]]
+id = "bestu_varas"
+name_gu = "બેસતું વર્ષ (નૂતન વર્ષ)"
+name_en = "Bestu Varas (Gujarati New Year)"
+tags = ["hindu", "gujarati", "holiday"]
+month = 8
+paksha = "shukla"
+tithi = 1
+
+[[festival]]
+id = "bhai_bij"
+name_gu = "ભાઈ બીજ"
+name_en = "Bhai Bij"
+tags = ["hindu", "gujarati", "holiday"]
+month = 8
+paksha = "shukla"
+tithi = 2
+at = "aparahna"
+
+[[festival]]
+id = "labh_pancham"
+name_gu = "લાભ પાંચમ"
+name_en = "Labh Pancham"
+tags = ["hindu", "gujarati", "jain"]
+month = 8
+paksha = "shukla"
+tithi = 5
+
+[[festival]]
+id = "tulsi_vivah"
+name_gu = "તુલસી વિવાહ"
+name_en = "Tulsi Vivah"
+tags = ["hindu", "gujarati"]
+month = 8
+paksha = "shukla"
+tithi = 12
+
+[[festival]]
+id = "kartik_purnima"
+name_gu = "કારતક પૂર્ણિમા (દેવ દિવાળી)"
+name_en = "Kartik Purnima (Dev Diwali)"
+tags = ["hindu", "gujarati", "jain"]
+month = 8
+paksha = "shukla"
+tithi = 15
+at = "pradosh"
+
+[[festival]]
+id = "vivah_panchami"
+name_gu = "વિવાહ પંચમી"
+name_en = "Vivah Panchami"
+tags = ["hindu"]
+month = 9
+paksha = "shukla"
+tithi = 5
+
+[[festival]]
+id = "datta_jayanti"
+name_gu = "દત્ત જયંતી"
+name_en = "Datta Jayanti"
+tags = ["hindu", "gujarati"]
+month = 9
+paksha = "shukla"
+tithi = 15
+at = "pradosh"
+
+[[festival]]
+id = "vasant_panchami"
+name_gu = "વસંત પંચમી"
+name_en = "Vasant Panchami"
+tags = ["hindu", "gujarati"]
+month = 11
+paksha = "shukla"
+tithi = 5
+at = "madhyahna"
+
+[[festival]]
+id = "maha_shivratri"
+name_gu = "મહા શિવરાત્રિ"
+name_en = "Maha Shivratri"
+tags = ["hindu", "gujarati", "holiday"]
+month = 11
+paksha = "krishna"
+tithi = 14
+at = "nishita"
+
+[[festival]]
+id = "holika_dahan"
+name_gu = "હોળી (હોલિકા દહન)"
+name_en = "Holi (Holika Dahan)"
+tags = ["hindu", "gujarati"]
+month = 12
+paksha = "shukla"
+tithi = 15
+at = "pradosh"
+
+[[festival]]
+id = "dhuleti"
+name_gu = "ધૂળેટી"
+name_en = "Dhuleti"
+tags = ["hindu", "gujarati", "holiday"]
+kind = "after"
+after = "holika_dahan"
+offset = 1
+
+[[festival]]
+id = "makar_sankranti"
+name_gu = "મકરસંક્રાંતિ"
+name_en = "Makar Sankranti"
+tags = ["hindu", "gujarati"]
+kind = "solar"
+sankranti = 10

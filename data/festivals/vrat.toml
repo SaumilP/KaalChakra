@@ -1,0 +1,295 @@
+# Recurring vrats and the 24 named Ekadashis (Amanta months). Adhik months have their own Ekadashis.
+
+[[festival]]
+id = "purnima"
+name_gu = "પૂનમ"
+name_en = "Purnima"
+tags = ["hindu", "gujarati", "vrat"]
+paksha = "shukla"
+tithi = 15
+adhik = "yes"
+
+[[festival]]
+id = "amavasya"
+name_gu = "અમાસ"
+name_en = "Amavasya"
+tags = ["hindu", "gujarati", "vrat"]
+paksha = "krishna"
+tithi = 15
+adhik = "yes"
+
+[[festival]]
+id = "sankashti_chaturthi"
+name_gu = "સંકષ્ટી ચતુર્થી"
+name_en = "Sankashti Chaturthi"
+tags = ["hindu", "gujarati", "vrat"]
+paksha = "krishna"
+tithi = 4
+at = "moonrise"
+adhik = "yes"
+
+[[festival]]
+id = "vinayaki_chaturthi"
+name_gu = "વિનાયકી ચતુર્થી"
+name_en = "Vinayaki Chaturthi"
+tags = ["hindu", "vrat"]
+paksha = "shukla"
+tithi = 4
+at = "madhyahna"
+adhik = "yes"
+not_months = [6]
+
+[[festival]]
+id = "pradosh_vrat"
+name_gu = "પ્રદોષ વ્રત"
+name_en = "Pradosh Vrat"
+tags = ["hindu", "gujarati", "vrat"]
+paksha = "both"
+tithi = 13
+at = "pradosh"
+adhik = "yes"
+
+[[festival]]
+id = "masik_shivratri"
+name_gu = "માસિક શિવરાત્રિ"
+name_en = "Masik Shivratri"
+tags = ["hindu", "vrat"]
+paksha = "krishna"
+tithi = 14
+at = "nishita"
+adhik = "yes"
+not_months = [11]
+
+[[festival]]
+id = "ekadashi_kamada"
+name_gu = "કામદા એકાદશી"
+name_en = "Kamada Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 1
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_papmochani"
+name_gu = "પાપમોચની એકાદશી"
+name_en = "Papmochani Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 1
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_mohini"
+name_gu = "મોહિની એકાદશી"
+name_en = "Mohini Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 2
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_varuthini"
+name_gu = "વરુથિની એકાદશી"
+name_en = "Varuthini Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 2
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_nirjala"
+name_gu = "નિર્જલા એકાદશી"
+name_en = "Nirjala Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 3
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_apara"
+name_gu = "અપરા એકાદશી"
+name_en = "Apara Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 3
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_devshayani"
+name_gu = "દેવશયની એકાદશી"
+name_en = "Devshayani Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi", "holiday"]
+month = 4
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_yogini"
+name_gu = "યોગિની એકાદશી"
+name_en = "Yogini Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 4
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_shravana_putrada"
+name_gu = "શ્રાવણ પુત્રદા એકાદશી"
+name_en = "Shravana Putrada Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 5
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_kamika"
+name_gu = "કામિકા એકાદશી"
+name_en = "Kamika Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 5
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_parivartini"
+name_gu = "પરિવર્તિની (જલઝીલણી) એકાદશી"
+name_en = "Parivartini Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 6
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_aja"
+name_gu = "અજા એકાદશી"
+name_en = "Aja Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 6
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_papankusha"
+name_gu = "પાપાંકુશા એકાદશી"
+name_en = "Papankusha Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 7
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_indira"
+name_gu = "ઇન્દિરા એકાદશી"
+name_en = "Indira Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 7
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_prabodhini"
+name_gu = "દેવઊઠી (પ્રબોધિની) એકાદશી"
+name_en = "Dev Uthi (Prabodhini) Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi", "holiday"]
+month = 8
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_rama"
+name_gu = "રમા એકાદશી"
+name_en = "Rama Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 8
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_mokshada"
+name_gu = "મોક્ષદા (ગીતા જયંતી) એકાદશી"
+name_en = "Mokshada (Gita Jayanti) Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 9
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_utpanna"
+name_gu = "ઉત્પન્ના એકાદશી"
+name_en = "Utpanna Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 9
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_pausha_putrada"
+name_gu = "પોષ પુત્રદા એકાદશી"
+name_en = "Pausha Putrada Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 10
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_saphala"
+name_gu = "સફલા એકાદશી"
+name_en = "Saphala Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 10
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_jaya"
+name_gu = "જયા એકાદશી"
+name_en = "Jaya Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 11
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_shattila"
+name_gu = "ષટતિલા એકાદશી"
+name_en = "Shattila Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 11
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_amalaki"
+name_gu = "આમલકી એકાદશી"
+name_en = "Amalaki Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 12
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_vijaya"
+name_gu = "વિજયા એકાદશી"
+name_en = "Vijaya Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+month = 12
+paksha = "krishna"
+tithi = 11
+
+[[festival]]
+id = "ekadashi_padmini"
+name_gu = "પદ્મિની (અધિક) એકાદશી"
+name_en = "Padmini (Adhik) Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+paksha = "shukla"
+tithi = 11
+adhik = "only"
+
+[[festival]]
+id = "ekadashi_parama"
+name_gu = "પરમા (અધિક) એકાદશી"
+name_en = "Parama (Adhik) Ekadashi"
+tags = ["hindu", "gujarati", "vrat", "ekadashi"]
+paksha = "krishna"
+tithi = 11
+adhik = "only"

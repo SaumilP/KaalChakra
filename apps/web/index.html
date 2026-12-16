@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="gu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>કાળચક્ર · ગુજરાતી પંચાંગ | KalaChakra</title>
+    <meta name="description" content="કાળચક્ર: ગુજરાતી પંચાંગ અને કૅલેન્ડર. તિથિ, નક્ષત્ર, ચોઘડિયાં, તહેવારો અને વ્રત. Free, open-source Gujarati Panchang calendar." />
+    <meta name="theme-color" content="#7B1E2B" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link data-trunk rel="copy-dir" href="assets/fonts" data-target-path="fonts" />
+    <link data-trunk rel="copy-dir" href="assets/icons" data-target-path="icons" />
+    <link data-trunk rel="copy-file" href="assets/manifest.webmanifest" />
+    <link data-trunk rel="copy-file" href="assets/sw.js" />
+    <link data-trunk rel="copy-file" href="assets/robots.txt" />
+    <link data-trunk rel="css" href="assets/style.css" />
+    <link data-trunk rel="rust" href="Cargo.toml" data-wasm-opt="z" />
+  </head>
+  <body>
+    <noscript>કાળચક્ર ચલાવવા માટે JavaScript જરૂરી છે. / KalaChakra needs JavaScript.</noscript>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+      }
+    </script>
+  </body>
+</html>

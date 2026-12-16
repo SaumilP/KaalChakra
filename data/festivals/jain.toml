@@ -1,0 +1,123 @@
+# Jain observances. Dates follow the common Shwetambar (Tapagaccha) calendar used in Gujarat.
+# Details differ between sects and groups; a reviewer should confirm each against the local panchang.
+
+[[festival]]
+id = "navpad_oli_chaitra"
+name_gu = "નવપદ ઓળી પ્રારંભ (ચૈત્ર)"
+name_en = "Navpad Oli begins (Chaitra)"
+tags = ["jain"]
+month = 1
+paksha = "shukla"
+tithi = 7
+days = 9
+
+[[festival]]
+id = "mahavir_jayanti"
+name_gu = "મહાવીર જન્મ કલ્યાણક"
+name_en = "Mahavir Janma Kalyanak"
+tags = ["jain", "holiday"]
+month = 1
+paksha = "shukla"
+tithi = 13
+
+[[festival]]
+id = "jain_chaturmas_start"
+name_gu = "ચાતુર્માસ પ્રારંભ (જૈન)"
+name_en = "Chaturmas begins (Jain)"
+tags = ["jain"]
+month = 4
+paksha = "shukla"
+tithi = 14
+
+[[festival]]
+id = "paryushan_start"
+name_gu = "પર્યુષણ પ્રારંભ"
+name_en = "Paryushan begins"
+tags = ["jain"]
+month = 5
+paksha = "krishna"
+tithi = 12
+
+[[festival]]
+id = "samvatsari"
+name_gu = "સંવત્સરી"
+name_en = "Samvatsari"
+tags = ["jain", "holiday"]
+month = 6
+paksha = "shukla"
+tithi = 4
+
+[[festival]]
+id = "dashlakshan_start"
+name_gu = "દશલક્ષણ પર્વ પ્રારંભ (દિગંબર)"
+name_en = "Dashlakshan Parva begins (Digambar)"
+tags = ["jain"]
+month = 6
+paksha = "shukla"
+tithi = 5
+days = 10
+
+[[festival]]
+id = "navpad_oli_ashwin"
+name_gu = "નવપદ ઓળી પ્રારંભ (આસો)"
+name_en = "Navpad Oli begins (Ashwin)"
+tags = ["jain"]
+month = 7
+paksha = "shukla"
+tithi = 7
+days = 9
+
+[[festival]]
+id = "jain_diwali"
+name_gu = "મહાવીર નિર્વાણ કલ્યાણક (દિવાળી)"
+name_en = "Mahavir Nirvan (Diwali)"
+tags = ["jain"]
+month = 7
+paksha = "krishna"
+tithi = 15
+at = "pradosh"
+
+[[festival]]
+id = "gyan_pancham"
+name_gu = "જ્ઞાન પંચમી"
+name_en = "Gyan Panchami"
+tags = ["jain"]
+month = 8
+paksha = "shukla"
+tithi = 5
+
+[[festival]]
+id = "jain_chaturmas_end"
+name_gu = "ચાતુર્માસ સમાપ્તિ (જૈન)"
+name_en = "Chaturmas ends (Jain)"
+tags = ["jain"]
+month = 8
+paksha = "shukla"
+tithi = 15
+
+[[festival]]
+id = "maun_agiyaras"
+name_gu = "મૌન અગિયારસ"
+name_en = "Maun Agiyaras"
+tags = ["jain"]
+month = 9
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "jain_chaudas"
+name_gu = "ચૌદસ (જૈન પર્વતિથિ)"
+name_en = "Chaudas (Jain parva tithi)"
+tags = ["jain", "vrat"]
+paksha = "both"
+tithi = 14
+adhik = "yes"
+
+[[festival]]
+id = "jain_atham"
+name_gu = "આઠમ (જૈન પર્વતિથિ)"
+name_en = "Atham (Jain parva tithi)"
+tags = ["jain", "vrat"]
+paksha = "both"
+tithi = 8
+adhik = "yes"

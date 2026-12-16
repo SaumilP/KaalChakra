@@ -4,22 +4,38 @@ A free, open-source, Gujarati-first Panchang calendar written in Rust: daily tit
 sunrise/sunset, choghadiya, vrat and festivals (Hindu, Gujarati and Jain) for Vikram Samvat years covering
 2016–2036. Targets: web (Vercel), Android, iOS, macOS, Linux, Windows and home-screen widgets.
 
-Status: Phase 0 (scaffold). See the execution plan: https://claude.ai/artifact/5mg22AkgD7oWrsY1YFZJUc
+Status: engine, festival rules, static API, .ics feeds and the web app are in. Native shells and widgets come next.
+See the execution plan: https://claude.ai/artifact/5mg22AkgD7oWrsY1YFZJUc
+
+Static API and calendar feeds: [docs/API.md](docs/API.md). Dates to verify: [docs/REVIEW.md](docs/REVIEW.md).
 
 ## Layout
 
 - `crates/astro`: time scales and the `Ephemeris` trait (Swiss Ephemeris primary, pure-Rust cross-check)
 - `crates/panchang`: tithi, nakshatra, yoga, karana, months, muhurat
 - `crates/festivals`: rule engine fed by `data/festivals/*.toml`
-- `crates/calendar-data`: day-record schema and data-pack generator
+- `crates/calendar-data`: day-record schema, cities and muhurat windows (no astronomy dependency)
+- `crates/gen`: generator for the static JSON API and `.ics` feeds
+- `apps/web`: Leptos web app (PWA), built with trunk
 - `crates/i18n`: Gujarati numerals and Panchang glossaries
-- `apps/` (Tauri shell, web), `widgets/` (Swift WidgetKit, Kotlin Glance): later phases
+- Later: Tauri shells in `apps/`, `widgets/` (Swift WidgetKit, Kotlin Glance)
 
 ## Develop
 
 ```sh
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
 ```
+
+## Run the website locally
+
+```sh
+rustup target add wasm32-unknown-unknown && cargo install trunk
+cargo run --release -p gen -- --out dist --from 2025 --to 2027 --cities ahmedabad   # data
+(cd apps/web && trunk serve --port 8080)                                           # app, proxies nothing
+```
+
+`trunk serve` writes to `dist/`; copy or generate `api/` and `ics/` there first (`gen --out dist`). Vercel builds
+with `scripts/vercel-build.sh` (see `vercel.json`).
 
 ## Licence and content
 

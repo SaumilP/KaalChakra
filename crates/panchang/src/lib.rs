@@ -4,7 +4,7 @@
 //! Julian Days (UT). Indices are 1-based: tithi 1..=30, nakshatra 1..=27, yoga 1..=27, karana 1..=60.
 
 pub mod calendar;
-pub mod muhurat;
+pub use calendar_data::muhurat;
 
 use astro::{julian_day, Ephemeris, Error, GeoLocation};
 
@@ -96,13 +96,24 @@ pub struct DayPanchang {
     pub calendar: calendar::CalendarDay,
 }
 
-/// Find when `angle(jd)` (an increasing angle in degrees, wrapping at 360) next crosses a multiple of
-/// `span`, searching forward from `jd`. Accurate to about one millisecond.
+/// Mean rates of change in degrees per day, used for first guesses.
+pub(crate) const ELONGATION_RATE: f64 = 12.1908;
+pub(crate) const MOON_RATE: f64 = 13.1764;
+pub(crate) const SUN_MOON_RATE: f64 = 14.1621;
+pub(crate) const SUN_RATE: f64 = 0.9856;
+
+fn wrap180(deg: f64) -> f64 {
+    (deg + 180.0).rem_euclid(360.0) - 180.0
+}
+
+/// Find the first time after `jd` when `angle(sun, moon)` (an increasing angle in degrees, wrapping at
+/// 360) next reaches a multiple of `span`. `rate` is the angle's mean speed in degrees per day, used for
+/// the first guess; the root is refined with Newton steps to under a millisecond.
 pub(crate) fn next_boundary<E: Ephemeris>(
     eph: &E,
     jd: f64,
     span: f64,
-    step: f64,
+    rate: f64,
     angle: impl Fn(f64, f64) -> f64,
 ) -> Result<f64, Error> {
     let eval = |t: f64| -> Result<f64, Error> {
@@ -110,39 +121,28 @@ pub(crate) fn next_boundary<E: Ephemeris>(
         Ok(angle(s, m))
     };
     let a0 = eval(jd)?;
-    let slot_start = (a0 / span).floor() * span;
-    // Angle travelled since the start of the current slot, wrapped to (-180, 180]; reaches `span`
-    // exactly at the next boundary because the angle only ever increases (at most ~16 deg per day).
-    let rel = |t: f64| -> Result<f64, Error> {
-        let a = eval(t)?;
-        Ok((a - slot_start + 180.0).rem_euclid(360.0) - 180.0)
-    };
-    let mut lo = jd;
-    let mut hi = jd + step;
-    let mut guard = 0;
-    while rel(hi)? < span {
-        lo = hi;
-        hi += step;
-        guard += 1;
-        if guard > 400 {
-            return Err(Error::Backend("boundary search did not converge".into()));
+    let target = ((a0 / span).floor() + 1.0) * span;
+    let mut t = jd + (target - a0) / rate;
+    let h = 0.01;
+    for _ in 0..20 {
+        let residual = wrap180(eval(t)? - target);
+        let speed = (eval(t + h)? - eval(t - h)?).rem_euclid(360.0) / (2.0 * h);
+        let step = residual / speed.max(0.1);
+        t -= step;
+        if step.abs() < 1e-8 {
+            if t < jd - 1e-6 || t > jd + 1.6 * span / rate + 1.0 {
+                break;
+            }
+            return Ok(t);
         }
     }
-    for _ in 0..40 {
-        let mid = 0.5 * (lo + hi);
-        if rel(mid)? < span {
-            lo = mid;
-        } else {
-            hi = mid;
-        }
-    }
-    Ok(0.5 * (lo + hi))
+    Err(Error::Backend("boundary search did not converge".into()))
 }
 
 /// Limb at instant `jd` with its end time.
 pub fn tithi_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (s, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, TITHI_SPAN, 0.05, elongation)?;
+    let ends = next_boundary(eph, jd, TITHI_SPAN, ELONGATION_RATE, elongation)?;
     Ok(Limb {
         index: tithi(s, m),
         ends,
@@ -152,7 +152,7 @@ pub fn tithi_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
 /// Nakshatra at `jd` with its end time.
 pub fn nakshatra_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (_, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, 0.05, |_, moon| norm(moon))?;
+    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, MOON_RATE, |_, moon| norm(moon))?;
     Ok(Limb {
         index: nakshatra(m),
         ends,
@@ -162,7 +162,9 @@ pub fn nakshatra_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
 /// Yoga at `jd` with its end time.
 pub fn yoga_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (s, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, 0.05, |sun, moon| norm(sun + moon))?;
+    let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, SUN_MOON_RATE, |sun, moon| {
+        norm(sun + moon)
+    })?;
     Ok(Limb {
         index: yoga(s, m),
         ends,
@@ -172,7 +174,7 @@ pub fn yoga_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
 /// Karana at `jd` with its end time.
 pub fn karana_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let (s, m) = eph.sun_moon(jd)?;
-    let ends = next_boundary(eph, jd, KARANA_SPAN, 0.05, elongation)?;
+    let ends = next_boundary(eph, jd, KARANA_SPAN, ELONGATION_RATE, elongation)?;
     Ok(Limb {
         index: karana(s, m),
         ends,

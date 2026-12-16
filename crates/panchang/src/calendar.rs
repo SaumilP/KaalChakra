@@ -7,7 +7,7 @@
 //! - A month with no sankranti is Adhik and takes the name of the month that follows.
 //! - Vikram Samvat (Gujarati) begins on Kartik Shukla Pratipada, the day after Diwali.
 
-use crate::{next_boundary, tithi_at};
+use crate::{elongation, next_boundary, tithi_at, ELONGATION_RATE, SUN_RATE};
 use astro::{Ephemeris, Error};
 
 /// Amanta lunar month numbers 1..=12 in order from Chaitra.
@@ -66,37 +66,18 @@ pub fn tithi_in_paksha(tithi: u8) -> u8 {
     (tithi - 1) % 15 + 1
 }
 
-/// Moon-minus-Sun elongation wrapped to (-180, 180].
-fn signed_elongation<E: Ephemeris>(eph: &E, jd: f64) -> Result<f64, Error> {
-    let (s, m) = eph.sun_moon(jd)?;
-    Ok((m - s + 180.0).rem_euclid(360.0) - 180.0)
-}
-
 /// First new moon (JD, UT) strictly after `jd`.
 pub fn next_new_moon<E: Ephemeris>(eph: &E, jd: f64) -> Result<f64, Error> {
-    let step = 0.25;
-    let mut lo = jd;
-    let mut f_lo = signed_elongation(eph, lo)?;
-    for _ in 0..200 {
-        let hi = lo + step;
-        let f_hi = signed_elongation(eph, hi)?;
-        // New moon: elongation passes from just below 360 to just above 0.
-        if f_lo < 0.0 && f_hi >= 0.0 && f_lo > -90.0 {
-            let (mut a, mut b) = (lo, hi);
-            for _ in 0..40 {
-                let mid = 0.5 * (a + b);
-                if signed_elongation(eph, mid)? < 0.0 {
-                    a = mid;
-                } else {
-                    b = mid;
-                }
-            }
-            return Ok(0.5 * (a + b));
-        }
-        lo = hi;
-        f_lo = f_hi;
-    }
-    Err(Error::Backend("no new moon found within 50 days".into()))
+    // The elongation wraps from 360 to 0 at a new moon: the boundary of a 360-degree span.
+    next_boundary(eph, jd, 360.0, ELONGATION_RATE, elongation)
+}
+
+/// First Sun sankranti after `jd`: the instant the Sun enters its next sidereal sign, and that sign
+/// (1 = Mesha .. 12 = Meena).
+pub fn next_sankranti<E: Ephemeris>(eph: &E, jd: f64) -> Result<(f64, u8), Error> {
+    let t = next_boundary(eph, jd, 30.0, SUN_RATE, |sun, _| sun.rem_euclid(360.0))?;
+    let (sun, _) = eph.sun_moon(t + 0.01)?;
+    Ok((t, (sun.rem_euclid(360.0) / 30.0).floor() as u8 + 1))
 }
 
 /// The lunar month that contains instant `jd`.
@@ -112,7 +93,8 @@ pub fn lunar_month_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<LunarMonth, Erro
 }
 
 fn month_between<E: Ephemeris>(eph: &E, start: f64, end: f64) -> Result<LunarMonth, Error> {
-    let sankranti = |from: f64| next_boundary(eph, from, 30.0, 0.5, |sun, _| sun.rem_euclid(360.0));
+    let sankranti =
+        |from: f64| next_boundary(eph, from, 30.0, SUN_RATE, |sun, _| sun.rem_euclid(360.0));
     let rashi_after = |t: f64| -> Result<u8, Error> {
         let (sun, _) = eph.sun_moon(t + 0.01)?;
         Ok((sun.rem_euclid(360.0) / 30.0).floor() as u8 + 1)
