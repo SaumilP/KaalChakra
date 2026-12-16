@@ -1,13 +1,13 @@
 [workspace]
 resolver = "2"
-members = ["crates/astro", "crates/panchang", "crates/festivals", "crates/calendar-data", "crates/i18n", "crates/gen", "apps/web"]
+members = ["crates/astro", "crates/panchang", "crates/festivals", "crates/calendar-data", "crates/i18n", "crates/reminders", "crates/gen", "apps/web"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/SaumilP/KaalChakra"
-rust-version = "1.85"
+rust-version = "1.89"
 
 [workspace.dependencies]
 astro = { path = "crates/astro" }
@@ -15,6 +15,7 @@ panchang = { path = "crates/panchang" }
 festivals = { path = "crates/festivals" }
 i18n = { path = "crates/i18n" }
 calendar-data = { path = "crates/calendar-data" }
+reminders = { path = "crates/reminders" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.8"
@@ -25,3 +26,7 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
+
+# Tests and the oracle comparisons run the pure-Rust ephemeris thousands of times; optimise it even in debug builds.
+[profile.dev.package.swisseph-rs]
+opt-level = 3

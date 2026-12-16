@@ -1,0 +1,11 @@
+name: Bug report
+description: Something is broken in the app or site
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: Include steps, browser or device, language and city }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }

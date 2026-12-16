@@ -5,17 +5,33 @@ compare a few months against a printed Gujarati panchang and report differences 
 
 Known judgement calls that may differ from your family's almanac:
 
-- **Holika Dahan / Dhuleti**: the Bhadra restriction is not modelled. 2026 shows Mar 2 and 3; some almanacs
-  give Mar 3 and 4.
+- **Holika Dahan / Dhuleti**: now Bhadra-aware (workstream C). When Vishti karana covers the whole night up to
+  midnight, Holika Dahan moves to the next evening; the Bhadra Puchchha tail (modelled as 65% to 75% of the Vishti
+  window) still allows it. Computed 2017-2026 dates match widely published ones (pinned in
+  `crates/gen/tests/engine_accuracy.rs`, including Mar 3 and Dhuleti Mar 4, 2026). The Puchchha fraction is calibrated
+  on those dates, not taken from a text; please check other years, and note that Bhadra Mukha rules are not modelled.
 - **Bhai Bij 2026**: computed Nov 10; some almanacs give Nov 11.
-- **Dev Uthi Ekadashi**: uses the sunrise tithi (Smarta). The Vaishnava day can differ by one day.
+- **Ekadashi, Smarta vs Vaishnava**: every Ekadashi keeps its sunrise-tithi (Smarta) date. A second entry
+  "(Vaishnava)" (id `<id>_vaishnava`, tag `vaishnava`) appears only on years when the Vaishnava day differs: the
+  second of two sunrise Ekadashis, or the next day when Dashami touches the 96 minutes before sunrise. Some Smarta
+  almanacs also move an Ekadashi that begins mid-morning one day earlier (for example Dev Uthani 2025: Nov 1 in
+  published tables, while the sunrise rule gives Nov 2); that variant is not modelled yet.
 - **Jain observances**: dates depend on sect (Shvetambar / Digambar, Tapagachh). Treat as a first cut.
-- **Night choghadiya order**: only the Sunday night sequence is covered by a test. Please check other nights.
+- **Night choghadiya order**: all seven night sequences are now pinned in tests against the standard tables.
 - **Vikram Samvat** changes on Kartik Sud 1 (Gujarati new year). Check the date it flips each year.
 - **Kshaya / vriddhi tithis**: when a tithi is skipped or repeated the day is named by the sunrise tithi.
-- **Overseas cities**: sunrise-based tithis use the city's own sunrise and local time zone. Daylight saving uses the
-  offset at local noon, so limb end times on the two switch days can be off by an hour. Please spot-check one
-  overseas city (for example London or New York) against a diaspora temple calendar.
+- **Overseas cities**: sunrise-based tithis use the city's own sunrise and local time zone. Every instant now uses
+  the UTC offset in force at that instant, so limb end times on daylight-saving switch days are correct wall-clock
+  times. Please spot-check one overseas city (for example London or New York) against a diaspora temple calendar.
+- **Eclipses and Sutak** (new): computed with the Swiss Ephemeris (Moshier). Sutak starts 12 hours (solar) or 9 hours
+  (lunar) before the first visible contact and ends at the last; penumbral lunar eclipses have none. Some families
+  use other rules (for example Sutak only when the eclipse is visible at sunset). Please compare 2026-2027
+  eclipse times with your almanac.
+- **Polar days**: at places where the Sun does not rise or set the data carries `polar` and nominal 06:00 / 18:00
+  mean solar times. No bundled city is affected.
+- **Ayanamsa**: Lahiri is the default; Raman and KP are available through the library and `gen --ayanamsa`.
+  Published data is Lahiri only.
+- **Reminder and widget wording** (`tomorrow`, `days_later`, `rahu_alert` strings and the notification body format, see `docs/reminders.md`): please have a native Gujarati reader check them.
 
 ## Gujarati interface wording (UI v2)
 
@@ -31,8 +47,7 @@ against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen
 
 - **Fixed bug**: Krishna-paksha Ekadashis were one Amanta month too late (Papmochani, Varuthini, Apara... sat in the
   next month). They are named by the Purnimanta month, so they are now one month earlier; 2025 dates are pinned in tests.
-- **Dhuleti 2023**: computed Mar 7 (Holika Dahan Mar 6) because Bhadra is not modelled; almanacs give Holika Dahan Mar 7
-  and Dhuleti Mar 8. Waits for the Bhadra feature in workstream C.
+- **Dhuleti 2023**: fixed by the Bhadra rule in workstream C (Holika Dahan Mar 7, Dhuleti Mar 8).
 - **Kali Chaudas**: sunrise tithi gives the day of Diwali in some years; many Gujarati almanacs name the previous night.
 - **Vagh Baras**: computed with Dwadashi at pradosh (2025: Oct 17).
 - **Jalaram Jayanti (Kartik Sud 7)** 2025: Oct 28 or 29 depending on the almanac.
@@ -50,3 +65,9 @@ against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen
   (they follow other calendars). The Gujarat state and bank holiday list for 2024-2030 was not checked against the
   official notifications: please check the annual list once and report differences. Bank annual closing (1 April) is
   tagged `holiday` but is a working day in some places.
+
+## Engine accuracy (workstream C) — please verify
+
+- **Vaishnava Ekadashi twins** computed for 2024-2027 (Mar 7, Jun 3, Jun 18, Oct 28 2024; Mar 26 2025; May 27 2026;
+  Mar 4 and Oct 26 2027) are pinned as regression snapshots and have not been cross-checked against two almanacs.
+- **Bhadra Puchchha fraction** (65% to 75%) was calibrated on Holika Dahan 2017-2026; 2027 (Mar 22) is held out and agrees.
