@@ -1,0 +1,57 @@
+name: Nightly
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+env:
+  CARGO_TERM_COLOR: always
+jobs:
+  oracle:
+    name: Full 2016-2036 oracle and all-city generation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Regenerate the oracle with the C Swiss Ephemeris and fail on drift
+        run: |
+          pip install pyswisseph
+          python3 scripts/gen_oracle.py
+          git diff --exit-code -- tests/oracle || { echo "::error::oracle CSV differs from the committed one"; exit 1; }
+      - name: Engine vs oracle (sun, moon, sunrise, sunset)
+        run: cargo test --release -p astro --test oracle -- --nocapture
+      - name: Panchang and festival date tests
+        run: cargo test --release -p panchang -p festivals -p gen
+      - name: Generate every city for 2016-2036
+        run: |
+          cargo run -q --release -p gen -- --out dist-all --from 2016 --to 2036
+          test "$(find dist-all/api/v1 -name '*.json' | wc -l)" -gt 60
+  audit:
+    name: Advisories (cargo audit and deny)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-audit --locked && cargo audit
+  report:
+    name: Open an issue when nightly fails
+    needs: [oracle, audit]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Nightly checks failed ($(date -u +%F))" \
+            --body "See $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

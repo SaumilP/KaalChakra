@@ -39,10 +39,17 @@ step "generator smoke test (2 cities, 1 year)"
 OUT="$(mktemp -d)"; cargo run -q --release -p gen -- --out "$OUT" --from 2026 --to 2026 --cities ahmedabad,london >/dev/null
 test -s "$OUT/api/v1/ahmedabad/2026.json" && test -s "$OUT/ics/london/all.ics" && echo ok; rm -rf "$OUT"
 
+if command -v cargo-deny >/dev/null 2>&1; then
+  step "cargo deny (licences, bans, sources)"; cargo deny check bans licenses sources
+fi
+
 if [ "$FULL" = 1 ]; then
   step "trunk build and browser smoke test"
   (cd apps/web && trunk build --release)
   cargo run -q --release -p gen -- --out dist --from 2026 --to 2026 --cities ahmedabad,london
   node scripts/smoke.mjs dist
+  step "Playwright e2e and accessibility (tests/e2e)"
+  [ -d tests/e2e/node_modules ] || npm ci --prefix tests/e2e
+  npm test --prefix tests/e2e -- --trace off
 fi
 printf '\nALL CHECKS PASSED\n'

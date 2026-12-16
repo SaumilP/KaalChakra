@@ -1,0 +1,39 @@
+name: Release
+# Push a tag like v0.2.0 to publish a GitHub release with the built site and data as artefacts.
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+env:
+  TRUNK_VERSION: "0.22.2"
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: scripts/check.sh
+      - name: Install trunk
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-musl.tar.gz" | tar -xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build site and data
+        run: scripts/vercel-build.sh
+      - name: Package
+        run: |
+          tar -czf "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" -C dist .
+          sha256sum "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" > SHA256SUMS
+      - name: Publish release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME" \
+            "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" SHA256SUMS
