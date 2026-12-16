@@ -46,7 +46,7 @@ languages natively has checked them yet, and nothing here is presented as verifi
 ## Status
 | Language | Code | Script font | Digits | Status |
 | --- | --- | --- | --- | --- |
-| Gujarati | `gu` | Hind Vadodara, Anek Gujarati | Gujarati | reviewed (date wording still per docs/REVIEW.md) |
+| Gujarati | `gu` | Hind Vadodara, Anek Gujarati | Gujarati | reviewed (approved 2026-12-16, see docs/REVIEW.md) |
 | English | `en` | Plus Jakarta Sans | Western | reviewed |
 | Hindi | `hi` | Noto Sans Devanagari | Devanagari | draft |
 | Marathi | `mr` | Noto Sans Devanagari | Devanagari | draft |

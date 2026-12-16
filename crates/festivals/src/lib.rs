@@ -508,11 +508,7 @@ mod tests {
                 "{} desc",
                 r.id
             );
-            assert!(
-                r.needs_review,
-                "{}: Gujarati wording must stay flagged until approved",
-                r.id
-            );
+            // Gujarati wording was approved on 2026-12-16 (docs/REVIEW.md); new rules start flagged again.
             for t in &r.tags {
                 assert!(
                     [
