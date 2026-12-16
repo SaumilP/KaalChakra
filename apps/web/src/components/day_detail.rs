@@ -120,6 +120,7 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
             </section>
             })}
             <section class="card suncard">
+                <div class="span2">{sun_arc(s, &d)}</div>
                 <div>
                     <h4>{t(l, "sunrise")}</h4>
                     <p class="big">{i18n::clock(l, d.sunrise)}</p>
@@ -155,5 +156,34 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                 <ul class="plain cho">{night_slots.into_iter().map(slot).collect_view()}</ul>
             </section>
         </div>
+    }
+}
+
+/// A small sun-path arc for the day: the path draws in once, and the Sun rests at its position when the day is today
+/// (otherwise at noon). Decorative; the times are in the text beside it.
+fn sun_arc(s: AppState, d: &DayRecord) -> impl IntoView {
+    let tz = calendar_data::city(&s.city.get_untracked())
+        .map(|c| c.tz)
+        .unwrap_or("Asia/Kolkata");
+    let (p, up) = if d.date == s.today_iso.get_untracked() {
+        let now = minutes_now_in(tz);
+        let span = (d.sunset - d.sunrise).max(1) as f64;
+        let raw = (now - d.sunrise) as f64 / span;
+        (raw.clamp(0.0, 1.0), (0.0..=1.0).contains(&raw))
+    } else {
+        (0.5, true)
+    };
+    // Quadratic curve from (20,70) over (120,-20) to (220,70).
+    let x = 20.0 + 200.0 * p;
+    let y = (1.0 - p) * (1.0 - p) * 70.0 + 2.0 * (1.0 - p) * p * -20.0 + p * p * 70.0;
+    view! {
+        <svg class="sunarc" viewBox="0 0 240 84" aria-hidden="true" focusable="false">
+            <line class="sa-horizon" x1="6" y1="70" x2="234" y2="70"/>
+            <path class="sa-path" d="M20 70 Q120 -20 220 70" pathLength="1"/>
+            <g transform=format!("translate({x:.1} {y:.1})") class:sa-down=!up>
+                <circle class="sa-halo" r="14"/>
+                <circle class="sa-sun" r="7"/>
+            </g>
+        </svg>
     }
 }

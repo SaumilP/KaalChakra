@@ -105,18 +105,18 @@ pub fn wheel(l: Lang, tithi: Option<u8>) -> impl IntoView {
                 <radialGradient id="kc-w-glow"><stop offset="0" stop-color="#F4C77A" stop-opacity=".55"/><stop offset="1" stop-color="#F4C77A" stop-opacity="0"/></radialGradient>
                 <radialGradient id="kc-w-sun" cx=".4" cy=".35"><stop offset="0" stop-color="#FBE3A0"/><stop offset="1" stop-color="#E39A3E"/></radialGradient>
             </defs>
-            <circle cx="200" cy="200" r="198" fill="url(#kc-w-glow)"/>
+            <circle class="w-glow" cx="200" cy="200" r="198" fill="url(#kc-w-glow)"/>
             <g class="w-rings">
                 <circle class="w-ring" cx="200" cy="200" r="190"/>
                 <circle class="w-ring" cx="200" cy="200" r="152"/>
                 <circle class="w-ring" cx="200" cy="200" r="138"/>
-                {signs}
-                {ticks}
-                <g class="w-phases">{phases}</g>
+                <g class="w-spin">{signs}<g class="w-phases">{phases}</g></g>
+                <g class="w-spin-r">{ticks}</g>
             </g>
             <circle class="w-orbit" cx="200" cy="200" r="98"/>
-            <g class="w-sun">{rays}<circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
+            <g class="w-sun"><g class="w-rays">{rays}</g><circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
             <g class="w-moon" transform=format!("translate({mx:.1} {my:.1})")>
+                <circle class="w-halo" r="26"/>
                 <circle class="wm-dark" r="17"/>
                 <path class="wm-lit" d=moon_lit_path(e, 17.0)/>
             </g>
@@ -129,6 +129,22 @@ pub fn intro(s: AppState, tithi: Option<u8>) -> impl IntoView {
     let l = s.lang.get();
     let o = other(l);
     let today = s.today_iso.get();
+    // Pause the wheel's ambient motion while it is off screen or the tab is hidden.
+    let node = NodeRef::<leptos::html::Div>::new();
+    let live = RwSignal::new(true);
+    let check = move || {
+        let hidden = web_sys::window()
+            .and_then(|w| w.document())
+            .map(|d| d.hidden())
+            .unwrap_or(false);
+        let on_screen = node
+            .get_untracked()
+            .map(|el| el.get_bounding_client_rect().bottom() > 0.0)
+            .unwrap_or(true);
+        live.set(on_screen && !hidden);
+    };
+    window_event_listener(leptos::ev::scroll, move |_| check());
+    window_event_listener_untyped("visibilitychange", move |_| check());
     view! {
         <section class="intro" aria-labelledby="intro-h">
             <div class="intro-text">
@@ -141,7 +157,7 @@ pub fn intro(s: AppState, tithi: Option<u8>) -> impl IntoView {
                     <a class="btn ghost" href="#/month">{t(l, "intro_cta2")}</a>
                 </div>
             </div>
-            <div class="intro-art">{wheel(l, tithi)}</div>
+            <div class="intro-art" node_ref=node class:paused=move || !live.get()>{wheel(l, tithi)}</div>
         </section>
     }
 }
@@ -245,7 +261,7 @@ pub fn moon_card(s: AppState, d: &DayRecord) -> impl IntoView {
 }
 
 /// A little motif for a festival: diya, kite, moon or flower. Original drawings.
-fn motif(id: &str) -> &'static str {
+pub fn motif(id: &str) -> &'static str {
     if id.contains("sankranti") || id.contains("uttarayan") {
         "kite"
     } else if id.contains("diwali")
@@ -267,7 +283,7 @@ fn motif(id: &str) -> &'static str {
     }
 }
 
-fn thumb(kind: &'static str) -> impl IntoView {
+pub fn thumb(kind: &'static str) -> impl IntoView {
     let inner = match kind {
         "kite" => view! { <path class="t-a" d="M20 4l12 14-12 22L8 18z"/><path class="t-b" d="M20 4v36M8 18h24"/><path class="t-b" d="M20 40c-2 4 2 6 0 10"/> }.into_any(),
         "diya" => view! { <path class="t-a" d="M6 30h28c0 8-6 12-14 12S6 38 6 30z"/><path class="t-f" d="M20 8c4 5 5 8 0 14-5-6-4-9 0-14z"/> }.into_any(),

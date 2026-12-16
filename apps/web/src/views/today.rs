@@ -52,22 +52,28 @@ pub fn TodayView() -> impl IntoView {
                         .flat_map(|d| visible(d, &cat, f).into_iter().map(move |x| (d.date.clone(), d.weekday, x)))
                         .take(8)
                         .map(|(date, wd, x)| {
+                            let motif = intro::motif(&x.id);
                             view! {
                                 <li>
-                                    <a class="row" href=format!("#/day/{date}") on:click={
+                                    <a class="up-card" href=format!("#/day/{date}") on:click={
                                         let date = date.clone();
                                         move |_| s.focus.set(date.clone())
                                     }>
-                                        <span class="rd">{i18n::number(l, day_of(&date) as i64)}</span>
-                                        <span class="rw">{i18n::weekday_short(l, wd)}</span>
-                                        <span class="rn">{chips(&[x], l)}</span>
-                                        <span class="rt">{i18n::gregorian_month(l, month_of(&date))}</span>
+                                        <span class="up-date">
+                                            <b>{i18n::number(l, day_of(&date) as i64)}</b>
+                                            <span>{i18n::gregorian_month(l, month_of(&date))}</span>
+                                        </span>
+                                        <span class="up-t">
+                                            <span class="chips wrap">{chips(&[x], l)}</span>
+                                            <span class="muted">{i18n::weekday(l, wd)}</span>
+                                        </span>
+                                        {intro::thumb(motif)}
                                     </a>
                                 </li>
                             }
                         })
                         .collect();
-                    view! { <ul class="list">{rows}</ul> }.into_any()
+                    view! { <ul class="up-grid">{rows}</ul> }.into_any()
                     }
                 }}
             </section>
