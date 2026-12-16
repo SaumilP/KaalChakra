@@ -49,6 +49,7 @@ jobs:
         run: |
           (cd apps/web && trunk build --release)
           cargo run -q --release -p gen -- --out dist --from 2026 --to 2027 --cities ahmedabad,london
+          python3 scripts/postbuild-csp.py dist   # same post-build step as the Vercel build (no inline scripts)
       - run: npm ci --prefix tests/e2e
       - run: npx --prefix tests/e2e playwright install --with-deps chromium
       - name: Browser smoke test
