@@ -185,6 +185,10 @@ fn main() {
                     api.join(format!("{}/{}.min.json", c.id, year)),
                     serde_json::to_vec(&endpoints::columnar(&data)).unwrap(),
                 );
+                write(
+                    api.join(format!("{}/regional/{}.json", c.id, year)),
+                    serde_json::to_vec(&gen::regional::build_regional(&eph, c, &data)).unwrap(),
+                );
                 for (m, month) in endpoints::months(&data) {
                     write(
                         api.join(format!("{}/{}/{:02}.json", c.id, year, m)),
