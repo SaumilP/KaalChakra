@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 
-/** Open the app with a fixed language and city, wait for the month grid. */
+/** Open the app on the month view with a fixed language and city, wait for the month grid. */
 export async function openApp(page: Page, lang: "gu" | "en" = "en", city = "ahmedabad") {
   await page.addInitScript(([l, c]) => {
     // Seed once only, so reload tests see what the app itself persisted.
@@ -10,9 +10,23 @@ export async function openApp(page: Page, lang: "gu" | "en" = "en", city = "ahme
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto("/");
+  await page.goto("/#/month");
   await expect(page.locator(".grid .cell").first()).toBeVisible({ timeout: 20_000 });
   return errors;
 }
 
-export const monthTitle = (page: Page) => page.locator("nav.bar h2");
+export const monthTitle = (page: Page) => page.locator(".view-month .period-title");
+
+/** The day panel: a modal dialog below 1100px, a persistent side panel above it. */
+export const panel = (page: Page) => page.locator("aside.sheet");
+export const openPanel = (page: Page) => page.locator("aside.sheet.open");
+export const isWide = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1100;
+
+/** Switch the language with the top-bar button. */
+export const toggleLanguage = (page: Page) => page.locator(".lang-btn").click();
+
+/** Pick a city in the searchable picker by its English name. */
+export async function pickCity(page: Page, name: RegExp | string) {
+  await page.locator("#city-btn").click();
+  await page.locator(".cp-item").filter({ hasText: name }).first().click();
+}

@@ -1,0 +1,299 @@
+//! Shared application state, provided through Leptos context.
+
+use crate::util::*;
+use calendar_data::{DayRecord, FestivalInfo, YearData, CITIES, FIRST_YEAR, LAST_YEAR};
+use i18n::Lang;
+use leptos::prelude::*;
+use std::collections::HashMap;
+
+/// Which festival groups are switched on.
+#[derive(Clone, Copy, PartialEq)]
+pub struct Filters {
+    pub hindu: bool,
+    pub gujarati: bool,
+    pub jain: bool,
+    pub vrat: bool,
+    pub holiday: bool,
+}
+
+impl Default for Filters {
+    fn default() -> Self {
+        Filters {
+            hindu: true,
+            gujarati: true,
+            jain: true,
+            vrat: true,
+            holiday: true,
+        }
+    }
+}
+
+impl Filters {
+    /// Traditions are OR-ed; the vrat switch hides vrat-tagged items; items with no tradition tag
+    /// follow the holiday switch.
+    pub fn shows(&self, f: &FestivalInfo) -> bool {
+        let has = |t: &str| f.tags.iter().any(|x| x == t);
+        if has("vrat") && !self.vrat {
+            return false;
+        }
+        if has("hindu") || has("gujarati") || has("jain") {
+            (has("hindu") && self.hindu)
+                || (has("gujarati") && self.gujarati)
+                || (has("jain") && self.jain)
+        } else if has("holiday") {
+            self.holiday
+        } else {
+            true
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum View {
+    Today,
+    Month,
+    Week,
+    Year,
+    Festivals,
+    Day,
+}
+
+impl View {
+    pub const TABS: [View; 5] = [
+        View::Today,
+        View::Month,
+        View::Week,
+        View::Year,
+        View::Festivals,
+    ];
+
+    pub fn slug(self) -> &'static str {
+        match self {
+            View::Today => "today",
+            View::Month => "month",
+            View::Week => "week",
+            View::Year => "year",
+            View::Festivals => "festivals",
+            View::Day => "day",
+        }
+    }
+
+    pub fn from_slug(s: &str) -> Option<View> {
+        Some(match s {
+            "today" => View::Today,
+            "month" => View::Month,
+            "week" => View::Week,
+            "year" => View::Year,
+            "festivals" => View::Festivals,
+            "day" => View::Day,
+            _ => return None,
+        })
+    }
+
+    pub fn label_key(self) -> &'static str {
+        match self {
+            View::Today => "today",
+            View::Month => "month_view",
+            View::Week => "week_view",
+            View::Year => "year_view",
+            View::Festivals => "festival_view",
+            View::Day => "day_view",
+        }
+    }
+
+    pub fn icon(self) -> &'static str {
+        match self {
+            View::Today => "◉",
+            View::Month => "▦",
+            View::Week => "☰",
+            View::Year => "❖",
+            View::Festivals => "✦",
+            View::Day => "◐",
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct AppState {
+    pub lang: RwSignal<Lang>,
+    pub city: RwSignal<String>,
+    pub view: RwSignal<View>,
+    /// Month on screen in the month and year views.
+    pub year: RwSignal<i32>,
+    pub month: RwSignal<u32>,
+    /// The day whose details are open (sheet on phones, side panel on wide screens).
+    pub selected: RwSignal<Option<String>>,
+    /// The day the keyboard cursor, week view and day view are anchored on.
+    pub focus: RwSignal<String>,
+    pub want_focus: RwSignal<bool>,
+    pub filters: RwSignal<Filters>,
+    pub today_iso: Memo<String>,
+    pub catalogue: LocalResource<Result<Vec<FestivalInfo>, String>>,
+    /// Bumped to refetch after an error.
+    pub reload: RwSignal<u32>,
+    pub picker_open: RwSignal<bool>,
+    pub announce: RwSignal<String>,
+    pub online: RwSignal<bool>,
+    pub wide: RwSignal<bool>,
+    pub can_install: RwSignal<bool>,
+}
+
+impl AppState {
+    pub fn new() -> AppState {
+        let lang = RwSignal::new(Lang::from_code(&load_pref("kc_lang").unwrap_or_default()));
+        let city = RwSignal::new(
+            load_pref("kc_city")
+                .filter(|c| CITIES.iter().any(|x| x.id == c))
+                .unwrap_or_else(|| "ahmedabad".to_string()),
+        );
+        let today = Memo::new(move |_| today_in(tz_of(&city.get())));
+        let today_iso = Memo::new(move |_| {
+            let (y, m, d) = today.get();
+            iso(y, m, d)
+        });
+        let (ty, tm, _) = today.get_untracked();
+        let catalogue =
+            LocalResource::new(|| fetch::<Vec<FestivalInfo>>("/api/v1/festivals.json".to_string()));
+        AppState {
+            lang,
+            city,
+            view: RwSignal::new(View::Today),
+            year: RwSignal::new(ty.clamp(FIRST_YEAR, LAST_YEAR)),
+            month: RwSignal::new(tm),
+            selected: RwSignal::new(None),
+            focus: RwSignal::new(today_iso.get_untracked()),
+            want_focus: RwSignal::new(false),
+            filters: RwSignal::new(Filters::default()),
+            today_iso,
+            catalogue,
+            reload: RwSignal::new(0),
+            picker_open: RwSignal::new(false),
+            announce: RwSignal::new(String::new()),
+            online: RwSignal::new(true),
+            wide: RwSignal::new(false),
+            can_install: RwSignal::new(false),
+        }
+    }
+
+    /// Festival catalogue keyed by id (empty until it has loaded).
+    pub fn cat(&self) -> HashMap<String, FestivalInfo> {
+        match self.catalogue.get() {
+            Some(Ok(v)) => v.into_iter().map(|f| (f.id.clone(), f)).collect(),
+            _ => HashMap::new(),
+        }
+    }
+
+    /// Point the month on screen and the keyboard cursor at `date` (ignored outside the data range).
+    pub fn go_to(&self, date: &str) {
+        if !in_supported_range(date) {
+            return;
+        }
+        let (y, m, _) = parse_iso(date);
+        self.focus.set(date.to_string());
+        self.year.set(y);
+        self.month.set(m);
+    }
+
+    pub fn shift_month(&self, delta: i32) {
+        let target = add_months(
+            &format!(
+                "{:04}-{:02}-01",
+                self.year.get_untracked(),
+                self.month.get_untracked()
+            ),
+            delta,
+        );
+        if in_supported_range(&target) {
+            let (y, m, _) = parse_iso(&target);
+            self.year.set(y);
+            self.month.set(m);
+            // keep the cursor inside the visible month
+            let (_, _, d) = parse_iso(&self.focus.get_untracked());
+            self.focus.set(iso(y, m, d.min(days_in_month(y, m))));
+            self.selected.set(None);
+        }
+    }
+
+    pub fn go_today(&self) {
+        let t = self.today_iso.get_untracked();
+        self.go_to(&t);
+        self.selected.set(Some(t));
+    }
+
+    pub fn open_day(&self, date: &str) {
+        self.focus.set(date.to_string());
+        self.selected.set(Some(date.to_string()));
+    }
+}
+
+/// Year data for the current city, refetched when `year` or the reload counter changes.
+pub fn use_year(
+    s: AppState,
+    year: impl Fn() -> i32 + 'static,
+) -> LocalResource<Result<YearData, String>> {
+    LocalResource::new(move || {
+        let (c, y, _) = (s.city.get(), year(), s.reload.get());
+        async move { fetch_year(c, y).await }
+    })
+}
+
+/// A run of `n` days starting at `start`, for the city on screen.
+pub fn use_range(
+    s: AppState,
+    start: impl Fn() -> String + 'static,
+    n: i32,
+) -> LocalResource<Result<Vec<DayRecord>, String>> {
+    LocalResource::new(move || {
+        let (c, st, _) = (s.city.get(), start(), s.reload.get());
+        async move { fetch_range(c, st, n).await }
+    })
+}
+
+/// Hash route: `#/<view>[/<date>]`.
+pub fn route_string(s: &AppState) -> String {
+    let v = s.view.get();
+    match v {
+        View::Day => format!("#/day/{}", s.focus.get()),
+        View::Month => format!("#/month/{:04}-{:02}", s.year.get(), s.month.get()),
+        View::Week => format!("#/week/{}", s.focus.get()),
+        View::Year => format!("#/year/{}", s.year.get()),
+        _ => format!("#/{}", v.slug()),
+    }
+}
+
+pub fn apply_route(s: &AppState, hash: &str) {
+    let rest = hash.trim_start_matches('#').trim_start_matches('/');
+    let mut parts = rest.splitn(2, '/');
+    let Some(view) = parts.next().and_then(View::from_slug) else {
+        return;
+    };
+    let arg = parts.next().unwrap_or("");
+    if s.view.get_untracked() != view {
+        s.view.set(view);
+    }
+    match view {
+        View::Month if arg.len() >= 7 => {
+            let (y, m, _) = parse_iso(&format!("{arg}-01"));
+            if in_supported_range(&format!("{y:04}-01-01")) && (1..=12).contains(&m) {
+                s.year.set(y);
+                s.month.set(m);
+                if parse_iso(&s.focus.get_untracked()).0 != y
+                    || parse_iso(&s.focus.get_untracked()).1 != m
+                {
+                    s.focus.set(iso(y, m, 1));
+                }
+            }
+        }
+        View::Week | View::Day if arg.len() == 10 && in_supported_range(arg) => {
+            s.focus.set(arg.to_string());
+        }
+        View::Year => {
+            if let Ok(y) = arg.parse::<i32>() {
+                if (FIRST_YEAR..=LAST_YEAR).contains(&y) {
+                    s.year.set(y);
+                }
+            }
+        }
+        _ => {}
+    }
+}

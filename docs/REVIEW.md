@@ -33,6 +33,12 @@ Known judgement calls that may differ from your family's almanac:
   Published data is Lahiri only.
 - **Reminder and widget wording** (`tomorrow`, `days_later`, `rahu_alert` strings and the notification body format, see `docs/reminders.md`): please have a native Gujarati reader check them.
 
+## Gujarati interface wording (UI v2)
+
+The strings in `crates/i18n/src/web.rs` are first drafts and need a native Gujarati reader: view names (સપ્તાહ, વર્ષ, દિવસ),
+city picker and search labels, offline and install messages, "Coming up" (આવનારા તહેવારો), scope labels (આ મહિનો, આખું વર્ષ,
+તારીખ શ્રેણી) and button labels (છાપો, ફરી પ્રયાસ કરો, પૂરું પાનું ખોલો).
+
 ## Festival catalogue (workstream D) — please verify
 
 Gujarati descriptions (`desc_gu`) are drafted by Claude and flagged `needs_review = true` in the TOML; please correct the
