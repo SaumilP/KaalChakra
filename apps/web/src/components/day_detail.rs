@@ -78,11 +78,14 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
     let day_slots = muhurat::day_choghadiya(d.weekday, rise, set);
     let night_slots = muhurat::night_choghadiya(d.weekday, set, next_rise);
     let fests = visible(&d, &cat, f);
-    let moon = match (d.moonrise, d.moonset) {
-        (Some(r), Some(x)) => format!("{} · {}", i18n::clock(l, r), i18n::clock(l, x)),
-        (Some(r), None) => i18n::clock(l, r),
-        _ => "–".to_string(),
-    };
+    let moonrise = d
+        .moonrise
+        .map(|r| i18n::clock(l, r))
+        .unwrap_or_else(|| "–".to_string());
+    let moonset = d
+        .moonset
+        .map(|r| i18n::clock(l, r))
+        .unwrap_or_else(|| "–".to_string());
     view! {
         <div class="detail">
             {(!compact).then(|| view! {
@@ -112,21 +115,35 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
             </section>
             })}
             <section class="card suncard">
-                <div class="span2">{sun_arc(s, &d)}</div>
-                <div>
-                    <h4>{t(l, "sunrise")}</h4>
-                    <p class="big">{i18n::clock(l, d.sunrise)}</p>
+                <div class="sc-top">
+                    <div class="sc-side">
+                        <span class="sc-ico up">{super::intro::icon("sunrise")}</span>
+                        <h4>{t(l, "sunrise")}</h4>
+                        <p class="big">{i18n::clock(l, d.sunrise)}</p>
+                    </div>
+                    <div class="sc-mid">{sun_arc(s, &d)}</div>
+                    <div class="sc-side end">
+                        <span class="sc-ico down">{super::intro::icon("sunset")}</span>
+                        <h4>{t(l, "sunset")}</h4>
+                        <p class="big">{i18n::clock(l, d.sunset)}</p>
+                    </div>
                 </div>
-                <div>
-                    <h4>{t(l, "sunset")}</h4>
-                    <p class="big">{i18n::clock(l, d.sunset)}</p>
-                </div>
-                <div class="span2">
-                    <h4>{format!("{} · {}", t(l, "moonrise"), t(l, "moonset"))}</h4>
-                    <p>{moon}</p>
+                <div class="sc-moons">
+                    <div class="sc-m">
+                        <span class="sc-mi">{super::intro::icon("moonrise")}</span>
+                        <span><b>{t(l, "moonrise")}</b><i>{moonrise}</i></span>
+                    </div>
+                    <div class="sc-m">
+                        <span class="sc-mi">{super::intro::icon("moonset")}</span>
+                        <span><b>{t(l, "moonset")}</b><i>{moonset}</i></span>
+                    </div>
+                    <div class="sc-m">
+                        <span class="sc-mi">{super::intro::icon("moon")}</span>
+                        <span><b>{t(l, "card_moon")}</b><i>{i18n::paksha(l, d.paksha == 0)}</i></span>
+                    </div>
                 </div>
             </section>
-            <section class="card">
+            <section class="card kaalcard">
                 <h4>{t(l, "kaal")}</h4>
                 <ul class="plain">
                     {win_row("rahu", muhurat::rahu_kaal(d.weekday, rise, set), l, false)}
@@ -159,13 +176,21 @@ fn sun_arc(s: AppState, d: &DayRecord) -> impl IntoView {
     } else {
         (0.5, true)
     };
-    // Quadratic curve from (20,70) over (120,-20) to (220,70).
+    // Quadratic curve from (20,84) over (120,-26) to (220,84).
     let x = 20.0 + 200.0 * p;
-    let y = (1.0 - p) * (1.0 - p) * 70.0 + 2.0 * (1.0 - p) * p * -20.0 + p * p * 70.0;
+    let y = (1.0 - p) * (1.0 - p) * 84.0 + 2.0 * (1.0 - p) * p * -26.0 + p * p * 84.0;
     view! {
-        <svg class="sunarc" viewBox="0 0 240 84" aria-hidden="true" focusable="false">
-            <line class="sa-horizon" x1="6" y1="70" x2="234" y2="70"/>
-            <path class="sa-path" d="M20 70 Q120 -20 220 70" pathLength="1"/>
+        <svg class="sunarc" viewBox="0 0 240 100" aria-hidden="true" focusable="false">
+            <defs>
+                <linearGradient id="kc-arc" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="220" y2="0">
+                    <stop offset="0" stop-color="#F2B134"/>
+                    <stop offset="1" stop-color="#D9482B"/>
+                </linearGradient>
+            </defs>
+            <path class="sa-hill b" d="M0 100V78C30 66 52 74 80 80S140 70 170 76 220 70 240 74V100z"/>
+            <path class="sa-hill a" d="M0 100V88C40 76 70 90 110 86S190 78 240 88V100z"/>
+            <line class="sa-horizon" x1="6" y1="84" x2="234" y2="84"/>
+            <path class="sa-path" d="M20 84 Q120 -26 220 84" pathLength="1"/>
             <g transform=format!("translate({x:.1} {y:.1})") class:sa-down=!up>
                 <circle class="sa-halo" r="14"/>
                 <circle class="sa-sun" r="7"/>
