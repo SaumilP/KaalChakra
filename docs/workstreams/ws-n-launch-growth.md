@@ -16,7 +16,7 @@ Anything else is shared or owned elsewhere: make small additive edits only, and 
 
 ## Tasks
 1. Competitor matrix (Tithya, mymuhurat, Shubh Ghadi, Hindu Calendar by Alok Mandavgane, Supastro's list) with feature gaps converted into backlog items filed under the right workstream.
-2. Positioning and naming check (KalaChakra, trademark and store-name search), taglines in Gujarati and English, brand voice guide.
+2. Positioning and naming check (KaalChakra, trademark and store-name search), taglines in Gujarati and English, brand voice guide.
 3. Store listing drafts for Google Play, App Store, Microsoft Store, Flathub, Snap, F-Droid (where applicable), with keyword research and ASO notes in Gujarati and English.
 4. Launch channels and sequencing: Gujarati community groups, Jain sanghs, temple trusts, NRI associations, Gujarati media, Product Hunt, Show HN, r/rust and This Week in Rust, AlternativeTo; a calendar of launch moments (Diwali, Navratri, Uttarayan).
 5. Deterministic screenshot script (`scripts/screenshots.mjs`) that regenerates store screenshots in both languages and themes.

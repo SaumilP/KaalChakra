@@ -1,5 +1,5 @@
 name: Wrong date
-description: A tithi, festival, sunrise or other date in KalaChakra looks wrong
+description: A tithi, festival, sunrise or other date in KaalChakra looks wrong
 labels: [accuracy]
 body:
   - type: input
@@ -18,7 +18,7 @@ body:
     validations: { required: true }
   - type: input
     id: shows
-    attributes: { label: What KalaChakra shows }
+    attributes: { label: What KaalChakra shows }
     validations: { required: true }
   - type: input
     id: expected

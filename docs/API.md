@@ -1,4 +1,4 @@
-# KalaChakra static API (v1)
+# KaalChakra static API (v1)
 
 Machine-readable contract: OpenAPI 3.1 at `/api/v1/openapi.yaml` and JSON Schemas at
 `/api/v1/schema/kalachakra-v1.schema.json` (sources in `api-spec/`, policy and history in `api-spec/CHANGELOG.md`).
@@ -17,8 +17,10 @@ any CDN (Vercel free tier included) and from WhatsApp bots, mobile apps and widg
 | `/api/v1/{city}/{year}/{MM}.json` | one Gregorian month (`MonthData`, about 12 KB) |
 | `/api/v1/{city}/today.json` | the build day and six more days (`TodayData`), for widgets and bots |
 | `/api/v1/{city}/next-festivals.json` | the next 30 festival entries from the build day |
+| `/api/v1/{city}/regional/{year}.json` | regional calendar metadata (`RegionalYear`): new-year dates, Tamil/Malayalam/Bengali month starts, era years and Samvatsara ids; see `docs/regional-calendars.md` |
 | `/share/{city}/{date}.png` | 1200x630 share card (Gujarati); `{date}.en.png` is English; `.svg` variants exist |
 | `/api/v1/openapi.yaml`, `/api/v1/schema/*.json` | the contract |
+| `/ics/{city}/{tradition}-alarm.ics` | the same feed with a 07:00 reminder (`VALARM`) on every event day; many calendar apps ignore alarms on subscribed feeds, so import the file if you need them |
 | `/ics/{city}/{tradition}.ics` | iCalendar feed; `tradition` is `all`, `hindu`, `gujarati`, `jain`, `vrat` or `holiday` |
 
 Times are whole **wall-clock minutes since 00:00 of that date in the city's own time zone**, so `sunrise: 433` is 07:13. Each day has `utc_offset` (minutes east of UTC at local noon, daylight saving included) and the year file names the IANA zone in `tz`. Each instant uses the offset in force at that moment, so on a daylight-saving switch day times after the switch already include it (do not subtract `utc_offset` to get UTC on those two days).

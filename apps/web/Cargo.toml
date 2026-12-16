@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "KalaChakra web app (Leptos, client-side rendered, built with trunk)."
+description = "KaalChakra web app (Leptos, client-side rendered, built with trunk)."
 
 [dependencies]
 leptos = { version = "0.8", features = ["csr"] }
@@ -13,7 +13,7 @@ calendar-data.workspace = true
 i18n.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-gloo-net = { version = "0.6", default-features = false, features = ["http", "json"] }
+gloo-net = { version = "0.8", default-features = false, features = ["http", "json"] }
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"

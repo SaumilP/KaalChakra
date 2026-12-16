@@ -1,6 +1,6 @@
 ---
 name: vercel-deploy
-description: Deploy or diagnose the KalaChakra site on Vercel (project kaal-chakra). Use for production deploys and build failures.
+description: Deploy or diagnose the KaalChakra site on Vercel (project kaal-chakra). Use for production deploys and build failures.
 ---
 - Project: `kaal-chakra` in team `tdh-projects`. Build is `scripts/vercel-build.sh` (installs Rust, wasm target and trunk's musl build, runs
   trunk, then `gen --out dist`). Free plan: one build at a time, 45 minute limit, 2 vCPU; the full 60-city build takes about 20 minutes.

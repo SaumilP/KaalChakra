@@ -1,6 +1,6 @@
 ---
 name: ui-change
-description: Make and verify a change to the KalaChakra web UI (apps/web) with screenshots and accessibility checks.
+description: Make and verify a change to the KaalChakra web UI (apps/web) with screenshots and accessibility checks.
 ---
 1. Edit `apps/web/src/main.rs` and `apps/web/assets/style.css`. No inline `style` attributes (CSP), no new origins, no new fonts without
    OFL licence files in `apps/web/assets/fonts`. All text through `crates/i18n` (footer and legal pages are English-only).

@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: KalaChakra static API
+  title: KaalChakra static API
   version: "1.1.0"
   summary: Gujarati Panchang data as static JSON, iCalendar feeds and share cards.
   description: |
@@ -14,7 +14,7 @@ info:
     identifier: AGPL-3.0-or-later
 servers:
   - url: "{origin}"
-    description: The KalaChakra deployment (replace with the production domain).
+    description: The KaalChakra deployment (replace with the production domain).
     variables:
       origin:
         default: https://kalachakra-tdh-projects.vercel.app
@@ -70,6 +70,18 @@ paths:
             application/json:
               schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/NextFestivals" }
         "404": { description: Unknown city }
+  /api/v1/{city}/regional/{year}.json:
+    get:
+      summary: Regional calendar metadata (Ugadi, Gudi Padwa, Puthandu, Vishu, Pohela Boishakh, Samvatsara names)
+      operationId: getRegionalYear
+      parameters: [{ $ref: "#/components/parameters/city" }, { $ref: "#/components/parameters/year" }]
+      responses:
+        "200":
+          description: Lunisolar new years and solar month starts for the Gregorian year
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/RegionalYear" }
+        "404": { description: Unknown city or year }
   /api/v1/{city}/{year}.json:
     get:
       summary: A full year, one record per civil day
@@ -126,6 +138,22 @@ paths:
       responses:
         "200":
           description: iCalendar
+          content:
+            text/calendar: { schema: { type: string } }
+  /ics/{city}/{tradition}-alarm.ics:
+    get:
+      summary: The same feed with a 07:00 reminder on each event day
+      description: Alarms are VALARM display reminders, shown by most calendar apps; some ignore alarms on subscribed feeds.
+      operationId: getIcsWithAlarm
+      parameters:
+        - { $ref: "#/components/parameters/city" }
+        - name: tradition
+          in: path
+          required: true
+          schema: { type: string, enum: [all, hindu, gujarati, jain, vrat, holiday] }
+      responses:
+        "200":
+          description: iCalendar with alarms
           content:
             text/calendar: { schema: { type: string } }
   /share/{city}/{date}.png:

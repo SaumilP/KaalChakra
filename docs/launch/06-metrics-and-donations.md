@@ -25,6 +25,6 @@ Put these in a short form (an owner-created Google Form or a GitHub Discussion):
 Acceptance bar suggestion for "go broader": at least 30 distinct people give feedback, most reported dates match, and most say they would use it weekly.
 
 ## Non-commercial and donation stance (statement to publish on the About page, owner to approve)
-> KalaChakra is a free, open-source project built for the Gujarati community. It has no ads, no tracking and no paid features, and it will not sell your data. It is not a business. We do not take payment for dates, and we do not link to astrology or other paid services.
+> KaalChakra is a free, open-source project built for the Gujarati community. It has no ads, no tracking and no paid features, and it will not sell your data. It is not a business. We do not take payment for dates, and we do not link to astrology or other paid services.
 
 Donations: not accepted at launch. If running costs ever matter (domain, store fees), the owner may open a transparent donation or sponsorship page later; any such change requires the owner's explicit approval, a privacy-page update and care with store policies (donation links in apps are restricted by some stores). Store developer fees are paid by the owner.

@@ -1,4 +1,4 @@
-// KalaChakra service worker: the app shell works offline; data files are cached as they are used.
+// KaalChakra service worker: the app shell works offline; data files are cached as they are used.
 const SHELL = "kc-shell-v1";
 const DATA = "kc-data-v1";
 

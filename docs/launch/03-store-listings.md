@@ -15,11 +15,11 @@ re-check in each console. Gujarati strings need a native read-through.
 | 6 | App Store | annual developer fee | after iOS shell (M); owner already agreed to pay |
 
 ## Google Play (draft)
-- **App name (30):** KalaChakra: Gujarati Panchang (28)
+- **App name (30):** KaalChakra: Gujarati Panchang (28)
 - **Short description (80):** Free Gujarati calendar with tithi, festivals and choghadiya. No ads. (69)
 - **Short description (Gujarati):** મફત ગુજરાતી પંચાંગ: તિથિ, તહેવાર, ચોઘડિયાં. જાહેરાત વગર.
 - **Full description (English):**
-  KalaChakra is a free Gujarati Panchang and festival calendar for families in Gujarat and around the world.
+  KaalChakra is a free Gujarati Panchang and festival calendar for families in Gujarat and around the world.
   - Month view with tithi, paksha and moon phase for every day, in Gujarati or English
   - Hindu, Gujarati and Jain festivals, with filters for the traditions you follow
   - Choghadiya, Rahu Kaal and other muhurat windows for your city
@@ -42,17 +42,17 @@ re-check in each console. Gujarati strings need a native read-through.
 - **Release plan:** closed test with family and community leads, then production in India and the countries of the diaspora (UK, US, Canada, Kenya, UAE, Australia, Singapore).
 
 ## App Store (draft, later)
-- **Name (30):** KalaChakra Gujarati Panchang (28) · **Subtitle (30):** Tithi, festivals, choghadiya
+- **Name (30):** KaalChakra Gujarati Panchang (28) · **Subtitle (30):** Tithi, festivals, choghadiya
 - **Keywords (100):** gujarati,panchang,calendar,tithi,choghadiya,festival,jain,hindu,vikram samvat,muhurat,rahu kaal
 - **Promotional text (170):** Free, ad-free Gujarati calendar. Offline, open source, dates you can check against your own panchang.
 - **Review notes:** no login, no in-app purchases; explain that panchang values are computed locally.
 - **Privacy label:** Data Not Collected (valid while 06 holds).
 
 ## Microsoft Store (draft)
-Title "KalaChakra: Gujarati Panchang"; same short/full text; category "Lifestyle"; keywords: gujarati calendar, panchang, tithi, hindu calendar. Screenshots: desktop 1920x1080 from the script.
+Title "KaalChakra: Gujarati Panchang"; same short/full text; category "Lifestyle"; keywords: gujarati calendar, panchang, tithi, hindu calendar. Screenshots: desktop 1920x1080 from the script.
 
 ## Flathub / Snap / F-Droid
-- **Flathub** (`app id` needs a domain the owner controls or `io.github.saumilp.KalaChakra`): AppStream metainfo with summary, description, screenshots (script output), OARS content rating, licence `AGPL-3.0-or-later`, categories `Utility;Office;`.
+- **Flathub** (`app id` needs a domain the owner controls or `io.github.saumilp.KaalChakra`): AppStream metainfo with summary, description, screenshots (script output), OARS content rating, licence `AGPL-3.0-or-later`, categories `Utility;Office;`.
 - **Snap:** name `kalachakra`; summary and description as above; confinement strict.
 - **F-Droid:** metadata `en-US` and `gu` folders with short, full, screenshots; no Google Play services or analytics; anti-features none.
 Metadata templates are ready to copy into those repos once workstreams J and K produce the builds; this PR does not add build files.

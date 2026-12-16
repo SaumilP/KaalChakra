@@ -54,6 +54,10 @@ fn generator_output_validates_against_schemas() {
     );
     for y in &years {
         check("YearData", &serde_json::to_value(y).unwrap());
+        check(
+            "RegionalYear",
+            &serde_json::to_value(gen::regional::build_regional(&eph, c, y)).unwrap(),
+        );
         let col = endpoints::columnar(y);
         check("YearColumnar", &col);
         // Columnar form is the same data: every column has `count` entries and round-trips sunrise.
@@ -126,7 +130,13 @@ fn openapi_references_existing_schemas_and_paths() {
         refs >= 8,
         "expected the OpenAPI file to reference the schemas"
     );
-    for p in ["today.json", "next-festivals.json", ".min.json", "/share/"] {
+    for p in [
+        "today.json",
+        "next-festivals.json",
+        ".min.json",
+        "/share/",
+        "/regional/",
+    ] {
         assert!(OPENAPI.contains(p), "OpenAPI lacks {p}");
     }
     assert!(OPENAPI.starts_with("openapi: 3.1"));
@@ -166,4 +176,19 @@ fn share_cards_render_in_both_languages() {
             .count(),
         1
     );
+}
+
+#[test]
+fn alarm_feed_adds_one_valarm_per_event() {
+    let eph = SwissBackend::new().unwrap();
+    let rules = load_rules().unwrap();
+    let info = catalogue(&rules);
+    let c = city("ahmedabad").unwrap();
+    let years = vec![build_year(&eph, &rules, c, 2026)];
+    let feed = gen::ics(c, "all", &years, &info);
+    let with = reminders::ics::add_alarms(&feed, reminders::ics::Trigger::AfterStart(420));
+    let events = feed.matches("BEGIN:VEVENT").count();
+    assert!(events > 20);
+    assert_eq!(with.matches("BEGIN:VALARM").count(), events);
+    assert!(with.contains("TRIGGER;RELATED=START:PT7H"));
 }

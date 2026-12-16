@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "KalaChakra API v1",
+  "title": "KaalChakra API v1",
   "description": "All response bodies of the static API. Refer to one with `kalachakra-v1.schema.json#/$defs/<Name>`. Additive changes (new optional fields) keep schema 1; see api-spec/CHANGELOG.md.",
   "$defs": {
     "Tithi": {
@@ -776,6 +776,132 @@
         },
         "sutak_start": {
           "type": "integer"
+        }
+      }
+    },
+    "RegionalYear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "city",
+        "year",
+        "lunisolar",
+        "solar"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "lunisolar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "region",
+              "month_system",
+              "era",
+              "date",
+              "era_year",
+              "samvatsara"
+            ],
+            "properties": {
+              "region": {
+                "enum": [
+                  "gujarat",
+                  "maharashtra",
+                  "telugu",
+                  "kannada",
+                  "north_india"
+                ]
+              },
+              "month_system": {
+                "enum": [
+                  "amanta",
+                  "purnimanta"
+                ]
+              },
+              "era": {
+                "enum": [
+                  "vikram_kartikadi",
+                  "vikram_chaitradi",
+                  "shaka",
+                  "kali_yuga"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "era_year": {
+                "type": "integer"
+              },
+              "samvatsara": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "solar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "system",
+              "era_year",
+              "months"
+            ],
+            "properties": {
+              "system": {
+                "enum": [
+                  "tamil",
+                  "malayalam",
+                  "bengali"
+                ]
+              },
+              "era_year": {
+                "type": "integer"
+              },
+              "samvatsara": {
+                "type": "string"
+              },
+              "months": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "month",
+                    "id",
+                    "date"
+                  ],
+                  "properties": {
+                    "month": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

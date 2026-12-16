@@ -1,6 +1,6 @@
 ---
 name: workstream-loop
-description: Run one KalaChakra workstream end to end (brief, slices, checks, reviewer agents, one PR). Use when a thread is told to execute a workstream from docs/workstreams.
+description: Run one KaalChakra workstream end to end (brief, slices, checks, reviewer agents, one PR). Use when a thread is told to execute a workstream from docs/workstreams.
 ---
 # Workstream loop
 

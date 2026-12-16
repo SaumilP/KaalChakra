@@ -419,7 +419,7 @@ pub fn clock(lang: Lang, minutes: i32) -> String {
 /// Interface labels. Unknown keys return the key itself, so a missing translation is visible.
 pub fn ui(lang: Lang, key: &'static str) -> &'static str {
     let (gu, en) = match key {
-        "app_name" => ("કાળચક્ર", "KalaChakra"),
+        "app_name" => ("કાળચક્ર", "KaalChakra"),
         "tagline" => ("ગુજરાતી પંચાંગ", "Gujarati Panchang"),
         "today" => ("આજે", "Today"),
         "month_view" => ("માસ", "Month"),

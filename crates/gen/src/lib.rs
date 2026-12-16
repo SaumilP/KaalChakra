@@ -1,4 +1,4 @@
-//! KalaChakra data generator library: builds year data, festival resolution and `.ics` feeds.
+//! KaalChakra data generator library: builds year data, festival resolution and `.ics` feeds.
 
 use astro::eclipse::{Eclipse, EclipseKind};
 use astro::{calendar_date, julian_day, GeoLocation, SwissBackend};
@@ -8,6 +8,7 @@ use calendar_data::{
 use festivals::{resolve, DayContext, Rule};
 use panchang::{day_panchang, DayPanchang};
 pub mod endpoints;
+pub mod regional;
 pub mod share;
 
 use std::{fs, path::PathBuf};
@@ -218,10 +219,10 @@ pub fn ics_escape(s: &str) -> String {
 /// A subscribable calendar with one all-day event per festival day whose tags include `tradition`.
 pub fn ics(city: &City, tradition: &str, years: &[YearData], info: &[FestivalInfo]) -> String {
     let title = match tradition {
-        "all" => "KalaChakra (કાળચક્ર)".to_string(),
-        t => format!("KalaChakra: {t}"),
+        "all" => "KaalChakra (કાળચક્ર)".to_string(),
+        t => format!("KaalChakra: {t}"),
     };
-    let mut s = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//KalaChakra//Panchang//GU\r\nCALSCALE:GREGORIAN\r\n");
+    let mut s = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//KaalChakra//Panchang//GU\r\nCALSCALE:GREGORIAN\r\n");
     s += &format!(
         "X-WR-CALNAME:{} - {}\r\nX-WR-TIMEZONE:{}\r\n",
         ics_escape(&title),

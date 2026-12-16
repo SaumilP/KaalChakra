@@ -1,4 +1,4 @@
-//! KalaChakra data generator.
+//! KaalChakra data generator.
 //!
 //! ```text
 //! cargo run --release -p gen -- --out dist --from 2016 --to 2036 [--cities ahmedabad,vadodara] [--ayanamsa lahiri|raman|kp]
@@ -185,6 +185,10 @@ fn main() {
                     api.join(format!("{}/{}.min.json", c.id, year)),
                     serde_json::to_vec(&endpoints::columnar(&data)).unwrap(),
                 );
+                write(
+                    api.join(format!("{}/regional/{}.json", c.id, year)),
+                    serde_json::to_vec(&gen::regional::build_regional(&eph, c, &data)).unwrap(),
+                );
                 for (m, month) in endpoints::months(&data) {
                     write(
                         api.join(format!("{}/{}/{:02}.json", c.id, year, m)),
@@ -236,9 +240,17 @@ fn main() {
             .cloned()
             .collect();
         for tradition in ["all", "hindu", "gujarati", "jain", "vrat", "holiday"] {
+            let feed = ics(c, tradition, &years, &info);
+            // `{tradition}-alarm.ics`: the same events with a 07:00 reminder on the day (static hosting
+            // cannot take an `?alarm=` parameter, so the variant is its own file).
+            write(
+                args.out
+                    .join(format!("ics/{}/{}-alarm.ics", c.id, tradition)),
+                reminders::ics::add_alarms(&feed, reminders::ics::Trigger::AfterStart(420)),
+            );
             write(
                 args.out.join(format!("ics/{}/{}.ics", c.id, tradition)),
-                ics(c, tradition, &years, &info),
+                feed,
             );
         }
     }

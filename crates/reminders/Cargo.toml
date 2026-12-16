@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "Notification schedules, widget snapshots and iCalendar alarms from KalaChakra day data. Pure Rust, no clock, no threads, wasm-safe."
+description = "Notification schedules, widget snapshots and iCalendar alarms from KaalChakra day data. Pure Rust, no clock, no threads, wasm-safe."
 
 [dependencies]
 calendar-data.workspace = true

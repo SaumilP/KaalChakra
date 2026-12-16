@@ -34,7 +34,7 @@ apps, ads and paywalls, and that clarity and trust are the opening.
 | Alternate regional calendars (Marathi, Tamil, Telugu offered by competitors) | Regional calendars | F |
 | Languages beyond Gujarati/English/Hindi | Additional languages | E |
 
-## Where KalaChakra can be clearly different (claims we can back)
+## Where KaalChakra can be clearly different (claims we can back)
 - Free, open source (AGPL), no ads, no tracking, offline after first load: verifiable in the repository.
 - Computed from a Swiss Ephemeris port with test fixtures against a reference; discrepancies are published in `docs/REVIEW.md`.
 - Public static API and `.ics` feeds usable in WhatsApp, Google Calendar and widgets (docs/API.md).
