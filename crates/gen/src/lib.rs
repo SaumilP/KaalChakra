@@ -8,6 +8,7 @@ use calendar_data::{
 use festivals::{resolve, DayContext, Rule};
 use panchang::{day_panchang, DayPanchang};
 pub mod endpoints;
+pub mod regional;
 pub mod share;
 
 use std::{fs, path::PathBuf};

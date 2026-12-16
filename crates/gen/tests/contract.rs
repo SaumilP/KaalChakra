@@ -54,6 +54,10 @@ fn generator_output_validates_against_schemas() {
     );
     for y in &years {
         check("YearData", &serde_json::to_value(y).unwrap());
+        check(
+            "RegionalYear",
+            &serde_json::to_value(gen::regional::build_regional(&eph, c, y)).unwrap(),
+        );
         let col = endpoints::columnar(y);
         check("YearColumnar", &col);
         // Columnar form is the same data: every column has `count` entries and round-trips sunrise.
@@ -126,7 +130,13 @@ fn openapi_references_existing_schemas_and_paths() {
         refs >= 8,
         "expected the OpenAPI file to reference the schemas"
     );
-    for p in ["today.json", "next-festivals.json", ".min.json", "/share/"] {
+    for p in [
+        "today.json",
+        "next-festivals.json",
+        ".min.json",
+        "/share/",
+        "/regional/",
+    ] {
         assert!(OPENAPI.contains(p), "OpenAPI lacks {p}");
     }
     assert!(OPENAPI.starts_with("openapi: 3.1"));
