@@ -42,7 +42,7 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | K | [Android app, Glance widgets and notifications](workstreams/ws-k-android.md) | 3 | J (app-core), L | Not started |
 | L | [Reminders and widget snapshot core crate](workstreams/ws-l-reminders-core.md) | 1 | none | PR open: `crates/reminders` and `docs/reminders.md` (contract published) |
 | M | [iOS app, WidgetKit and notifications](workstreams/ws-m-ios.md) | 3 | J (app-core), L | Not started |
-| N | [Launch plan, store listings and community review](workstreams/ws-n-launch-growth.md) | 1 | none (uses A/K/M screenshots later) | Not started |
+| N | [Launch plan, store listings and community review](workstreams/ws-n-launch-growth.md) | 1 | none (uses A/K/M screenshots later) | Drafted: docs/launch/ pack and screenshot script in PR (owner actions listed in docs/launch/OWNER-ACTIONS.md) |
 
 Waves: 1 starts now and runs in parallel; 2 starts when its dependency has merged (or has published its contract); 3 follows wave 2.
 Each brief in `docs/workstreams/` is self-contained: goal, owned paths, tasks, definition of done.
