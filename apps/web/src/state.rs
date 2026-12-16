@@ -56,16 +56,47 @@ pub enum View {
     Year,
     Festivals,
     Day,
+    Explore,
+    Choghadiya,
+    Moon,
+    Nakshatra,
+    Search,
+    Settings,
 }
 
 impl View {
-    pub const TABS: [View; 5] = [
+    /// Links in the top bar on wide screens.
+    pub const DESK_TABS: [View; 7] = [
         View::Today,
         View::Month,
         View::Week,
         View::Year,
         View::Festivals,
+        View::Choghadiya,
+        View::Explore,
     ];
+    /// Tabs in the phone bottom bar: Today, Calendar, Timings, Festivals and the Explore hub.
+    pub const PHONE_TABS: [View; 5] = [
+        View::Today,
+        View::Month,
+        View::Choghadiya,
+        View::Festivals,
+        View::Explore,
+    ];
+
+    /// Pages that live under the Explore hub (so its tab shows as current on phones).
+    pub fn under_explore(self) -> bool {
+        matches!(
+            self,
+            View::Explore
+                | View::Week
+                | View::Year
+                | View::Moon
+                | View::Nakshatra
+                | View::Search
+                | View::Settings
+        )
+    }
 
     pub fn slug(self) -> &'static str {
         match self {
@@ -75,6 +106,12 @@ impl View {
             View::Year => "year",
             View::Festivals => "festivals",
             View::Day => "day",
+            View::Explore => "explore",
+            View::Choghadiya => "choghadiya",
+            View::Moon => "moon",
+            View::Nakshatra => "nakshatra",
+            View::Search => "search",
+            View::Settings => "settings",
         }
     }
 
@@ -86,6 +123,12 @@ impl View {
             "year" => View::Year,
             "festivals" => View::Festivals,
             "day" => View::Day,
+            "explore" => View::Explore,
+            "choghadiya" => View::Choghadiya,
+            "moon" => View::Moon,
+            "nakshatra" => View::Nakshatra,
+            "search" => View::Search,
+            "settings" => View::Settings,
             _ => return None,
         })
     }
@@ -98,6 +141,12 @@ impl View {
             View::Year => "year_view",
             View::Festivals => "festival_view",
             View::Day => "day_view",
+            View::Explore => "view_explore",
+            View::Choghadiya => "view_chogh",
+            View::Moon => "view_moon",
+            View::Nakshatra => "nakshatra",
+            View::Search => "view_search",
+            View::Settings => "view_settings",
         }
     }
 
@@ -109,6 +158,12 @@ impl View {
             View::Year => "❖",
             View::Festivals => "✦",
             View::Day => "◐",
+            View::Explore => "⋯",
+            View::Choghadiya => "◔",
+            View::Moon => "☾",
+            View::Nakshatra => "✧",
+            View::Search => "⌕",
+            View::Settings => "⚙",
         }
     }
 }
@@ -136,6 +191,13 @@ pub struct AppState {
     pub online: RwSignal<bool>,
     pub wide: RwSignal<bool>,
     pub can_install: RwSignal<bool>,
+    /// Festival search text shared between the Festivals view and the Search page.
+    pub fest_q: RwSignal<String>,
+    /// Nakshatra shown in the nakshatra page (1..=27).
+    pub nak: RwSignal<u8>,
+    /// Appearance choices kept on this device: `auto`, `light`, `dark` and `auto`, `reduce`.
+    pub theme: RwSignal<String>,
+    pub motion: RwSignal<String>,
 }
 
 impl AppState {
@@ -172,6 +234,10 @@ impl AppState {
             online: RwSignal::new(true),
             wide: RwSignal::new(false),
             can_install: RwSignal::new(false),
+            fest_q: RwSignal::new(String::new()),
+            nak: RwSignal::new(1),
+            theme: RwSignal::new(pref_of("kc_theme", &["light", "dark"])),
+            motion: RwSignal::new(pref_of("kc_motion", &["reduce"])),
         }
     }
 
@@ -256,7 +322,10 @@ pub fn route_string(s: &AppState) -> String {
         View::Day => format!("#/day/{}", s.focus.get()),
         View::Month => format!("#/month/{:04}-{:02}", s.year.get(), s.month.get()),
         View::Week => format!("#/week/{}", s.focus.get()),
+        View::Moon => format!("#/moon/{}", s.focus.get()),
+        View::Choghadiya => format!("#/choghadiya/{}", s.focus.get()),
         View::Year => format!("#/year/{}", s.year.get()),
+        View::Nakshatra => format!("#/nakshatra/{}", s.nak.get()),
         _ => format!("#/{}", v.slug()),
     }
 }
@@ -287,6 +356,19 @@ pub fn apply_route(s: &AppState, hash: &str) {
         View::Week | View::Day if arg.len() == 10 && in_supported_range(arg) => {
             s.focus.set(arg.to_string());
         }
+        View::Nakshatra => {
+            if let Ok(n) = arg.parse::<u8>() {
+                if (1..=27).contains(&n) {
+                    s.nak.set(n);
+                }
+            }
+        }
+        View::Moon if arg.len() == 10 && in_supported_range(arg) => {
+            s.focus.set(arg.to_string());
+        }
+        View::Choghadiya if arg.len() == 10 && in_supported_range(arg) => {
+            s.focus.set(arg.to_string());
+        }
         View::Year => {
             if let Ok(y) = arg.parse::<i32>() {
                 if (FIRST_YEAR..=LAST_YEAR).contains(&y) {
@@ -296,4 +378,11 @@ pub fn apply_route(s: &AppState, hash: &str) {
         }
         _ => {}
     }
+}
+
+/// A saved appearance choice, accepted only when it is one of `allowed`; otherwise `auto`.
+fn pref_of(key: &str, allowed: &[&str]) -> String {
+    load_pref(key)
+        .filter(|v| allowed.contains(&v.as_str()))
+        .unwrap_or_else(|| "auto".to_string())
 }

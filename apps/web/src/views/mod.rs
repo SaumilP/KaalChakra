@@ -1,6 +1,12 @@
+pub mod choghadiya;
 pub mod day;
+pub mod explore;
 pub mod festivals;
 pub mod month;
+pub mod moon;
+pub mod nakshatra;
+pub mod search;
+pub mod settings;
 pub mod today;
 pub mod week;
 pub mod year;

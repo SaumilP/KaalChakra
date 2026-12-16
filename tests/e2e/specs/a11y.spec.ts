@@ -16,6 +16,7 @@ const summarise = (violations: Awaited<ReturnType<AxeBuilder["analyze"]>>["viola
 for (const lang of ["gu", "en"] as const) {
   for (const scheme of ["light", "dark"] as const) {
     test(`axe: no violations (${lang}, ${scheme})`, async ({ page }) => {
+      test.setTimeout(90_000); // ten views, each scanned once
       await page.emulateMedia({ colorScheme: scheme });
       await openApp(page, lang);
       const run = async () => {
@@ -26,9 +27,9 @@ for (const lang of ["gu", "en"] as const) {
       await page.locator(".cell:not(.blank)").nth(10).click();
       await expect(openPanel(page)).toBeVisible();
       expect(await run(), "day panel").toEqual([]);
-      for (const view of ["today", "week", "year", "festivals"]) {
+      for (const view of ["today", "week", "year", "festivals", "explore", "choghadiya", "moon", "nakshatra", "search", "settings"]) {
         await page.goto(`/#/${view}`);
-        await expect(page.locator(`.view-${view === "festivals" ? "fest" : view}`)).toBeVisible();
+        await expect(page.locator(`.view-${{ festivals: "fest", choghadiya: "cho" , nakshatra: "nak" }[view] ?? view}`)).toBeVisible();
         await expect(page.locator(".sk")).toHaveCount(0, { timeout: 20_000 });
         expect(await run(), view).toEqual([]);
       }
@@ -40,4 +41,10 @@ test("no horizontal overflow at 360 px wide", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await openApp(page, "gu");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  for (const view of ["explore", "choghadiya", "moon", "nakshatra", "search", "settings"]) {
+    await page.goto(`/#/${view}`);
+    await expect(page.locator("main .view")).toBeVisible();
+    await expect(page.locator(".sk")).toHaveCount(0, { timeout: 20_000 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), view).toBe(true);
+  }
 });

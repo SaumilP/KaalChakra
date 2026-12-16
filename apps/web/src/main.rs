@@ -14,9 +14,15 @@ use components::topbar::{TabBar, TopBar};
 use leptos::prelude::*;
 use state::{apply_route, route_string, AppState, View};
 use util::*;
+use views::choghadiya::ChoghadiyaView;
 use views::day::DayView;
+use views::explore::ExploreView;
 use views::festivals::FestivalsView;
 use views::month::MonthView;
+use views::moon::MoonView;
+use views::nakshatra::NakshatraView;
+use views::search::SearchView;
+use views::settings::SettingsView;
 use views::today::TodayView;
 use views::week::WeekView;
 use views::year::YearView;
@@ -60,6 +66,30 @@ fn App() -> impl IntoView {
     // Preferences: only the language and the city are stored.
     Effect::new(move |_| save_pref("kc_lang", s.lang.get().code()));
     Effect::new(move |_| save_pref("kc_city", &s.city.get()));
+    // Appearance: `auto` follows the device and is not stored; only an explicit choice is saved.
+    for (key, sig, attr) in [
+        ("kc_theme", s.theme, "data-theme"),
+        ("kc_motion", s.motion, "data-motion"),
+    ] {
+        Effect::new(move |_| {
+            let v = sig.get();
+            if v == "auto" {
+                remove_pref(key);
+            } else {
+                save_pref(key, &v);
+            }
+            if let Some(d) = web_sys::window()
+                .and_then(|w| w.document())
+                .and_then(|d| d.document_element())
+            {
+                if v == "auto" {
+                    let _ = d.remove_attribute(attr);
+                } else {
+                    let _ = d.set_attribute(attr, &v);
+                }
+            }
+        });
+    }
     Effect::new(move |_| {
         if let Some(d) = web_sys::window()
             .and_then(|w| w.document())
@@ -95,6 +125,12 @@ fn App() -> impl IntoView {
         View::Year => view! { <YearView/> }.into_any(),
         View::Festivals => view! { <FestivalsView/> }.into_any(),
         View::Day => view! { <DayView/> }.into_any(),
+        View::Explore => view! { <ExploreView/> }.into_any(),
+        View::Choghadiya => view! { <ChoghadiyaView/> }.into_any(),
+        View::Moon => view! { <MoonView/> }.into_any(),
+        View::Nakshatra => view! { <NakshatraView/> }.into_any(),
+        View::Search => view! { <SearchView/> }.into_any(),
+        View::Settings => view! { <SettingsView/> }.into_any(),
     };
 
     view! {

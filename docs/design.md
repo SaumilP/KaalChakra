@@ -47,6 +47,24 @@ The Today hero is a decorative, original SVG scene (`apps/web/src/components/sky
   turns all of it off. The panel keeps its own surface colour, so text contrast does not change with the phase.
 - To preview a phase while developing, fake the clock (Playwright `page.clock.setFixedTime`); there is no user-facing time scrubber (a candidate feature).
 
+## Explore pages (from the design kit)
+- **Navigation.** Phones keep five tabs: Today, Month, Choghadiya, Festivals, Explore. The Explore hub (`#/explore`) links to Week, Year, Choghadiya,
+  Moon, Nakshatra, Learn, Search and Settings. Wide screens show Today, Month, Week, Year, Festivals, Choghadiya and Explore, plus search and settings icons.
+- **Choghadiya (`#/choghadiya`).** A dial from sunrise round to the next sunrise, so every interval has its real length (about 80 minutes in December,
+  different in summer), plus the same intervals as an ordered list of buttons. Favourable intervals are tinted and tagged; the others are hatched, so colour
+  is never the only cue. The running interval is tagged "Now" (before sunrise it names the tail of last night's intervals); the needle shows the time in the city.
+- **Moon (`#/moon`).** Moon graphic, tithi, paksha, lit share, moonrise and moonset for a chosen day, a 30-day scrubber and a table. Shape and lit share
+  come from the tithi at sunrise and the page says so.
+- **Nakshatra (`#/nakshatra[/n]`).** Searchable list of 27 with ruling planet (Vimshottari order, computed), sky span (computed), deity and symbol
+  (English only, in `i18n::nakshatra_lore`), and the days in the next 30 when it is the sunrise nakshatra.
+- **Search (`#/search`).** Client-side over the festival catalogue, nakshatras, tithis and `/learn/index.json`; nothing leaves the device. Arrow keys move
+  between the box and the results.
+- **Settings (`#/settings`).** Language, city (with its IANA zone shown, read-only), traditions, theme (device, light, dark) and animation (device,
+  reduce). Theme and animation are stored as `kc_theme` / `kc_motion` only when changed from "match my device"; `assets/theme-init.js` applies them before
+  first paint. The privacy and cookies pages list them.
+- **Learn (`/learn`, `/learn/<slug>`).** Static English guides built by `apps/web/pages/build.mjs` from `content/learn/*.html` and the `learn` block of
+  `pages.json`; it also writes `learn/index.json` for the app's search. Written for KaalChakra from standard conventions, not reviewed by a scholar yet.
+
 ## Layout
 - Phone and tablet (< 900px): sticky top bar, bottom tab bar (Today, Month, Week, Year, Festivals), day details in a modal sheet.
 - Tablet landscape (900px+): tabs move into the top bar.
