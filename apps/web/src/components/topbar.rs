@@ -1,6 +1,6 @@
+use crate::components::lang_picker::LangPicker;
 use crate::state::{AppState, View};
 use crate::util::*;
-use i18n::Lang;
 use leptos::prelude::*;
 
 fn view_links(s: AppState, class: &'static str, with_icon: bool) -> impl IntoView {
@@ -59,15 +59,7 @@ pub fn TopBar() -> impl IntoView {
                     <span aria-hidden="true" class="pin">"⌖"</span>
                     <span class="city-name">{city_label}</span>
                 </button>
-                <button
-                    class="pill lang-btn"
-                    lang=move || if s.lang.get() == Lang::Gu { "en" } else { "gu" }
-                    title=move || t(s.lang.get(), "switch_lang")
-                    on:click=move |_| s.lang.update(|l| *l = if *l == Lang::Gu { Lang::En } else { Lang::Gu })
-                >
-                    <span class="lang-full">{move || if s.lang.get() == Lang::Gu { "English" } else { "ગુજરાતી" }}</span>
-                    <span class="lang-short">{move || if s.lang.get() == Lang::Gu { "EN" } else { "ગુ" }}</span>
-                </button>
+                <LangPicker/>
             </div>
         </header>
     }

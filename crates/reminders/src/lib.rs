@@ -131,7 +131,8 @@ fn classify(prefs: &Preferences, id: &str, info: &FestivalInfo) -> Option<Kind> 
 fn name(lang: Lang, f: &FestivalInfo) -> &str {
     match lang {
         Lang::Gu => &f.name_gu,
-        Lang::En => &f.name_en,
+        // Festival names exist in Gujarati and English only; other languages show the English name.
+        _ => &f.name_en,
     }
 }
 
@@ -139,12 +140,12 @@ fn lead_text(lang: Lang, days_before: u8) -> String {
     match (days_before, lang) {
         (0, _) => i18n::ui(lang, "today").to_string(),
         (1, _) => i18n::ui(lang, "tomorrow").to_string(),
-        (n, Lang::Gu) => format!(
+        (n, Lang::En) => format!("In {n} days"),
+        (n, _) => format!(
             "{} {}",
             i18n::number(lang, n.into()),
             i18n::ui(lang, "days_later")
         ),
-        (n, Lang::En) => format!("In {n} days"),
     }
 }
 
