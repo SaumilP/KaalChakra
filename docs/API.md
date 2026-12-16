@@ -55,7 +55,7 @@ Schedule a daily deployment (a Vercel cron or deploy hook) to keep both fresh; t
 
 The columnar `*.min.json` carries the same values as the year file: `columns.sunrise[i]` belongs to the date
 `start` + `i` days; absent moonrise or moonset are `null`; `adhik` is 0 or 1; each `festivals[i]` is a list of ids. Gzip
-makes the object form compress well already, so use the columnar form mainly where the client parses less (embedded, widgets).
+makes the object form compress well already, and the columnar form leaves out the optional `polar` and `eclipses` fields, so use the columnar form mainly where the client parses less (embedded, widgets).
 
 ## Share cards
 

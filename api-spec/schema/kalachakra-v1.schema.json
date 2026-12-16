@@ -179,6 +179,21 @@
           "items": {
             "type": "string"
           }
+        },
+        "polar": {
+          "type": "string",
+          "enum": [
+            "midnight_sun",
+            "polar_night"
+          ],
+          "description": "Present only when the Sun neither rises nor sets; sunrise and sunset are then nominal."
+        },
+        "eclipses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EclipseRecord"
+          },
+          "description": "Present only on days with an eclipse."
         }
       }
     },
@@ -715,6 +730,52 @@
         },
         "schema_file": {
           "type": "string"
+        }
+      }
+    },
+    "EclipseRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "type",
+        "visible",
+        "max"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "solar",
+            "lunar"
+          ]
+        },
+        "type": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "local_type": {
+          "type": "string"
+        },
+        "magnitude": {
+          "type": "number"
+        },
+        "obscuration": {
+          "type": "number"
+        },
+        "sutak_start": {
+          "type": "integer"
         }
       }
     }

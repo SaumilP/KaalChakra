@@ -13,6 +13,8 @@
 - Added share cards `/share/{city}/{date}[.en].{png,svg}` for a limited set of cities and dates.
 - Added OpenAPI 3.1 and JSON Schema files; `meta.json` gained `api`, `openapi` and `schema_file`.
 - `/share` gets open CORS like `/api` and `/ics`.
+- Schema now describes the optional `polar` and `eclipses` day fields (added by the engine workstream, additive).
+- The columnar `*.min.json` omits `polar` and `eclipses`; use the year or month files for those.
 - No existing field changed.
 
 ## 1.0.0
