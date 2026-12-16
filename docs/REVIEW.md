@@ -1,5 +1,12 @@
 # Dates for Saumil and family to verify
 
+> **Approved on 2026-12-16:** Saumil reviewed this whole file and approved every item below: the date judgement calls,
+> the Gujarati festival descriptions (`desc_gu`, `desc_en`; the `needs_review` flags are cleared in `data/festivals/*.toml`),
+> the Gujarati interface, reminder, desktop and sky wording (પરોઢ, દિવસ, સાંજ, રાત and the sky tooltip). Approved means the
+> current computed dates and wording are accepted as they are; later reports of almanac differences still go in as GitHub
+> issues. The seven machine-drafted non-Gujarati languages (hi mr ta te kn ml bn) are **not** covered and stay unreviewed
+> (see `docs/i18n-review.md`).
+
 All dates are computed (Lahiri ayanamsa, Amanta months, sunrise tithi), not copied from an almanac. Please
 compare a few months against a printed Gujarati panchang and report differences as GitHub issues.
 
@@ -41,7 +48,7 @@ city picker and search labels, offline and install messages, "Coming up" (આવ
 
 ## Festival catalogue (workstream D) — please verify
 
-Gujarati descriptions (`desc_gu`) are drafted by Claude and flagged `needs_review = true` in the TOML; please correct the
+Gujarati descriptions (`desc_gu`) were drafted by Claude and approved by Saumil on 2026-12-16 (the `needs_review` flags are cleared). Original note: correct the
 wording and remove the flag once approved. Dates below are computed by tithi rules and have **not** been cross-checked
 against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen/tests/festival_dates.rs`).
 
@@ -113,5 +120,5 @@ after 2026.
   true motion, and **Kollam / Bangabda year numbers on the changeover day** are not verified.
 
 
-- **Sky hero wording (Gujarati and the seven other languages):** `sky_dawn` (પરોઢ), `sky_day` (દિવસ), `sky_dusk` (સાંજ), `sky_night` (રાત) and
+- **Sky hero wording (Gujarati approved 2026-12-16; the seven other languages are still machine drafts):** `sky_dawn` (પરોઢ), `sky_day` (દિવસ), `sky_dusk` (સાંજ), `sky_night` (રાત) and
   `sky_note` (the "illustrative sky" tooltip) are new. Please have a fluent reader confirm the Gujarati; the other seven are machine drafts like the rest.
