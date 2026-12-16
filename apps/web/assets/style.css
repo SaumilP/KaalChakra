@@ -830,8 +830,8 @@ h1,h2,h3{text-wrap:balance}
 .bento .today-detail .card:nth-child(2){grid-row:auto}
 @media (min-width:700px) and (max-width:1099px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bento .suncard,.bento .kaalcard,.bento .cho-card,.bento .quick{grid-column:1/-1}
-  .bento .quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bento .suncard,.bento .cho-card{grid-column:1/-1}
+  .bento .quick{order:6;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
 }
 @media (min-width:1100px){
   .bento{grid-template-columns:repeat(12,minmax(0,1fr))}
