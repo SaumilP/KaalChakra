@@ -5,6 +5,15 @@ version = 3
 [[package]]
 name = "astro"
 version = "0.1.0"
+dependencies = [
+ "swisseph-rs",
+]
+
+[[package]]
+name = "bitflags"
+version = "2.13.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
 name = "calendar-data"
@@ -30,4 +39,13 @@ name = "panchang"
 version = "0.1.0"
 dependencies = [
  "astro",
+]
+
+[[package]]
+name = "swisseph-rs"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c181ade22e63a70d2a142a88fb8a056e9e86fd635f4263b9fb36753a28c90c34"
+dependencies = [
+ "bitflags",
 ]
