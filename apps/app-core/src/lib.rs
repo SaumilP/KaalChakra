@@ -24,7 +24,7 @@ pub const MAX_LATE_MINUTES: i64 = 15;
 pub struct DesktopPrefs {
     /// City id from the bundled list.
     pub city: String,
-    /// `gu` or `en`.
+    /// A supported interface language code (`gu`, `en`, `hi`, ...).
     pub lang: String,
     /// Whether local notifications are on.
     pub notifications: bool,
@@ -48,7 +48,7 @@ impl DesktopPrefs {
         if let Some(c) = new_city.filter(|c| city(c).is_some()) {
             self.city = c.to_string();
         }
-        if let Some(l) = new_lang.filter(|l| matches!(*l, "gu" | "en")) {
+        if let Some(l) = new_lang.and_then(i18n::Lang::parse).map(|l| l.code()) {
             self.lang = l.to_string();
         }
         *self != before
@@ -418,7 +418,9 @@ mod tests {
     fn prefs_ignore_invalid_values_and_round_trip() {
         let mut p = DesktopPrefs::default();
         assert!(!p.update_from_web(Some("../../etc/passwd"), Some("fr")));
-        assert!(p.update_from_web(Some("vadodara"), Some("en")));
+        assert!(p.update_from_web(Some("vadodara"), Some("hi")));
+        assert_eq!(p.lang, "hi");
+        assert!(p.update_from_web(None, Some("en")));
         assert!(!p.update_from_web(Some("vadodara"), None));
         assert_eq!(DesktopPrefs::from_json(&p.to_json()), p);
         assert_eq!(DesktopPrefs::from_json("not json"), DesktopPrefs::default());
