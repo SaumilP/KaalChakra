@@ -1,0 +1,43 @@
+name: Wrong date
+description: Tell us a tithi, festival or time looks wrong
+title: "[Date] "
+labels: ["date-wrong", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking! Please tell us what your almanac shows. Do not paste copyrighted text or photos of a printed panchang; write the date and values in your own words.
+  - type: input
+    id: date
+    attributes:
+      label: Date (and city)
+      placeholder: "2027-03-14, Ahmedabad"
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What looks wrong?
+      options: [Tithi, Nakshatra, Festival or vrat date, Sunrise or sunset, Choghadiya or muhurat, Month or Samvat, Other]
+    validations: { required: true }
+  - type: textarea
+    id: shown
+    attributes:
+      label: What KalaChakra shows
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes:
+      label: Your almanac or source (name, edition, tradition or sect)
+      placeholder: "e.g. Gujarati panchang 2027, Vaishnav"
+    validations: { required: true }
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: You may credit me by name or handle in the contributors list

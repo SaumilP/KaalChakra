@@ -30,8 +30,8 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | ID | Workstream | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
 | A | [UI v2: modern design system and views](workstreams/ws-a-ui-v2.md) | 1 | none (B adds footer links later) | Not started |
-| B | [Legal, help and about pages plus SEO](workstreams/ws-b-pages-seo.md) | 1 | A for the footer slot (add links additively) | PR open |
-| C | [Engine accuracy, eclipses and ayanamsa options](workstreams/ws-c-engine-accuracy.md) | 1 | none | Not started |
+| B | [Legal, help and about pages plus SEO](workstreams/ws-b-pages-seo.md) | 1 | A for the footer slot (add links additively) | Done: PR #16 |
+| C | [Engine accuracy, eclipses and ayanamsa options](workstreams/ws-c-engine-accuracy.md) | 1 | none | PR open: Bhadra, Vaishnava Ekadashi, eclipses/Sutak, ayanamsa, DST, 6-city oracle |
 | D | [Festival and observance data coverage](workstreams/ws-d-festival-data.md) | 1 | C for new engine features (Bhadra, Smarta/Vaishnava) | In PR: +25 rules, descriptions, sect tags, Ekadashi month fix; date audit pending family |
 | E | [More languages and fonts](workstreams/ws-e-languages.md) | 2 | A (string keys stable), F (regional month names) | Not started |
 | F | [Regional calendar systems](workstreams/ws-f-regional-calendars.md) | 2 | C merged (shares panchang internals) | Not started |
@@ -42,7 +42,7 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | K | [Android app, Glance widgets and notifications](workstreams/ws-k-android.md) | 3 | J (app-core), L | Not started |
 | L | [Reminders and widget snapshot core crate](workstreams/ws-l-reminders-core.md) | 1 | none | PR open: `crates/reminders` and `docs/reminders.md` (contract published) |
 | M | [iOS app, WidgetKit and notifications](workstreams/ws-m-ios.md) | 3 | J (app-core), L | Not started |
-| N | [Launch plan, store listings and community review](workstreams/ws-n-launch-growth.md) | 1 | none (uses A/K/M screenshots later) | Not started |
+| N | [Launch plan, store listings and community review](workstreams/ws-n-launch-growth.md) | 1 | none (uses A/K/M screenshots later) | Drafted: docs/launch/ pack and screenshot script in PR (owner actions listed in docs/launch/OWNER-ACTIONS.md) |
 
 Waves: 1 starts now and runs in parallel; 2 starts when its dependency has merged (or has published its contract); 3 follows wave 2.
 Each brief in `docs/workstreams/` is self-contained: goal, owned paths, tasks, definition of done.

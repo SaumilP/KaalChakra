@@ -490,6 +490,7 @@ month = 12
 paksha = "shukla"
 tithi = 15
 at = "pradosh"
+avoid_bhadra = true
 
 [[festival]]
 id = "dhuleti"

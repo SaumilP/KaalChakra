@@ -1,13 +1,13 @@
 //! KalaChakra data generator.
 //!
 //! ```text
-//! cargo run --release -p gen -- --out dist --from 2016 --to 2036 [--cities ahmedabad,vadodara]
+//! cargo run --release -p gen -- --out dist --from 2016 --to 2036 [--cities ahmedabad,vadodara] [--ayanamsa lahiri|raman|kp]
 //! ```
 //!
 //! Writes the static API: `api/v1/cities.json`, `api/v1/festivals.json`, `api/v1/meta.json`,
 //! `api/v1/{city}/{year}.json` and subscribable calendars `ics/{city}/{tradition}.ics`.
 
-use astro::SwissBackend;
+use astro::{Ayanamsa, SwissBackend};
 use calendar_data::{city, City, YearData, CITIES, FIRST_YEAR, LAST_YEAR, SCHEMA_VERSION};
 use festivals::{catalogue, load_rules};
 use gen::{build_year, ics, write};
@@ -18,12 +18,14 @@ struct Args {
     from: i32,
     to: i32,
     cities: Vec<&'static City>,
+    ayanamsa: Ayanamsa,
 }
 
 fn parse_args() -> Args {
     let mut out = PathBuf::from("dist");
     let (mut from, mut to) = (FIRST_YEAR, LAST_YEAR);
     let mut cities: Vec<&'static City> = CITIES.iter().collect();
+    let mut ayanamsa = Ayanamsa::Lahiri;
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         match a.as_str() {
@@ -48,6 +50,11 @@ fn parse_args() -> Args {
                     .map(|id| city(id).unwrap_or_else(|| panic!("unknown city {id}")))
                     .collect()
             }
+            "--ayanamsa" => {
+                let id = it.next().expect("--ayanamsa needs lahiri, raman or kp");
+                ayanamsa =
+                    Ayanamsa::from_id(&id).unwrap_or_else(|| panic!("unknown ayanamsa {id}"));
+            }
             other => panic!("unknown argument {other}"),
         }
     }
@@ -56,6 +63,7 @@ fn parse_args() -> Args {
         from,
         to,
         cities,
+        ayanamsa,
     }
 }
 
@@ -64,7 +72,7 @@ const ICS_FIRST_YEAR: i32 = 2024;
 
 fn main() {
     let args = parse_args();
-    let eph = SwissBackend::new().expect("ephemeris");
+    let eph = SwissBackend::with_ayanamsa(args.ayanamsa).expect("ephemeris");
     let rules = load_rules().expect("festival rules");
     let info = catalogue(&rules);
     let api = args.out.join("api/v1");
@@ -81,7 +89,7 @@ fn main() {
         api.join("meta.json"),
         serde_json::to_vec(&serde_json::json!({
             "schema": SCHEMA_VERSION, "first_year": args.from, "last_year": args.to,
-            "ayanamsa": "lahiri", "month_system": "amanta", "ephemeris": "swiss-ephemeris (moshier)",
+            "ayanamsa": args.ayanamsa.id(), "month_system": "amanta", "ephemeris": "swiss-ephemeris (moshier)",
         }))
         .unwrap(),
     );
