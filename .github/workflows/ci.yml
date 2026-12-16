@@ -1,10 +1,21 @@
 name: CI
 on:
   push:
+    branches: [main]
   pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  TRUNK_VERSION: "0.22.2"
 jobs:
-  test:
+  # Required check "gate": the same script contributors run locally.
+  gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -13,3 +24,75 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - run: scripts/check.sh
+
+  # Required check "web": builds dist once, then runs the browser smoke test, Playwright e2e (incl. axe) and Lighthouse.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - name: Install trunk (pinned, official release)
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-musl.tar.gz" | tar -xz -C "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Build web app and data
+        run: |
+          (cd apps/web && trunk build --release)
+          cargo run -q --release -p gen -- --out dist --from 2026 --to 2027 --cities ahmedabad,london
+      - run: npm ci --prefix tests/e2e
+      - run: npx --prefix tests/e2e playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: NODE_PATH="$PWD/tests/e2e/node_modules" node scripts/smoke.mjs dist
+      - name: Playwright e2e and accessibility
+        run: npm test --prefix tests/e2e -- --trace off
+        env:
+          CI: "true"
+      - name: Lighthouse budgets
+        run: npx --yes @lhci/cli@0.15.x autorun --config=.github/lighthouse/lighthouserc.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-reports
+          path: |
+            tests/e2e/playwright-report
+            tests/e2e/test-results
+            .lighthouseci
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # Required check "supply-chain": licences (AGPL-compatible), advisories, banned sources.
+  supply-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check
+          arguments: --all-features
+
+  # Required check "msrv": the workspace must build on the declared rust-version.
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - id: msrv
+        run: echo "version=$(sed -n 's/^rust-version *= *"\(.*\)"/\1/p' Cargo.toml | head -1)" >> "$GITHUB_OUTPUT"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.msrv.outputs.version }}
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets --locked
+      - run: cargo check --target wasm32-unknown-unknown -p kalachakra-web --release --locked
