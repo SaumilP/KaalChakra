@@ -1,0 +1,5 @@
+# Files the Vercel build never needs (matters for `vercel deploy` from a laptop; Git deploys clone the repo).
+/target
+/dist
+/.claude
+.env*
