@@ -76,7 +76,7 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
     for (i, name) in names.iter().take(2).enumerate() {
         let yy = 392 + i as i32 * 64;
         fest += &format!(
-            "<rect x=\"500\" y=\"{}\" width=\"640\" height=\"52\" rx=\"26\" fill=\"#FF8A3D\"/><text x=\"530\" y=\"{}\" font-size=\"28\" fill=\"#1A0F44\">{}</text>",
+            "<rect x=\"500\" y=\"{}\" width=\"640\" height=\"52\" rx=\"26\" fill=\"#D9822B\"/><text x=\"530\" y=\"{}\" font-size=\"28\" fill=\"#141F2E\">{}</text>",
             yy,
             yy + 37,
             esc(name)
@@ -84,35 +84,35 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
     }
     if names.len() > 2 {
         fest += &format!(
-            "<text x=\"1140\" y=\"528\" font-size=\"26\" fill=\"#C9B8FF\" text-anchor=\"end\">+{}</text>",
+            "<text x=\"1140\" y=\"528\" font-size=\"26\" fill=\"#E5DDD0\" text-anchor=\"end\">+{}</text>",
             names.len() - 2
         );
     }
     if names.is_empty() {
         fest += &format!(
-            "<text x=\"500\" y=\"428\" font-size=\"30\" fill=\"#C9B8FF\">{}</text>",
+            "<text x=\"500\" y=\"428\" font-size=\"30\" fill=\"#E5DDD0\">{}</text>",
             pick("આજે કોઈ ખાસ તહેવાર નથી", "No festival today")
         );
     }
 
     format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" font-family=\"{ff}, sans-serif\" font-weight=\"700\" role=\"img\" aria-label=\"{aria}\">\
-<rect width=\"{w}\" height=\"{h}\" fill=\"#2E1A6B\"/>\
-<circle cx=\"1090\" cy=\"90\" r=\"220\" fill=\"#3B2486\"/><circle cx=\"110\" cy=\"600\" r=\"170\" fill=\"#251559\"/>\
-<rect x=\"0\" y=\"0\" width=\"12\" height=\"{h}\" fill=\"#FFC53D\"/>\
-<text x=\"60\" y=\"92\" font-size=\"40\" fill=\"#FFC53D\">{brand}</text>\
-<text x=\"1140\" y=\"92\" font-size=\"32\" fill=\"#C9B8FF\" text-anchor=\"end\">{city}</text>\
+<rect width=\"{w}\" height=\"{h}\" fill=\"#24364D\"/>\
+<circle cx=\"1090\" cy=\"90\" r=\"220\" fill=\"#2D4562\"/><circle cx=\"110\" cy=\"600\" r=\"170\" fill=\"#1C2B3F\"/>\
+<rect x=\"0\" y=\"0\" width=\"12\" height=\"{h}\" fill=\"#DCA45B\"/>\
+<text x=\"60\" y=\"92\" font-size=\"40\" fill=\"#DCA45B\">{brand}</text>\
+<text x=\"1140\" y=\"92\" font-size=\"32\" fill=\"#E5DDD0\" text-anchor=\"end\">{city}</text>\
 <text x=\"60\" y=\"360\" font-size=\"220\" fill=\"#FFFFFF\">{day}</text>\
-<text x=\"64\" y=\"430\" font-size=\"40\" fill=\"#FFC53D\">{mg} {year}</text>\
-<text x=\"64\" y=\"482\" font-size=\"34\" fill=\"#C9B8FF\">{wd}</text>\
+<text x=\"64\" y=\"430\" font-size=\"40\" fill=\"#DCA45B\">{mg} {year}</text>\
+<text x=\"64\" y=\"482\" font-size=\"34\" fill=\"#E5DDD0\">{wd}</text>\
 <text x=\"500\" y=\"230\" font-size=\"84\" fill=\"#FFFFFF\">{tithi}</text>\
-<text x=\"500\" y=\"290\" font-size=\"38\" fill=\"#FFC53D\">{paksha} · {lunar}</text>\
-<text x=\"500\" y=\"338\" font-size=\"30\" fill=\"#C9B8FF\">{samvat}</text>\
+<text x=\"500\" y=\"290\" font-size=\"38\" fill=\"#DCA45B\">{paksha} · {lunar}</text>\
+<text x=\"500\" y=\"338\" font-size=\"30\" fill=\"#E5DDD0\">{samvat}</text>\
 {fest}\
-<rect x=\"0\" y=\"560\" width=\"{w}\" height=\"70\" fill=\"#1A0F44\"/>\
-<circle cx=\"72\" cy=\"595\" r=\"11\" fill=\"#FFC53D\"/><text x=\"96\" y=\"606\" font-size=\"28\" fill=\"#FFFFFF\">{sr} {srt}</text>\
-<circle cx=\"492\" cy=\"595\" r=\"11\" fill=\"#FF8A3D\"/><text x=\"516\" y=\"606\" font-size=\"28\" fill=\"#FFFFFF\">{ss} {sst}</text>\
-<text x=\"1140\" y=\"606\" font-size=\"24\" fill=\"#C9B8FF\" text-anchor=\"end\">kalachakra</text>\
+<rect x=\"0\" y=\"560\" width=\"{w}\" height=\"70\" fill=\"#141F2E\"/>\
+<circle cx=\"72\" cy=\"595\" r=\"11\" fill=\"#DCA45B\"/><text x=\"96\" y=\"606\" font-size=\"28\" fill=\"#FFFFFF\">{sr} {srt}</text>\
+<circle cx=\"492\" cy=\"595\" r=\"11\" fill=\"#D9822B\"/><text x=\"516\" y=\"606\" font-size=\"28\" fill=\"#FFFFFF\">{ss} {sst}</text>\
+<text x=\"1140\" y=\"606\" font-size=\"24\" fill=\"#E5DDD0\" text-anchor=\"end\">kalachakra</text>\
 </svg>",
         w = WIDTH,
         h = HEIGHT,
