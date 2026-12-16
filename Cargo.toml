@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/astro", "crates/panchang", "crates/festivals", "crates/calendar-data", "crates/i18n"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/SaumilP/KaalChakra"
+rust-version = "1.80"
+
+[workspace.dependencies]
+astro = { path = "crates/astro" }
+panchang = { path = "crates/panchang" }
+festivals = { path = "crates/festivals" }
+i18n = { path = "crates/i18n" }
+serde = { version = "1", features = ["derive"] }
