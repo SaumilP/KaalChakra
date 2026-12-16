@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "KalaChakra API v1",
+  "title": "KaalChakra API v1",
   "description": "All response bodies of the static API. Refer to one with `kalachakra-v1.schema.json#/$defs/<Name>`. Additive changes (new optional fields) keep schema 1; see api-spec/CHANGELOG.md.",
   "$defs": {
     "Tithi": {

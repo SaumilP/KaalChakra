@@ -5,7 +5,7 @@ Pricing and policy statements are from memory of Meta's public documentation and
 (`developers.facebook.com/docs/whatsapp`, WhatsApp Business Platform pricing page).
 
 ## Goal
-Let people get the day's Panchang, a festival reminder or a share card in WhatsApp, in Gujarati, without KalaChakra
+Let people get the day's Panchang, a festival reminder or a share card in WhatsApp, in Gujarati, without KaalChakra
 storing anything about them, and without ads or a paid service (the project is non-commercial).
 
 ## Option 1: manual sharing (ships now, no cost)
@@ -18,7 +18,7 @@ Limits: cards exist only for four cities and about 90 days (see `docs/API.md`); 
 A Channel is a one-way broadcast that people follow; followers are not visible to the admin beyond counts, and followers'
 phone numbers are not shared.
 - Cost: free. Post a daily card yourself (or paste the day's image and a one-line text) around 06:00 IST.
-- One Channel per language works better than mixed posts: "KalaChakra ગુજરાતી" and "KalaChakra English". City matters
+- One Channel per language works better than mixed posts: "KaalChakra ગુજરાતી" and "KaalChakra English". City matters
   only for sunrise, so a Channel can carry Ahmedabad times and link to the app for other cities.
 - Privacy: nothing to collect. Channel admins do not see followers' numbers.
 - Limits: no personalisation, and to my knowledge there is no official API to post to Channels, so posting is manual or

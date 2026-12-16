@@ -1,4 +1,4 @@
-# KalaChakra execution plan
+# KaalChakra execution plan
 
 Status 2026-12-16: Phases 0-4 are merged to `main` (engine, calendar months and samvat, festival rules, static API and `.ics`
 feeds, Leptos PWA, 60 cities with time zones, security headers). The site deploys to Vercel project `kaal-chakra`.

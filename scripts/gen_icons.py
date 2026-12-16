@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the KalaChakra icon: a clock face whose dial is a 24-spoke chakra (wheel of time).
+"""Generate the KaalChakra icon: a clock face whose dial is a 24-spoke chakra (wheel of time).
 Writes apps/web/assets/icons/icon.svg and renders PNGs with Playwright (node must find `playwright`)."""
 import math
 import subprocess

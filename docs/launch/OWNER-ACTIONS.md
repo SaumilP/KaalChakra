@@ -16,4 +16,4 @@
 - Tithya, mymuhurat, Alok Mandavgane's app and the Supastro list: no authoritative page was reachable; rows are blank on purpose.
 - Play Store competitor data; store fees, character limits and policies (check in each console).
 - Whether Vercel's analytics needs a script (06 option B).
-- Festival moment dates in 04: derive from KalaChakra's own output for the launch year.
+- Festival moment dates in 04: derive from KaalChakra's own output for the launch year.

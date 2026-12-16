@@ -1,6 +1,6 @@
 # Security policy
 
-KalaChakra is a static site and open-source apps with no accounts, no analytics and no server-side code. The only data stored
+KaalChakra is a static site and open-source apps with no accounts, no analytics and no server-side code. The only data stored
 on a device is the chosen language and city (`kc_lang`, `kc_city`).
 
 ## Reporting a vulnerability

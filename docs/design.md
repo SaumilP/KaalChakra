@@ -1,4 +1,4 @@
-# KalaChakra design system (v2)
+# KaalChakra design system (v2)
 
 Source of truth: the `:root` tokens at the top of `apps/web/assets/style.css`. The stack decision is in `docs/adr/0001-ui-stack.md`.
 

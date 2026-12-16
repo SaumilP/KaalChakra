@@ -1,4 +1,4 @@
-# Deploying KalaChakra (Vercel project `kaal-chakra`)
+# Deploying KaalChakra (Vercel project `kaal-chakra`)
 
 ## How a build works
 `vercel.json` runs `bash scripts/vercel-build.sh`: pinned Rust + trunk (checksum verified) -> `trunk build --release --locked` ->

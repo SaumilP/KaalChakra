@@ -40,7 +40,7 @@ impl Trigger {
 /// One `VALARM` component (CRLF line endings, ASCII only so no line folding is needed).
 pub fn valarm(trigger: Trigger) -> String {
     format!(
-        "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:KalaChakra reminder\r\nTRIGGER;RELATED=START:{}\r\nEND:VALARM\r\n",
+        "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:KaalChakra reminder\r\nTRIGGER;RELATED=START:{}\r\nEND:VALARM\r\n",
         trigger.duration()
     )
 }

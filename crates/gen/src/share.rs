@@ -118,7 +118,7 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
         h = HEIGHT,
         ff = FONT_FAMILY,
         aria = esc(&format!("{city_name} {weekday} {d} {month_greg} {y}: {paksha} {tithi}")),
-        brand = pick("કાળચક્ર", "KalaChakra"),
+        brand = pick("કાળચક્ર", "KaalChakra"),
         city = esc(city_name),
         day = n(d),
         mg = month_greg,

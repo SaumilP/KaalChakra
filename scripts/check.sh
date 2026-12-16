@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The single quality gate for KalaChakra. Run it before every commit and before raising a PR.
+# The single quality gate for KaalChakra. Run it before every commit and before raising a PR.
 #   scripts/check.sh          fast gate (what CI runs)
 #   scripts/check.sh --full   also builds the web app with trunk and runs the browser smoke test
 set -euo pipefail

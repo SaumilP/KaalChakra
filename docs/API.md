@@ -1,4 +1,4 @@
-# KalaChakra static API (v1)
+# KaalChakra static API (v1)
 
 Machine-readable contract: OpenAPI 3.1 at `/api/v1/openapi.yaml` and JSON Schemas at
 `/api/v1/schema/kalachakra-v1.schema.json` (sources in `api-spec/`, policy and history in `api-spec/CHANGELOG.md`).

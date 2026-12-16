@@ -1,4 +1,4 @@
-# cargo-deny policy. KalaChakra is AGPL-3.0-or-later, so only licences that can be combined into an AGPL work are allowed.
+# cargo-deny policy. KaalChakra is AGPL-3.0-or-later, so only licences that can be combined into an AGPL work are allowed.
 [graph]
 targets = []
 

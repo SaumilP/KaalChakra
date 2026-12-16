@@ -1,4 +1,4 @@
-//! Astronomy layer for KalaChakra: Julian days, geographic locations and the `Ephemeris` trait,
+//! Astronomy layer for KaalChakra: Julian days, geographic locations and the `Ephemeris` trait,
 //! with a Swiss Ephemeris backend (pure-Rust port, Moshier theory, no data files).
 //!
 //! All longitudes returned by [`Ephemeris`] are sidereal in degrees. The ayanamsa defaults to
