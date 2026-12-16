@@ -1,0 +1,179 @@
+openapi: 3.1.0
+info:
+  title: KalaChakra static API
+  version: "1.1.0"
+  summary: Gujarati Panchang data as static JSON, iCalendar feeds and share cards.
+  description: |
+    Everything is pre-computed at build time and served as static files; there is no server, no key and no rate
+    limit beyond the CDN's. CORS is open on `/api`, `/ics` and `/share`. Times are whole minutes since local
+    midnight in the city's own time zone (`utc_offset` on each day gives minutes east of UTC).
+    Schema policy and history: `api-spec/CHANGELOG.md`. Data is AGPL-3.0-or-later; verify dates before relying on
+    them for religious observance.
+  license:
+    name: AGPL-3.0-or-later
+    identifier: AGPL-3.0-or-later
+servers:
+  - url: "{origin}"
+    description: The KalaChakra deployment (replace with the production domain).
+    variables:
+      origin:
+        default: https://kalachakra-tdh-projects.vercel.app
+paths:
+  /api/v1/meta.json:
+    get:
+      summary: Ephemeris, ayanamsa, month system and year range
+      operationId: getMeta
+      responses:
+        "200": { $ref: "#/components/responses/Meta" }
+  /api/v1/cities.json:
+    get:
+      summary: Bundled cities
+      operationId: listCities
+      responses:
+        "200":
+          description: Cities
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/Cities" }
+  /api/v1/festivals.json:
+    get:
+      summary: Festival catalogue (ids used in day records)
+      operationId: listFestivals
+      responses:
+        "200":
+          description: Festivals
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/Festivals" }
+  /api/v1/{city}/today.json:
+    get:
+      summary: Build day plus six following days (widgets, bots)
+      description: Refreshed on every deployment. Pick the entry whose `date` equals your local date; fall back to the year file when it is absent.
+      operationId: getToday
+      parameters: [{ $ref: "#/components/parameters/city" }]
+      responses:
+        "200":
+          description: Today and the next days
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/TodayData" }
+        "404": { description: Unknown city }
+  /api/v1/{city}/next-festivals.json:
+    get:
+      summary: The next 30 festival entries from the build day
+      operationId: getNextFestivals
+      parameters: [{ $ref: "#/components/parameters/city" }]
+      responses:
+        "200":
+          description: Upcoming festivals
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/NextFestivals" }
+        "404": { description: Unknown city }
+  /api/v1/{city}/{year}.json:
+    get:
+      summary: A full year, one record per civil day
+      operationId: getYear
+      parameters: [{ $ref: "#/components/parameters/city" }, { $ref: "#/components/parameters/year" }]
+      responses:
+        "200":
+          description: Year data
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/YearData" }
+        "404": { description: Unknown city or year }
+  /api/v1/{city}/{year}.min.json:
+    get:
+      summary: A full year in columnar form (smaller, for bandwidth-sensitive clients)
+      operationId: getYearColumnar
+      parameters: [{ $ref: "#/components/parameters/city" }, { $ref: "#/components/parameters/year" }]
+      responses:
+        "200":
+          description: Columnar year data
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/YearColumnar" }
+        "404": { description: Unknown city or year }
+  /api/v1/{city}/{year}/{month}.json:
+    get:
+      summary: One Gregorian month
+      operationId: getMonth
+      parameters:
+        - { $ref: "#/components/parameters/city" }
+        - { $ref: "#/components/parameters/year" }
+        - name: month
+          in: path
+          required: true
+          description: Two-digit Gregorian month, 01 to 12.
+          schema: { type: string, pattern: "^(0[1-9]|1[0-2])$" }
+      responses:
+        "200":
+          description: Month data
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/MonthData" }
+        "404": { description: Unknown city, year or month }
+  /ics/{city}/{tradition}.ics:
+    get:
+      summary: Subscribable iCalendar feed (2024 onward)
+      operationId: getIcs
+      parameters:
+        - { $ref: "#/components/parameters/city" }
+        - name: tradition
+          in: path
+          required: true
+          schema: { type: string, enum: [all, hindu, gujarati, jain, vrat, holiday] }
+      responses:
+        "200":
+          description: iCalendar
+          content:
+            text/calendar: { schema: { type: string } }
+  /share/{city}/{date}.png:
+    get:
+      summary: Share card image, Gujarati (1200x630 PNG, about 100 KB)
+      description: Add `.en` before the extension (`{date}.en.png`) for the English card. Available for a few cities and a limited date window; see docs/API.md.
+      operationId: getShareCardPng
+      parameters: [{ $ref: "#/components/parameters/city" }, { $ref: "#/components/parameters/date" }]
+      responses:
+        "200":
+          description: PNG image
+          content:
+            image/png: { schema: { type: string, contentMediaType: image/png, contentEncoding: base64 } }
+        "404": { description: No card for this city or date }
+  /share/{city}/{date}.svg:
+    get:
+      summary: Share card as SVG (about 2 KB; text uses the Anek Gujarati font when installed)
+      operationId: getShareCardSvg
+      parameters: [{ $ref: "#/components/parameters/city" }, { $ref: "#/components/parameters/date" }]
+      responses:
+        "200":
+          description: SVG image
+          content:
+            image/svg+xml: { schema: { type: string } }
+        "404": { description: No card for this city or date }
+components:
+  parameters:
+    city:
+      name: city
+      in: path
+      required: true
+      description: City id from cities.json, for example `ahmedabad`.
+      schema: { type: string, pattern: "^[a-z0-9-]+$" }
+    year:
+      name: year
+      in: path
+      required: true
+      description: Gregorian year within `first_year` and `last_year` of meta.json.
+      schema: { type: integer, minimum: 2016, maximum: 2036 }
+    date:
+      name: date
+      in: path
+      required: true
+      description: ISO date `YYYY-MM-DD`.
+      schema: { type: string, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  responses:
+    Meta:
+      description: Dataset metadata
+      content:
+        application/json:
+          schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/Meta" }
