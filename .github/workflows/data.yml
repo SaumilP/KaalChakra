@@ -1,0 +1,86 @@
+name: Publish data
+# Prebuilds the static API/.ics data (the slow part of a Vercel build) and stores it as a GitHub Release asset named
+# after the content hash of its inputs (scripts/data-key.sh). scripts/vercel-build.sh downloads it instead of generating.
+# Nothing is rebuilt when the key already has a release. See docs/deploy.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "data/**"
+      - "api-spec/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "scripts/data-key.sh"
+      - ".github/workflows/data.yml"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild and replace the archive even if this key already exists"
+        type: boolean
+        default: false
+concurrency:
+  group: publish-data
+  cancel-in-progress: false
+permissions:
+  contents: write
+env:
+  CARGO_TERM_COLOR: always
+  KEEP: "6" # newest data releases to keep
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compute the data key
+        id: key
+        run: echo "key=$(scripts/data-key.sh)" >> "$GITHUB_OUTPUT"
+      - name: Is this key already published?
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "data-${{ steps.key.outputs.key }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.exists.outputs.exists == 'false' || inputs.force
+      - uses: Swatinem/rust-cache@v2
+        if: steps.exists.outputs.exists == 'false' || inputs.force
+      - name: Generate the static data (all cities, 2016-2036)
+        if: steps.exists.outputs.exists == 'false' || inputs.force
+        run: |
+          cargo run -q --release --locked -p gen -- --out data-out --part static
+          test "$(find data-out/api/v1 -name '*.json' | wc -l)" -gt 1000
+          echo "${{ steps.key.outputs.key }}" > data-out/.data-key
+          tar -C data-out -czf "kalachakra-data-${{ steps.key.outputs.key }}.tar.gz" .
+          sha256sum "kalachakra-data-${{ steps.key.outputs.key }}.tar.gz" | tee "kalachakra-data-${{ steps.key.outputs.key }}.tar.gz.sha256"
+          ls -lh kalachakra-data-*
+      - name: Publish the release asset
+        if: steps.exists.outputs.exists == 'false' || inputs.force
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ steps.key.outputs.key }}
+        run: |
+          # --clobber on force; the tag points at the commit that produced the data.
+          if gh release view "data-$KEY" >/dev/null 2>&1; then
+            gh release upload "data-$KEY" --clobber "kalachakra-data-$KEY.tar.gz" "kalachakra-data-$KEY.tar.gz.sha256"
+          else
+            gh release create "data-$KEY" --target "$GITHUB_SHA" --latest=false \
+              --title "Data $KEY" \
+              --notes "Prebuilt static API and calendar feeds for input hash \`$KEY\`, consumed by scripts/vercel-build.sh. Not a product release." \
+              "kalachakra-data-$KEY.tar.gz" "kalachakra-data-$KEY.tar.gz.sha256"
+          fi
+      - name: Prune old data releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ steps.key.outputs.key }}
+        run: |
+          # Only releases whose tag starts with data-; never the one just published; keep the newest $KEEP.
+          gh release list --limit 100 --json tagName,createdAt -q 'map(select(.tagName|startswith("data-")))|sort_by(.createdAt)|reverse|.[]|.tagName' \
+            | tail -n +$((KEEP + 1)) | grep -v "^data-$KEY$" | while read -r tag; do
+              echo "pruning $tag"; gh release delete "$tag" --cleanup-tag --yes
+            done || true

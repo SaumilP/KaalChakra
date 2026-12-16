@@ -1,20 +1,39 @@
 # Deploying KaalChakra (Vercel project `kaal-chakra`)
 
 ## How a build works
-`vercel.json` runs `bash scripts/vercel-build.sh`: pinned Rust + trunk (checksum verified) -> `trunk build --release --locked` ->
-data generation (skipped on a cache hit) -> `scripts/postbuild-csp.py` -> `dist/`. Stage timings are printed as `[build] ...` lines.
+`vercel.json` runs `bash scripts/vercel-build.sh`: pinned Rust + trunk (checksum verified) -> `trunk build --release --locked`
+-> static data -> date-dependent data -> `scripts/postbuild-csp.py` -> `dist/`. Stage timings are printed as `[build] ...` lines.
+
+### Prebuilt data (why deploys are fast)
+The slow step is generating the API JSON and `.ics` feeds for 60 cities x 2016-2036 (about 340 MB, 8 to 16 minutes). That output
+depends only on the engine, festival rules, city list, gen crate, API spec and lockfile, so it is built once per change:
+
+1. `scripts/data-key.sh` hashes those inputs into a 24-character key.
+2. `.github/workflows/data.yml` runs on pushes to `main` that touch those inputs (or by hand: Actions -> Publish data -> Run
+   workflow, optionally on another branch, `force` to replace). If release `data-<key>` is missing it runs
+   `gen --part static`, and publishes `kalachakra-data-<key>.tar.gz` plus a `.sha256` as that release's assets. It keeps the
+   newest 6 `data-*` releases and deletes older ones.
+3. `vercel-build.sh` tries, in order: the build cache, then that release asset (HTTPS, sha256 verified, key inside the archive
+   must match), then generating locally. A pull request that changes the inputs has no archive yet, so its preview falls back to
+   generating; dispatch the workflow on the branch first if you want a fast preview.
+4. Every build then runs `gen --part dynamic --from <year> --to <year+1>`: `today.json`, `next-festivals.json` and the share
+   cards (rolling 90 days, four cities). This needs only two years of data, so it adds about a minute, and a daily deploy
+   (deploy hook or cron) refreshes "today" without regenerating anything big.
+
+The files are still plain static files under the same paths, so the API URLs, headers and CORS are unchanged. The archive holds
+only public data, so the release is public and needs no token. Set `KC_NO_PREBUILT=1` to force local generation,
+`KC_DATA_REPO=owner/name` to point at a fork.
 
 Measured on a 4-core dev container (Vercel Hobby has 2 vCPUs, so expect cold builds to be up to about 2x slower):
 
 | Build | Total | Notes |
 | --- | --- | --- |
-| Cold (no cache) | 9m26s | toolchain 25s, trunk 77s, data generation 464s |
-| Warm, nothing changed | 3s | data cache hit |
-| Warm, web source changed | 6s | incremental cargo + data cache hit |
+| Cold, no prebuilt data (old behaviour) | 9m26s | toolchain 25s, trunk 77s, data generation 464s |
+| Cold with prebuilt data | not yet measured on Vercel | toolchain + trunk + gen compile + download + dynamic part |
+| Warm cache, nothing changed | seconds | data cache hit |
 
-Unconfirmed on Vercel itself: whether `node_modules/.cache` survives between deployments of this project. After the first successful
-deploy, redeploy once and read the `[build]` lines in the log: "data cache hit" means it works. If it does not, cold builds still fit
-inside the 45 minute limit; the fix would be moving generation to a GitHub Action (needs owner approval).
+If the same inputs are already cached in `node_modules/.cache`, step 3 is skipped. Whether that cache survives on Vercel is
+unconfirmed, which is exactly why the archive exists.
 
 ## Owner steps (one time)
 1. Vercel dashboard -> project `kaal-chakra` -> Settings -> Git: connect `SaumilP/KaalChakra`, production branch `main`.
