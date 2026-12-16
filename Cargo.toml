@@ -20,6 +20,13 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "0.8"
 
+# Smaller, faster wasm for the web app (trunk builds with --release).
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
 # Tests and the oracle comparisons run the pure-Rust ephemeris thousands of times; optimise it even in debug builds.
 [profile.dev.package.swisseph-rs]
 opt-level = 3

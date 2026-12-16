@@ -35,7 +35,7 @@ for (const [name, viewport, colorScheme, lang] of [
   const page = await ctx.newPage();
   page.on("pageerror", (e) => failures.push(`${name}: page error ${e.message}`));
   page.on("console", (m) => m.type() === "error" && failures.push(`${name}: console error ${m.text()}`));
-  await page.goto(base);
+  await page.goto(base + "#/month");
   try {
     await page.waitForSelector(".grid .cell", { timeout: 15000 });
     await page.click(".cell:not(.blank)");

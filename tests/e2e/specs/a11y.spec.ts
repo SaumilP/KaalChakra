@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { openApp } from "./helpers";
+import { openApp, openPanel } from "./helpers";
 
 // Violations are reduced to "rule @ selector" strings so failures are readable. Known issues live in known-a11y.json
 // (each with an owner and reason); this list may only shrink. Anything not listed fails the build.
@@ -24,8 +24,14 @@ for (const lang of ["gu", "en"] as const) {
       };
       expect(await run(), "month view").toEqual([]);
       await page.locator(".cell:not(.blank)").nth(10).click();
-      await expect(page.getByRole("dialog")).toBeVisible();
-      expect(await run(), "day sheet").toEqual([]);
+      await expect(openPanel(page)).toBeVisible();
+      expect(await run(), "day panel").toEqual([]);
+      for (const view of ["today", "week", "year", "festivals"]) {
+        await page.goto(`/#/${view}`);
+        await expect(page.locator(`.view-${view === "festivals" ? "fest" : view}`)).toBeVisible();
+        await expect(page.locator(".sk")).toHaveCount(0, { timeout: 20_000 });
+        expect(await run(), view).toEqual([]);
+      }
     });
   }
 }
