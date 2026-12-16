@@ -145,3 +145,5 @@ footer a{color:var(--accent-text);font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:520px){.cell{min-height:64px;padding:3px 4px;border-radius:10px}.chip{font-size:.58rem;padding:0 3px}.tithi{font-size:.58rem}.num{font-size:1.05rem}.grid{gap:3px}.hero-num{font-size:3.2rem}.hero-tithi{font-size:1.25rem}.hero{padding:14px}}
 @media (max-width:520px){.brand p{display:none}.controls select{max-width:132px}.brand h1{font-size:1.25rem}}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;margin-top:6px}
+.foot-links a{padding:10px 4px}

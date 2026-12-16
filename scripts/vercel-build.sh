@@ -72,6 +72,8 @@ fi
 cp -a "$DATA/." dist/ && rm -f dist/.complete
 lap "data"
 
+command -v node >/dev/null || { echo "node is required to build the info pages" >&2; exit 1; }
+node apps/web/pages/build.mjs dist   # info pages, sitemap.xml, robots.txt (set SITE_URL for the production origin)
 python3 scripts/postbuild-csp.py dist
 # Build artefacts only; never ship build bookkeeping.
 rm -f dist/.trunk-lock
