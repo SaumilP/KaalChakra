@@ -1,0 +1,26 @@
+@startuml c4-container
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+title KaalChakra: containers
+Person(user, "Calendar user")
+Person(dev, "Integrator")
+System_Boundary(kc, "KaalChakra") {
+  Container(web, "Web app (PWA)", "Rust, Leptos, WebAssembly", "Today, week, month, year, choghadiya, moon, search, learn")
+  Container(desktop, "Desktop app", "Tauri v2", "Same UI, bundled offline data, tray, notifications")
+  Container(pages, "Static pages", "Node build script", "SEO and Learn pages")
+  ContainerDb(api, "Static API and feeds", "JSON, .ics, PNG on a CDN", "Pre-computed per city and year")
+  Container(gen, "Generator", "Rust CLI, crates/gen", "Builds API, feeds and share cards")
+  Container(engine, "Calculation engine", "Rust crates", "Ephemeris, Panchang limbs, festival rules")
+  ContainerDb(rules, "Festival rules and cities", "TOML and Rust data", "Declarative rules, 60 cities")
+}
+System_Ext(swiss, "Swiss Ephemeris", "swisseph-rs backend")
+Rel(user, web, "Uses", "HTTPS")
+Rel(user, desktop, "Uses")
+Rel(web, api, "Fetches day data", "JSON")
+Rel(desktop, api, "Reads bundled copy")
+Rel(dev, api, "Reads", "HTTPS, CORS open")
+Rel(gen, engine, "Calls")
+Rel(engine, rules, "Reads")
+Rel(engine, swiss, "Computes positions")
+Rel(gen, api, "Writes")
+Rel(gen, pages, "Feeds data to")
+@enduml
