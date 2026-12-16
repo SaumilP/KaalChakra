@@ -5,17 +5,19 @@ pub mod today;
 pub mod week;
 pub mod year;
 
+use crate::components::sky::Sky;
 use crate::components::{chips, visible};
 use crate::state::AppState;
 use crate::util::*;
 use calendar_data::DayRecord;
 use leptos::prelude::*;
 
-/// The vivid "today" card. Call inside a reactive closure.
+/// The "today" card: a time-of-day sky for the selected city with the date and tithi panel over it. Call inside a reactive closure.
 pub fn hero(s: AppState, d: DayRecord) -> impl IntoView {
     let l = s.lang.get();
     let fests = visible(&d, &s.cat(), s.filters.get());
     let date = d.date.clone();
+    let sky_day = d.clone();
     let line = format!(
         "{} {} {} · {} {}",
         i18n::month(l, d.month, d.adhik),
@@ -25,6 +27,8 @@ pub fn hero(s: AppState, d: DayRecord) -> impl IntoView {
         t(l, "nakshatra")
     );
     view! {
+        <div class="hero-stage">
+        <Sky day=sky_day/>
         <button class="hero" on:click=move |_| s.open_day(&date)>
             <span class="hero-num">{i18n::number(l, day_of(&d.date) as i64)}</span>
             <span class="hero-body">
@@ -41,5 +45,6 @@ pub fn hero(s: AppState, d: DayRecord) -> impl IntoView {
                 <span class="chips wrap">{chips(&fests, l)}</span>
             </span>
         </button>
+        </div>
     }
 }

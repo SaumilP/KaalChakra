@@ -112,3 +112,6 @@ after 2026.
 - **Purnimanta labels** around an Adhik month, **Samvatsara names** where Gujarati or North Indian almanacs use Jupiter's
   true motion, and **Kollam / Bangabda year numbers on the changeover day** are not verified.
 
+
+- **Sky hero wording (Gujarati and the seven other languages):** `sky_dawn` (પરોઢ), `sky_day` (દિવસ), `sky_dusk` (સાંજ), `sky_night` (રાત) and
+  `sky_note` (the "illustrative sky" tooltip) are new. Please have a fluent reader confirm the Gujarati; the other seven are machine drafts like the rest.

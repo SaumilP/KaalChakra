@@ -28,6 +28,21 @@ Scale: 12, 14, 16, 20, 25.6, 35, 67 px (`--t-xs` to `--t-hero`). Display font on
 ## Space, shape, elevation, motion
 Space 4/8/12/16/24/32. Radius 8/14/22/pill. Elevation `--shadow-1..3`. Motion `--ease: cubic-bezier(.2,.8,.2,1)`, 250 ms.
 
+## Sky hero (Today)
+The Today hero is a decorative, original SVG scene (`apps/web/src/components/sky.rs`, art in `sky_art.rs`) with the date and tithi panel over it.
+- **Light follows the selected city's local time, not the browser's.** `phase_at` compares the city's current minutes (from its IANA zone)
+  with the day record's sunrise and sunset: dawn and dusk are the hour either side of them, day and night otherwise. Polar days stay in day
+  (midnight sun) or night (polar night) because their sunrise and sunset are nominal.
+- **Scenery follows the place:** India groups (`gujarat`, `maharashtra`, `india`) get hills and a mandir; other regions get a skyline with a
+  small mandir. Southern-hemisphere cities mirror the Moon.
+- **Schematic, not astronomy.** The Sun and Moon move along a fixed arc between the day's sunrise and sunset (Moon: sunset to next sunrise); the
+  tag and tooltip say it is an illustrative sky. The Moon's lit shape is computed from the tithi (elongation at the tithi's midpoint, within 6 degrees).
+  No number on the page is animated, so no reading can be wrong.
+- **Motion:** CSS and SVG only, transform and opacity (plus colour fades), no parallax, no rotation. Clouds drift, stars twinkle, the flag flutters, diyas
+  flicker at dusk and night, birds cross by day. Animations pause when the scene is off screen or the tab is hidden, and `prefers-reduced-motion`
+  turns all of it off. The panel keeps its own surface colour, so text contrast does not change with the phase.
+- To preview a phase while developing, fake the clock (Playwright `page.clock.setFixedTime`); there is no user-facing time scrubber (a candidate feature).
+
 ## Layout
 - Phone and tablet (< 900px): sticky top bar, bottom tab bar (Today, Month, Week, Year, Festivals), day details in a modal sheet.
 - Tablet landscape (900px+): tabs move into the top bar.

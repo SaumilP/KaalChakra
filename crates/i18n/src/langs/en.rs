@@ -129,5 +129,10 @@ pub static DATA: Data = Data {
         ("legend_jain", "Jain"),
         ("legend_holiday", "Holiday"),
         ("more", "more"),
+        ("sky_dawn", "Dawn"),
+        ("sky_day", "Day"),
+        ("sky_dusk", "Dusk"),
+        ("sky_night", "Night"),
+        ("sky_note", "Illustrative sky for the local time here. Not to scale."),
     ],
 };
