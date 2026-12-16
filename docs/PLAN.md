@@ -17,7 +17,10 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 - **Single gate:** `scripts/check.sh` (fmt, clippy `-D warnings`, tests, wasm check, header validation, secret scan, generator smoke;
   `--full` adds trunk build and a headless-browser smoke test). CI runs the same script.
 - **Guardrails:** `CLAUDE.md` (no merging, no weakened tests or CSP, no secrets, date-accuracy rules, privacy rules, file ownership).
-- **Agents:** `.claude/agents/` has `panchang-verifier`, `ui-reviewer`, `security-reviewer`, `pr-gatekeeper`.
+- **Agents:** `.claude/agents/`. Loop gates: `panchang-verifier`, `ui-reviewer`, `security-reviewer`, `pr-gatekeeper`.
+  Roles for building and evolving the product (optional in the loop): `senior-developer` (implement and refactor), `unit-tester` (tests and
+  coverage), `senior-architect` (ADRs, schema and API design, conflict resolution), `researcher` (competitors, conventions, platform rules,
+  product evaluation with cited sources).
 - **Skills:** `workstream-loop`, `verify-panchang-dates`, `add-festival-rule`, `add-city`, `ui-change`, `open-pr`, `vercel-deploy`.
 - **Stop conditions:** five consecutive failures of the same check, an ambiguous goal, a guardrail conflict, a new paid service or third-party
   origin, or work in another workstream's paths. The thread then reports with evidence instead of pushing on.
@@ -29,7 +32,7 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | A | [UI v2: modern design system and views](workstreams/ws-a-ui-v2.md) | 1 | none (B adds footer links later) | In review (PR open) |
 | B | [Legal, help and about pages plus SEO](workstreams/ws-b-pages-seo.md) | 1 | A for the footer slot (add links additively) | Not started |
 | C | [Engine accuracy, eclipses and ayanamsa options](workstreams/ws-c-engine-accuracy.md) | 1 | none | Not started |
-| D | [Festival and observance data coverage](workstreams/ws-d-festival-data.md) | 1 | C for new engine features (Bhadra, Smarta/Vaishnava) | Not started |
+| D | [Festival and observance data coverage](workstreams/ws-d-festival-data.md) | 1 | C for new engine features (Bhadra, Smarta/Vaishnava) | In PR: +25 rules, descriptions, sect tags, Ekadashi month fix; date audit pending family |
 | E | [More languages and fonts](workstreams/ws-e-languages.md) | 2 | A (string keys stable), F (regional month names) | Not started |
 | F | [Regional calendar systems](workstreams/ws-f-regional-calendars.md) | 2 | C merged (shares panchang internals) | Not started |
 | G | [Public API v2, integrations and share cards](workstreams/ws-g-api-v2.md) | 1 | D (additive schema notes) | Not started |

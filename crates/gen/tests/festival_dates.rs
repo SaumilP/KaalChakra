@@ -110,3 +110,88 @@ fn structure_of_a_generated_year() {
         (2082, 2083)
     );
 }
+
+/// Checks use well-known published dates (facts) from public almanacs; the source type is noted per test.
+#[test]
+fn named_ekadashis_2025_follow_purnimanta_names() {
+    // Source type: widely published Ekadashi lists for 2025. Krishna-paksha Ekadashis carry the Purnimanta
+    // month name, so they sit one Amanta month earlier (regression test for an off-by-one-month bug).
+    let d = year(2025);
+    for (id, date) in [
+        ("ekadashi_shattila", "01-25"),
+        ("ekadashi_vijaya", "02-24"),
+        ("ekadashi_papmochani", "03-25"),
+        ("ekadashi_kamada", "04-08"),
+        ("ekadashi_varuthini", "04-24"),
+        ("ekadashi_apara", "05-23"),
+        ("ekadashi_yogini", "06-21"),
+        ("ekadashi_kamika", "07-21"),
+        ("ekadashi_aja", "08-19"),
+        ("ekadashi_indira", "09-17"),
+        ("ekadashi_rama", "10-17"),
+        ("ekadashi_utpanna", "11-15"),
+        ("ekadashi_saphala", "12-15"),
+    ] {
+        assert_eq!(dates(&d, id), [date], "{id} in 2025");
+    }
+}
+
+#[test]
+fn major_festivals_2024_and_2023() {
+    // Source type: public national almanac dates (a fact per date, not copied text).
+    let d = year(2024);
+    for (id, date) in [
+        ("maha_shivratri", "03-08"),
+        ("holika_dahan", "03-24"),
+        ("dhuleti", "03-25"),
+        ("ram_navami", "04-17"),
+        ("mahavir_jayanti", "04-21"),
+        ("akshaya_tritiya", "05-10"),
+        ("raksha_bandhan", "08-19"),
+        ("janmashtami", "08-26"),
+        ("ganesh_chaturthi", "09-07"),
+        ("dussehra", "10-12"),
+        ("dhanteras", "10-29"),
+        ("ekadashi_prabodhini", "11-12"),
+    ] {
+        assert_eq!(dates(&d, id), [date], "{id} in 2024");
+    }
+    let d = year(2023);
+    for (id, date) in [
+        ("ram_navami", "03-30"),
+        ("janmashtami", "09-07"),
+        ("ganesh_chaturthi", "09-19"),
+        ("dussehra", "10-24"),
+        ("diwali", "11-12"),
+        ("bestu_varas", "11-14"),
+    ] {
+        assert_eq!(dates(&d, id), [date], "{id} in 2023");
+    }
+}
+
+#[test]
+fn gujarati_and_jain_additions_2025() {
+    // Source type: Gujarati and Jain almanac convention (tithi rule); dates are computed and listed in
+    // docs/REVIEW.md for family verification. This test pins the tithi relationships, not unverified dates.
+    let d = year(2025);
+    let one = |id: &str| {
+        let v = dates(&d, id);
+        assert_eq!(v.len(), 1, "{id}: {v:?}");
+        v[0].clone()
+    };
+    // Vagh Baras (Dwadashi at pradosh) is the evening before Dhanteras (10-18).
+    assert_eq!(one("vagh_baras"), "10-17");
+    // Jalaram Jayanti is Kartik Sud 7, two days after Labh Pancham (Sud 5).
+    assert_eq!(one("labh_pancham"), "10-26");
+    // 10-28 or 10-29 depending on the almanac (Saptami spans both sunrises); listed in docs/REVIEW.md.
+    assert!(["10-28", "10-29"].contains(&one("jalaram_jayanti").as_str()));
+    // Swaminarayan Jayanti shares Chaitra Sud 9 with Ram Navami in 2025.
+    assert_eq!(one("swaminarayan_jayanti"), one("ram_navami"));
+    // Vallabhacharya Jayanti is the day of Varuthini Ekadashi's tithi (Krishna 11 of the same month).
+    assert_eq!(one("vallabhacharya_jayanti"), one("ekadashi_varuthini"));
+    // Digambar Dashlakshan lasts 10 days and ends on Anant Chaturdashi.
+    assert_eq!(one("dashlakshan_end"), one("anant_chaturdashi"));
+    assert_eq!(dates(&d, "dashlakshan_start").len(), 10);
+    // Tarnetar fair spans three days.
+    assert_eq!(dates(&d, "tarnetar_mela").len(), 3);
+}
