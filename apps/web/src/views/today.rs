@@ -23,6 +23,7 @@ pub fn TodayView() -> impl IntoView {
                     let _ = (s.lang.get(), s.filters.get());
                     days.first().cloned().map(|d| {
                         view! {
+                            <div class="bento">
                             <div class="quad">
                                 {intro::today_card(s, &d)}
                                 {intro::panchang_card(s, &d)}
@@ -31,6 +32,7 @@ pub fn TodayView() -> impl IntoView {
                             </div>
                             {intro::quicklinks(s)}
                             <div class="today-detail">{day_detail_ex(s, d.clone(), true)}</div>
+                            </div>
                             <div class="hero-stage scene"><Sky day=d/></div>
                         }
                     })
