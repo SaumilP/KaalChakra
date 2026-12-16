@@ -1,8 +1,9 @@
-use crate::components::day_detail::day_detail;
+use crate::components::day_detail::day_detail_ex;
+use crate::components::intro;
+use crate::components::sky::Sky;
 use crate::components::{chips, resource_view, visible};
 use crate::state::{use_range, AppState};
 use crate::util::*;
-use crate::views::hero;
 use leptos::prelude::*;
 
 #[component]
@@ -12,12 +13,27 @@ pub fn TodayView() -> impl IntoView {
     let ahead = use_range(s, move || s.today_iso.get(), 90);
     view! {
         <section class="view view-today">
+            {move || {
+                let _ = s.lang.get();
+                let tithi = ahead.get().and_then(|r| r.ok()).and_then(|v| v.first().map(|d| d.tithi.index));
+                intro::intro(s, tithi)
+            }}
             <div class="today-main">
                 {resource_view(s, ahead, 6, move |days| {
                     let _ = (s.lang.get(), s.filters.get());
-                    days.into_iter()
-                        .next()
-                        .map(|d| view! { {hero(s, d.clone())} <div class="today-detail">{day_detail(s, d)}</div> })
+                    days.first().cloned().map(|d| {
+                        view! {
+                            <div class="quad">
+                                {intro::today_card(s, &d)}
+                                {intro::panchang_card(s, &d)}
+                                {intro::moon_card(s, &d)}
+                                {intro::fest_card(s, &days)}
+                            </div>
+                            {intro::quicklinks(s)}
+                            <div class="today-detail">{day_detail_ex(s, d.clone(), true)}</div>
+                            <div class="hero-stage scene"><Sky day=d/></div>
+                        }
+                    })
                 })}
             </div>
             <section class="upcoming">

@@ -61,6 +61,11 @@ pub fn lunar_line(d: &DayRecord, l: Lang) -> String {
 
 /// The body of a day. Call it inside a reactive closure so it follows language and filter changes.
 pub fn day_detail(s: AppState, d: DayRecord) -> impl IntoView {
+    day_detail_ex(s, d, false)
+}
+
+/// `compact` leaves out the cards the Today page already shows higher up (festivals today and the five limbs).
+pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView {
     let l = s.lang.get();
     let f = s.filters.get();
     let cat = s.cat();
@@ -88,6 +93,7 @@ pub fn day_detail(s: AppState, d: DayRecord) -> impl IntoView {
     };
     view! {
         <div class="detail">
+            {(!compact).then(|| view! {
             <section class="card">
                 <h4>{t(l, "festivals_today")}</h4>
                 {if fests.is_empty() {
@@ -112,6 +118,7 @@ pub fn day_detail(s: AppState, d: DayRecord) -> impl IntoView {
                     <p>{i18n::why(l, "karana")}</p>
                 </details>
             </section>
+            })}
             <section class="card suncard">
                 <div>
                     <h4>{t(l, "sunrise")}</h4>

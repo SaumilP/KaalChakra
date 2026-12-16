@@ -1,0 +1,352 @@
+//! The Today page's welcome band and card row: headline, call-to-action buttons, an original orbital wheel
+//! (12 signs, 27 nakshatras, 8 moon phases, the Sun and the Moon at today's tithi), the Today, Panchang, Moon and
+//! Festivals cards and the quick-link strip. All art is original SVG; motion is a one-time CSS reveal.
+
+use super::sky::{elongation, moon_lit_path};
+use super::visible;
+use crate::state::AppState;
+use crate::util::*;
+use calendar_data::DayRecord;
+use i18n::Lang;
+use leptos::prelude::*;
+use std::f64::consts::PI;
+
+/// "Label · Other-language label": a bilingual heading in the reader's language plus Gujarati (or English in Gujarati mode).
+pub fn bi(l: Lang, key: &'static str) -> String {
+    let other = if l == Lang::Gu { Lang::En } else { Lang::Gu };
+    format!("{} · {}", t(l, key), t(other, key))
+}
+
+fn other(l: Lang) -> Lang {
+    if l == Lang::Gu {
+        Lang::En
+    } else {
+        Lang::Gu
+    }
+}
+
+/// Small line icons, drawn for this app. `currentColor` strokes, decorative.
+pub fn icon(kind: &'static str) -> impl IntoView {
+    let d = match kind {
+        "tithi" => "M12 3a9 9 0 1 0 0 18 7 7 0 0 1 0-18z",
+        "nakshatra" => "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+        "yoga" => "M9 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z",
+        "karana" => "M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9s10 3 10 9",
+        "calendar" => "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+        "chogh" => "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
+        "fest" => "M12 4c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8zM8 20h8",
+        "moon" => "M17 15A7 7 0 0 1 9 5a8 8 0 1 0 8 10z",
+        "learn" => "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v13",
+        _ => "M12 4v16M4 12h16",
+    };
+    view! {
+        <svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d=d/>
+        </svg>
+    }
+}
+
+fn pt(cx: f64, cy: f64, r: f64, deg: f64) -> (f64, f64) {
+    // 0 degrees at the top, clockwise.
+    let a = (deg - 90.0) * PI / 180.0;
+    (cx + r * a.cos(), cy + r * a.sin())
+}
+
+/// The orbital wheel. `tithi` places the Moon on its orbit and highlights the matching phase.
+pub fn wheel(l: Lang, tithi: Option<u8>) -> impl IntoView {
+    let (cx, cy) = (200.0, 200.0);
+    let e = elongation(tithi.unwrap_or(8));
+    let cur = ((e / 45.0).round() as usize) % 8;
+    let signs = (0..12)
+        .map(|i| {
+            let (x1, y1) = pt(cx, cy, 152.0, i as f64 * 30.0);
+            let (x2, y2) = pt(cx, cy, 190.0, i as f64 * 30.0);
+            let (px, py) = pt(cx, cy, 171.0, i as f64 * 30.0 + 15.0);
+            view! {
+                <line class="w-div" x1=format!("{x1:.1}") y1=format!("{y1:.1}") x2=format!("{x2:.1}") y2=format!("{y2:.1}")/>
+                <path class="w-orn" transform=format!("translate({px:.1} {py:.1}) rotate({})", i * 30 + 15)
+                    d="M0 -9 L4 0 L0 9 L-4 0Z M-9 0 L0 -3 L9 0 L0 3Z"/>
+            }
+        })
+        .collect_view();
+    let ticks = (0..27)
+        .map(|i| {
+            let (x1, y1) = pt(cx, cy, 138.0, i as f64 * 360.0 / 27.0);
+            let (x2, y2) = pt(cx, cy, 149.0, i as f64 * 360.0 / 27.0);
+            view! { <line class="w-tick" x1=format!("{x1:.1}") y1=format!("{y1:.1}") x2=format!("{x2:.1}") y2=format!("{y2:.1}")/> }
+        })
+        .collect_view();
+    let phases = (0..8)
+        .map(|i| {
+            let (x, y) = pt(cx, cy, 122.0, i as f64 * 45.0);
+            let ph = i as f64 * 45.0;
+            view! {
+                <g transform=format!("translate({x:.1} {y:.1})") class:cur=(i == cur)>
+                    <circle class="wm-dark" r="11"/>
+                    <path class="wm-lit" d=moon_lit_path(ph, 11.0)/>
+                </g>
+            }
+        })
+        .collect_view();
+    let rays = (0..16)
+        .map(|i| {
+            let a = i as f64 * 22.5;
+            let long = i % 2 == 0;
+            let (x1, y1) = pt(cx, cy, 46.0, a - 6.0);
+            let (x2, y2) = pt(cx, cy, if long { 78.0 } else { 64.0 }, a);
+            let (x3, y3) = pt(cx, cy, 46.0, a + 6.0);
+            view! { <path class="w-ray" d=format!("M{x1:.1} {y1:.1} L{x2:.1} {y2:.1} L{x3:.1} {y3:.1}Z")/> }
+        })
+        .collect_view();
+    let (mx, my) = pt(cx, cy, 98.0, e);
+    view! {
+        <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label=t(l, "wheel_alt")>
+            <defs>
+                <radialGradient id="kc-w-glow"><stop offset="0" stop-color="#F4C77A" stop-opacity=".55"/><stop offset="1" stop-color="#F4C77A" stop-opacity="0"/></radialGradient>
+                <radialGradient id="kc-w-sun" cx=".4" cy=".35"><stop offset="0" stop-color="#FBE3A0"/><stop offset="1" stop-color="#E39A3E"/></radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="198" fill="url(#kc-w-glow)"/>
+            <g class="w-rings">
+                <circle class="w-ring" cx="200" cy="200" r="190"/>
+                <circle class="w-ring" cx="200" cy="200" r="152"/>
+                <circle class="w-ring" cx="200" cy="200" r="138"/>
+                {signs}
+                {ticks}
+                <g class="w-phases">{phases}</g>
+            </g>
+            <circle class="w-orbit" cx="200" cy="200" r="98"/>
+            <g class="w-sun">{rays}<circle cx="200" cy="200" r="42" fill="url(#kc-w-sun)"/><circle class="w-sun-ring" cx="200" cy="200" r="30"/></g>
+            <g class="w-moon" transform=format!("translate({mx:.1} {my:.1})")>
+                <circle class="wm-dark" r="17"/>
+                <path class="wm-lit" d=moon_lit_path(e, 17.0)/>
+            </g>
+        </svg>
+    }
+}
+
+/// Welcome band. Headline in the reader's language, the other language as the subline.
+pub fn intro(s: AppState, tithi: Option<u8>) -> impl IntoView {
+    let l = s.lang.get();
+    let o = other(l);
+    let today = s.today_iso.get();
+    view! {
+        <section class="intro" aria-labelledby="intro-h">
+            <div class="intro-text">
+                <p class="eyebrow">{t(l, "intro_eyebrow")}</p>
+                <h1 id="intro-h">{t(l, "intro_h")}</h1>
+                <p class="intro-alt" lang=o.code()>{t(o, "intro_h")}</p>
+                <p class="intro-sub">{t(l, "intro_sub")}</p>
+                <div class="intro-cta">
+                    <a class="btn" href=format!("#/day/{today}")>{t(l, "intro_cta1")}" →"</a>
+                    <a class="btn ghost" href="#/month">{t(l, "intro_cta2")}</a>
+                </div>
+            </div>
+            <div class="intro-art">{wheel(l, tithi)}</div>
+        </section>
+    }
+}
+
+/// The date card (keeps the `hero` button and its classes so the day opens on click).
+pub fn today_card(s: AppState, d: &DayRecord) -> impl IntoView {
+    let l = s.lang.get();
+    let date = d.date.clone();
+    let city = calendar_data::city(&s.city.get())
+        .map(|c| city_name(c, l))
+        .unwrap_or("");
+    let fests = visible(d, &s.cat(), s.filters.get());
+    view! {
+        <button class="hero card-today" on:click=move |_| s.open_day(&date)>
+            <span class="hero-top">{bi(l, "today")}</span>
+            <span class="hero-num">{i18n::number(l, day_of(&d.date) as i64)}</span>
+            <span class="hero-tithi">
+                {i18n::weekday(l, d.weekday)} " · " {i18n::gregorian_month(l, month_of(&d.date))} " "
+                {i18n::number(l, year_of(&d.date) as i64)}
+            </span>
+            <span class="hero-line">
+                {i18n::month(l, d.month, d.adhik)} " " {i18n::paksha(l, d.paksha == 0)} " "
+                {i18n::number(l, d.tithi_in_paksha as i64)} " · " {t(l, "samvat")} " " {i18n::number(l, d.vikram_samvat as i64)}
+            </span>
+            <span class="hero-city">"⌖ " {city}</span>
+            <span class="hero-sun">
+                <span><b>{t(l, "sunrise")}</b>" "{i18n::clock(l, d.sunrise)}</span>
+                <span><b>{t(l, "sunset")}</b>" "{i18n::clock(l, d.sunset)}</span>
+            </span>
+            <span class="chips wrap">{super::chips(&fests, l)}</span>
+        </button>
+    }
+}
+
+fn limb(
+    kind: &'static str,
+    key: &'static str,
+    name: &'static str,
+    ends: i32,
+    l: Lang,
+) -> impl IntoView {
+    view! {
+        <li class="plimb">
+            <span class="pico">{icon(kind)}</span>
+            <span class="k">{t(l, key)}</span>
+            <span class="v">{name}</span>
+            <span class="e">{format!("{} {}", t(l, "until"), i18n::clock(l, ends))}</span>
+        </li>
+    }
+}
+
+pub fn panchang_card(s: AppState, d: &DayRecord) -> impl IntoView {
+    let l = s.lang.get();
+    view! {
+        <section class="card card-panchang">
+            <h4>{bi(l, "card_panchang")}</h4>
+            <ul class="plain">
+                {limb("tithi", "tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l)}
+                {limb("nakshatra", "nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l)}
+                {limb("yoga", "yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l)}
+                {limb("karana", "karana", i18n::karana(l, d.karana.index), d.karana.ends, l)}
+            </ul>
+            <details class="why">
+                <summary>{t(l, "why")}</summary>
+                <p>{i18n::why(l, "tithi")}</p>
+                <p>{i18n::why(l, "nakshatra")}</p>
+                <p>{i18n::why(l, "yoga")}</p>
+                <p>{i18n::why(l, "karana")}</p>
+            </details>
+        </section>
+    }
+}
+
+pub fn moon_card(s: AppState, d: &DayRecord) -> impl IntoView {
+    let l = s.lang.get();
+    let e = elongation(d.tithi.index);
+    let lit = (1.0 - e.to_radians().cos()) / 2.0;
+    let pct = (lit * 100.0).round() as i64;
+    let waxing = d.paksha == 0;
+    let south = calendar_data::city(&s.city.get())
+        .map(|c| c.latitude < 0.0)
+        .unwrap_or(false);
+    let tf = if south {
+        "translate(60 60) scale(-1 1)"
+    } else {
+        "translate(60 60)"
+    };
+    view! {
+        <a class="card card-moon" href="#/moon">
+            <h4>{bi(l, "card_moon")}</h4>
+            <svg viewBox="0 0 120 120" class="cm-svg" role="img" aria-label=format!("{}% {}", pct, t(l, "moon_lit"))>
+                <g transform=tf>
+                    <circle class="moon-dark" r="50"/>
+                    <path class="moon-lit" d=moon_lit_path(e, 50.0)/>
+                </g>
+            </svg>
+            <p class="cm-t">{i18n::tithi(l, d.tithi.index)} " · " {i18n::paksha(l, waxing)}</p>
+            <p class="cm-s">{if waxing { t(l, "moon_waxing") } else { t(l, "moon_waning") }} " · " {format!("{}%", i18n::number(l, pct))}</p>
+        </a>
+    }
+}
+
+/// A little motif for a festival: diya, kite, moon or flower. Original drawings.
+fn motif(id: &str) -> &'static str {
+    if id.contains("sankranti") || id.contains("uttarayan") {
+        "kite"
+    } else if id.contains("diwali")
+        || id.contains("dhanteras")
+        || id.contains("chaudas")
+        || id.contains("labh")
+        || id.contains("bestu")
+    {
+        "diya"
+    } else if id.contains("purnima")
+        || id.contains("amavasya")
+        || id.contains("ekadashi")
+        || id.contains("pradosh")
+        || id.contains("chaturthi")
+    {
+        "moon"
+    } else {
+        "flower"
+    }
+}
+
+fn thumb(kind: &'static str) -> impl IntoView {
+    let inner = match kind {
+        "kite" => view! { <path class="t-a" d="M20 4l12 14-12 22L8 18z"/><path class="t-b" d="M20 4v36M8 18h24"/><path class="t-b" d="M20 40c-2 4 2 6 0 10"/> }.into_any(),
+        "diya" => view! { <path class="t-a" d="M6 30h28c0 8-6 12-14 12S6 38 6 30z"/><path class="t-f" d="M20 8c4 5 5 8 0 14-5-6-4-9 0-14z"/> }.into_any(),
+        "moon" => view! { <path class="t-a" d="M28 30A14 14 0 0 1 14 8a16 16 0 1 0 14 22z"/><circle class="t-f" cx="30" cy="12" r="2"/> }.into_any(),
+        _ => view! {
+            <g transform="translate(20 22)">
+                {(0..8).map(|i| view! { <ellipse class="t-a" rx="5" ry="10" cy="-9" transform=format!("rotate({})", i * 45)/> }).collect_view()}
+                <circle class="t-f" r="5"/>
+            </g>
+        }
+        .into_any(),
+    };
+    view! { <svg class="thumb" viewBox="0 0 40 48" aria-hidden="true" focusable="false">{inner}</svg> }
+}
+
+pub fn fest_card(s: AppState, days: &[DayRecord]) -> impl IntoView {
+    let l = s.lang.get();
+    let cat = s.cat();
+    let f = s.filters.get();
+    let today = s.today_iso.get();
+    let items: Vec<_> = days
+        .iter()
+        .filter(|d| d.date > today)
+        .flat_map(|d| {
+            visible(d, &cat, f)
+                .into_iter()
+                .map(move |x| (d.date.clone(), x))
+        })
+        .take(3)
+        .collect();
+    let rows = items
+        .into_iter()
+        .map(|(date, x)| {
+            let when = format!(
+                "{} {}",
+                i18n::number(l, day_of(&date) as i64),
+                i18n::gregorian_month(l, month_of(&date))
+            );
+            let href = format!("#/day/{date}");
+            let d2 = date.clone();
+            view! {
+                <li>
+                    <a class="fest-row" href=href on:click=move |_| s.focus.set(d2.clone())>
+                        {thumb(motif(&x.id))}
+                        <span class="fr-t"><b>{fest_name(&x, l)}</b><span class="muted">{when}</span></span>
+                        <span class="fr-go" aria-hidden="true">"›"</span>
+                    </a>
+                </li>
+            }
+        })
+        .collect_view();
+    view! {
+        <section class="card card-fests">
+            <h4>{bi(l, "card_fests")}</h4>
+            <ul class="plain">{rows}</ul>
+            <a class="more" href="#/festivals">{t(l, "card_all")}" →"</a>
+        </section>
+    }
+}
+
+pub fn quicklinks(s: AppState) -> impl IntoView {
+    let l = s.lang.get();
+    let o = other(l);
+    let item = move |href: &'static str, ico: &'static str, key: &'static str| {
+        view! {
+            <a class="ql" href=href>
+                <span class="ql-i">{icon(ico)}</span>
+                <span class="ql-t"><b>{t(l, key)}</b><span lang=o.code()>{t(o, key)}</span></span>
+            </a>
+        }
+    };
+    view! {
+        <nav class="quick" aria-label=t(l, "ql_label")>
+            {item("#/month", "calendar", "month_view")}
+            {item("#/choghadiya", "chogh", "view_chogh")}
+            {item("#/festivals", "fest", "festival_view")}
+            {item("#/moon", "moon", "view_moon")}
+            {item("#/nakshatra", "nakshatra", "nakshatra")}
+            {item("/learn", "learn", "view_learn")}
+        </nav>
+    }
+}
