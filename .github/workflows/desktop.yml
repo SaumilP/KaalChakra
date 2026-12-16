@@ -10,6 +10,7 @@ on:
       - "crates/i18n/**"
       - ".github/workflows/desktop.yml"
   workflow_dispatch:
+  workflow_call: # reused by release.yml so tagged releases carry the installers
 concurrency:
   group: desktop-${{ github.ref }}
   cancel-in-progress: true
