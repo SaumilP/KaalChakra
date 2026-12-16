@@ -22,8 +22,14 @@ export const panel = (page: Page) => page.locator("aside.sheet");
 export const openPanel = (page: Page) => page.locator("aside.sheet.open");
 export const isWide = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1100;
 
-/** Switch the language with the top-bar button. */
-export const toggleLanguage = (page: Page) => page.locator(".lang-btn").click();
+/** Choose a language (`gu`, `en`, `hi`, `mr`, `ta`, `te`, `kn`, `ml`, `bn`) in the top-bar language picker. */
+export const setLanguage = (page: Page, code: string) => page.locator(".lang-btn").selectOption(code);
+
+/** Flip between English and Gujarati with the language picker. */
+export async function toggleLanguage(page: Page) {
+  const cur = await page.locator(".lang-btn").inputValue();
+  await setLanguage(page, cur === "gu" ? "en" : "gu");
+}
 
 /** Pick a city in the searchable picker by its English name. */
 export async function pickCity(page: Page, name: RegExp | string) {

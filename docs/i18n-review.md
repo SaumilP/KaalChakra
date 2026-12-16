@@ -1,0 +1,60 @@
+# Language review sheet (workstream E)
+
+KaalChakra ships nine interface languages. **Gujarati and English are the reviewed languages.** The other seven are
+**drafts**: the Sanskrit-derived names (tithi, nakshatra, yoga, karana, lunar months, choghadiya) are written the way each
+region's almanacs usually spell them, and the interface words are plain draft translations. Nobody who reads these
+languages natively has checked them yet, and nothing here is presented as verified.
+
+## How languages are stored
+- One static table per language in `crates/i18n/src/langs/<code>.rs` (`Data`); the key list and the keys allowed to fall
+  back to English live in `crates/i18n/src/keys.rs`.
+- Tests fail if a key is missing from a language and is not declared in `FALLBACK_TO_EN`, if a name is duplicated inside a
+  table, or if a name contains characters outside the language's script.
+- To add a language: copy a table, add a `Lang` variant and one line in `Lang::data`, add a font block and `:lang()` rule
+  in `apps/web/assets/style.css`, then let the tests list what is missing.
+
+## What falls back to English on purpose
+- Keys in `FALLBACK_TO_EN`: `verify`, `subscribe`, `source` (footer, English-only by decision), `install_hint`, and the four
+  "what is this?" paragraphs `why_*` (long explanations need a native writer, not a draft).
+- Festival names and descriptions, city names and region group labels exist in Gujarati and English only; every other
+  language shows the English text.
+- The footer and info pages stay English-only.
+
+## Decisions for the owner
+- **Digits:** native digits for Gujarati, Hindi, Marathi and Bengali; Western digits for Tamil, Telugu, Kannada and Malayalam
+  (modern usage in those languages). One line per language (`digits`) flips this.
+- **Paksha names:** Marathi uses शुद्ध / वद्य, Telugu శుద్ధ / బహుళ, Tamil வளர்பிறை / தேய்பிறை; Hindi, Kannada, Malayalam and
+  Bengali use Shukla / Krishna. Reviewers may prefer a different convention.
+- **Month names** here are the Amanta lunar months in each language. Regional solar months and era names come from
+  workstream F and will need their own keys.
+- **Fonts:** Noto Sans (SIL OFL 1.1) per script, self-hosted, 400 to 700, loaded only when a page contains that script
+  (`unicode-range`). Gujarati keeps Hind Vadodara and Anek Gujarati.
+
+## Items a native reviewer must check (all seven languages: `hi mr ta te kn ml bn`)
+1. **Tithi 1-15 and Amavasya**, and the two paksha names.
+2. **Nakshatra 1-27.** Tamil and Malayalam use the local star names (for example திருவாதிரை, മകയിരം); Telugu, Kannada,
+   Hindi, Marathi and Bengali use the Sanskrit names. Confirm this matches what readers expect.
+3. **Yoga 1-27** and **karana** (11 kinds, including Vishti/Bhadra).
+4. **Lunar months** (12) and the "Adhik" prefix.
+5. **Weekday names**, long and short (Tamil long names end in கிழமை; short forms are single letters).
+6. **Gregorian month names** and **choghadiya** names.
+7. **Day-part words** used before clock times (for example "सुबह ६:४५"); Marathi, Hindi and the others use a prefix.
+8. **All interface strings** in the table (about 95 per language): wording, politeness level and button lengths.
+9. Tamil spellings in particular: யோகம், கரணம், சௌகடியா, எமகண்டம், குளிகை (regional variants exist).
+10. Bengali: পঞ্জিকা for "Panchang", and the weekday short forms (বৃহঃ for Thursday).
+
+## Status
+| Language | Code | Script font | Digits | Status |
+| --- | --- | --- | --- | --- |
+| Gujarati | `gu` | Hind Vadodara, Anek Gujarati | Gujarati | reviewed (date wording still per docs/REVIEW.md) |
+| English | `en` | Plus Jakarta Sans | Western | reviewed |
+| Hindi | `hi` | Noto Sans Devanagari | Devanagari | draft |
+| Marathi | `mr` | Noto Sans Devanagari | Devanagari | draft |
+| Tamil | `ta` | Noto Sans Tamil | Western | draft |
+| Telugu | `te` | Noto Sans Telugu | Western | draft |
+| Kannada | `kn` | Noto Sans Kannada | Western | draft |
+| Malayalam | `ml` | Noto Sans Malayalam | Western | draft |
+| Bengali | `bn` | Noto Sans Bengali | Bengali | draft |
+
+Screenshots of the month view in every language (phone light, desktop dark) were reviewed for missing glyphs; none were
+found. Reviewers should still look at them on real devices.

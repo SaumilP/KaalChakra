@@ -3,6 +3,7 @@ pub mod city_picker;
 pub mod day_detail;
 pub mod filters;
 pub mod footer;
+pub mod lang_picker;
 pub mod panel;
 pub mod topbar;
 

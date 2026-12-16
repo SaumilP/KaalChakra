@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { monthTitle, openApp, pickCity, toggleLanguage } from "./helpers";
+import { monthTitle, openApp, pickCity, setLanguage, toggleLanguage } from "./helpers";
 
 test("language toggle switches script and persists in kc_lang", async ({ page }) => {
   await openApp(page, "en");
@@ -13,6 +13,28 @@ test("language toggle switches script and persists in kc_lang", async ({ page })
   await page.reload();
   await expect(monthTitle(page)).toHaveText(gu);
 });
+
+// Each added language must render in its own script (a blank or Latin-only title would mean a missing table) and persist.
+const SCRIPTS: Record<string, RegExp> = {
+  hi: /[\u0900-\u097F]/,
+  mr: /[\u0900-\u097F]/,
+  ta: /[\u0B80-\u0BFF]/,
+  te: /[\u0C00-\u0C7F]/,
+  kn: /[\u0C80-\u0CFF]/,
+  ml: /[\u0D00-\u0D7F]/,
+  bn: /[\u0980-\u09FF]/,
+};
+for (const [code, script] of Object.entries(SCRIPTS)) {
+  test(`language picker: ${code} renders in its own script and persists`, async ({ page }) => {
+    await openApp(page, "en");
+    await setLanguage(page, code);
+    await expect(page.locator("html")).toHaveAttribute("lang", code);
+    await expect(monthTitle(page)).toHaveText(script);
+    expect(await page.evaluate(() => localStorage.getItem("kc_lang"))).toBe(code);
+    await page.reload();
+    await expect(page.locator(".lang-btn")).toHaveValue(code);
+  });
+}
 
 test("city switch reloads data and persists in kc_city", async ({ page }) => {
   const requests: string[] = [];

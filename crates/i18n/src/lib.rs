@@ -1,273 +1,189 @@
-//! Names and numerals for the Panchang in Gujarati and English.
+//! Names and numerals for the Panchang in Gujarati, English and seven more Indian languages.
 //!
-//! Gujarati names follow common Gujarati almanac usage (for example Sud/Vad for the two pakshas and
-//! Aaso, Kartak, Magshar for months). Another language is added by extending [`Lang`] and the tables.
-//! A native Gujarati reader should review these tables (see docs/REVIEW.md).
+//! Each language is one static [`Data`] table in `langs/`. Gujarati names follow common Gujarati almanac usage
+//! (Sud/Vad for the two pakshas; Aaso, Kartak, Magshar for months). Every non-Gujarati, non-English table is a
+//! draft that a native reader must review: see docs/i18n-review.md. Missing interface keys fall back to English
+//! only where `keys::FALLBACK_TO_EN` says so, and a test enforces that.
 
+pub mod keys;
+mod langs;
 pub mod web;
 
-/// Interface language.
+/// Interface language. Order is the order shown in the language picker.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Lang {
     /// Gujarati (default).
     Gu,
     /// English.
     En,
+    /// Hindi (Devanagari).
+    Hi,
+    /// Marathi (Devanagari).
+    Mr,
+    /// Tamil.
+    Ta,
+    /// Telugu.
+    Te,
+    /// Kannada.
+    Kn,
+    /// Malayalam.
+    Ml,
+    /// Bengali.
+    Bn,
+}
+
+/// Everything that varies by language. All tables are `static`, so lookups never allocate.
+pub struct Data {
+    /// BCP 47 code, also the value stored in `kc_lang`.
+    pub code: &'static str,
+    /// The language's name in its own script, for the picker.
+    pub native: &'static str,
+    /// ISO 15924 script code (`Gujr`, `Latn`, `Deva`, `Taml`, `Telu`, `Knda`, `Mlym`, `Beng`).
+    pub script: &'static str,
+    /// Digits 0..=9 as shown in this language (ASCII where Western digits are customary).
+    pub digits: [char; 10],
+    /// Tithi 1..=15 names (Pratipada to Purnima).
+    pub tithi: [&'static str; 15],
+    /// Name of tithi 30.
+    pub amavasya: &'static str,
+    /// Waxing-half name.
+    pub shukla: &'static str,
+    /// Waning-half name.
+    pub krishna: &'static str,
+    /// Nakshatra 1..=27.
+    pub nakshatra: [&'static str; 27],
+    /// Yoga 1..=27.
+    pub yoga: [&'static str; 27],
+    /// The 11 karana kinds: the 7 movable ones (Bava to Vishti), then Shakuni, Chatushpada, Naga, Kimstughna (see [`karana`]).
+    pub karana: [&'static str; 11],
+    /// Amanta lunar months, Chaitra first.
+    pub month: [&'static str; 12],
+    /// Prefix for an intercalary month ("Adhik").
+    pub adhik: &'static str,
+    /// Weekday names, Sunday first.
+    pub weekday: [&'static str; 7],
+    /// Short weekday names, Sunday first.
+    pub weekday_short: [&'static str; 7],
+    /// Gregorian month names.
+    pub gregorian_month: [&'static str; 12],
+    /// Choghadiya kinds: Udveg, Chal, Labh, Amrit, Kaal, Shubh, Rog.
+    pub choghadiya: [&'static str; 7],
+    /// Day-part words used before the time: morning (04-11), afternoon (12-15), evening (16-19), night.
+    pub day_parts: [&'static str; 4],
+    /// AM/PM suffixes when the language writes the time as `7:05 AM`; `None` to use `day_parts` as a prefix.
+    pub ampm: Option<[&'static str; 2]>,
+    /// Interface strings by key (see [`keys::KEYS`]).
+    pub ui: &'static [(&'static str, &'static str)],
 }
 
 impl Lang {
-    /// Parse a language code (`gu`, `en`); anything else gives Gujarati.
-    pub fn from_code(code: &str) -> Lang {
-        if code.eq_ignore_ascii_case("en") {
-            Lang::En
-        } else {
-            Lang::Gu
+    /// Every language, in picker order.
+    pub const ALL: [Lang; 9] = [
+        Lang::Gu,
+        Lang::En,
+        Lang::Hi,
+        Lang::Mr,
+        Lang::Ta,
+        Lang::Te,
+        Lang::Kn,
+        Lang::Ml,
+        Lang::Bn,
+    ];
+
+    /// The language's table.
+    pub fn data(self) -> &'static Data {
+        match self {
+            Lang::Gu => &langs::gu::DATA,
+            Lang::En => &langs::en::DATA,
+            Lang::Hi => &langs::hi::DATA,
+            Lang::Mr => &langs::mr::DATA,
+            Lang::Ta => &langs::ta::DATA,
+            Lang::Te => &langs::te::DATA,
+            Lang::Kn => &langs::kn::DATA,
+            Lang::Ml => &langs::ml::DATA,
+            Lang::Bn => &langs::bn::DATA,
         }
+    }
+
+    /// Parse a language code (case-insensitive); `None` if it is not one of ours.
+    pub fn parse(code: &str) -> Option<Lang> {
+        Lang::ALL
+            .into_iter()
+            .find(|l| l.data().code.eq_ignore_ascii_case(code.trim()))
+    }
+
+    /// Parse a language code; anything unknown gives Gujarati, the default.
+    pub fn from_code(code: &str) -> Lang {
+        Lang::parse(code).unwrap_or(Lang::Gu)
     }
 
     /// The language code.
     pub fn code(self) -> &'static str {
-        match self {
-            Lang::Gu => "gu",
-            Lang::En => "en",
-        }
+        self.data().code
+    }
+
+    /// The language's name in its own script.
+    pub fn native_name(self) -> &'static str {
+        self.data().native
+    }
+
+    /// ISO 15924 script code.
+    pub fn script(self) -> &'static str {
+        self.data().script
+    }
+
+    /// True for the two languages with full, reviewed data (Gujarati, English). The others are drafts.
+    pub fn is_reviewed(self) -> bool {
+        matches!(self, Lang::Gu | Lang::En)
     }
 }
 
-const GUJARATI_DIGITS: [char; 10] = ['૦', '૧', '૨', '૩', '૪', '૫', '૬', '૭', '૮', '૯'];
-
 /// Replace ASCII digits in `s` with Gujarati digits.
 pub fn to_gujarati_digits(s: &str) -> String {
+    to_digits(Lang::Gu, s)
+}
+
+/// Replace ASCII digits in `s` with the digits of `lang`.
+pub fn to_digits(lang: Lang, s: &str) -> String {
+    let d = &lang.data().digits;
     s.chars()
-        .map(|c| c.to_digit(10).map_or(c, |d| GUJARATI_DIGITS[d as usize]))
+        .map(|c| c.to_digit(10).map_or(c, |n| d[n as usize]))
         .collect()
 }
 
 /// Format a number in the language's digits.
 pub fn number(lang: Lang, n: i64) -> String {
-    match lang {
-        Lang::Gu => to_gujarati_digits(&n.to_string()),
-        Lang::En => n.to_string(),
-    }
+    to_digits(lang, &n.to_string())
 }
-
-fn pick(lang: Lang, gu: &'static str, en: &'static str) -> &'static str {
-    match lang {
-        Lang::Gu => gu,
-        Lang::En => en,
-    }
-}
-
-const TITHI_GU: [&str; 15] = [
-    "એકમ",
-    "બીજ",
-    "ત્રીજ",
-    "ચોથ",
-    "પાંચમ",
-    "છઠ",
-    "સાતમ",
-    "આઠમ",
-    "નોમ",
-    "દશમ",
-    "અગિયારસ",
-    "બારસ",
-    "તેરસ",
-    "ચૌદસ",
-    "પૂનમ",
-];
-const TITHI_EN: [&str; 15] = [
-    "Pratipada",
-    "Dwitiya",
-    "Tritiya",
-    "Chaturthi",
-    "Panchami",
-    "Shashthi",
-    "Saptami",
-    "Ashtami",
-    "Navami",
-    "Dashami",
-    "Ekadashi",
-    "Dwadashi",
-    "Trayodashi",
-    "Chaturdashi",
-    "Purnima",
-];
 
 /// Name of tithi `index` (1..=30). Tithi 30 is Amavasya; 15 is Purnima.
 pub fn tithi(lang: Lang, index: u8) -> &'static str {
+    let d = lang.data();
     if index == 30 {
-        return pick(lang, "અમાસ", "Amavasya");
+        return d.amavasya;
     }
-    let i = ((index.clamp(1, 30) - 1) % 15) as usize;
-    pick(lang, TITHI_GU[i], TITHI_EN[i])
+    d.tithi[((index.clamp(1, 30) - 1) % 15) as usize]
 }
 
-/// Name of a paksha: `shukla` true for the waxing half (Sud), false for the waning half (Vad).
+/// Name of a paksha: `shukla` true for the waxing half, false for the waning half.
 pub fn paksha(lang: Lang, shukla: bool) -> &'static str {
-    match (lang, shukla) {
-        (Lang::Gu, true) => "સુદ",
-        (Lang::Gu, false) => "વદ",
-        (Lang::En, true) => "Shukla",
-        (Lang::En, false) => "Krishna",
+    let d = lang.data();
+    if shukla {
+        d.shukla
+    } else {
+        d.krishna
     }
 }
-
-const NAKSHATRA_GU: [&str; 27] = [
-    "અશ્વિની",
-    "ભરણી",
-    "કૃત્તિકા",
-    "રોહિણી",
-    "મૃગશીર્ષ",
-    "આર્દ્રા",
-    "પુનર્વસુ",
-    "પુષ્ય",
-    "આશ્લેષા",
-    "મઘા",
-    "પૂર્વા ફાલ્ગુની",
-    "ઉત્તરા ફાલ્ગુની",
-    "હસ્ત",
-    "ચિત્રા",
-    "સ્વાતિ",
-    "વિશાખા",
-    "અનુરાધા",
-    "જ્યેષ્ઠા",
-    "મૂળ",
-    "પૂર્વાષાઢા",
-    "ઉત્તરાષાઢા",
-    "શ્રવણ",
-    "ધનિષ્ઠા",
-    "શતભિષા",
-    "પૂર્વાભાદ્રપદ",
-    "ઉત્તરાભાદ્રપદ",
-    "રેવતી",
-];
-const NAKSHATRA_EN: [&str; 27] = [
-    "Ashwini",
-    "Bharani",
-    "Krittika",
-    "Rohini",
-    "Mrigashira",
-    "Ardra",
-    "Punarvasu",
-    "Pushya",
-    "Ashlesha",
-    "Magha",
-    "Purva Phalguni",
-    "Uttara Phalguni",
-    "Hasta",
-    "Chitra",
-    "Swati",
-    "Vishakha",
-    "Anuradha",
-    "Jyeshtha",
-    "Mula",
-    "Purva Ashadha",
-    "Uttara Ashadha",
-    "Shravana",
-    "Dhanishta",
-    "Shatabhisha",
-    "Purva Bhadrapada",
-    "Uttara Bhadrapada",
-    "Revati",
-];
 
 /// Name of nakshatra `index` (1..=27).
 pub fn nakshatra(lang: Lang, index: u8) -> &'static str {
-    let i = (index.clamp(1, 27) - 1) as usize;
-    pick(lang, NAKSHATRA_GU[i], NAKSHATRA_EN[i])
+    lang.data().nakshatra[(index.clamp(1, 27) - 1) as usize]
 }
-
-const YOGA_GU: [&str; 27] = [
-    "વિષ્કુંભ",
-    "પ્રીતિ",
-    "આયુષ્માન",
-    "સૌભાગ્ય",
-    "શોભન",
-    "અતિગંડ",
-    "સુકર્મા",
-    "ધૃતિ",
-    "શૂલ",
-    "ગંડ",
-    "વૃદ્ધિ",
-    "ધ્રુવ",
-    "વ્યાઘાત",
-    "હર્ષણ",
-    "વજ્ર",
-    "સિદ્ધિ",
-    "વ્યતીપાત",
-    "વરીયાન",
-    "પરિઘ",
-    "શિવ",
-    "સિદ્ધ",
-    "સાધ્ય",
-    "શુભ",
-    "શુક્લ",
-    "બ્રહ્મ",
-    "ઐન્દ્ર",
-    "વૈધૃતિ",
-];
-const YOGA_EN: [&str; 27] = [
-    "Vishkambha",
-    "Priti",
-    "Ayushman",
-    "Saubhagya",
-    "Shobhana",
-    "Atiganda",
-    "Sukarma",
-    "Dhriti",
-    "Shula",
-    "Ganda",
-    "Vriddhi",
-    "Dhruva",
-    "Vyaghata",
-    "Harshana",
-    "Vajra",
-    "Siddhi",
-    "Vyatipata",
-    "Variyan",
-    "Parigha",
-    "Shiva",
-    "Siddha",
-    "Sadhya",
-    "Shubha",
-    "Shukla",
-    "Brahma",
-    "Indra",
-    "Vaidhriti",
-];
 
 /// Name of yoga `index` (1..=27).
 pub fn yoga(lang: Lang, index: u8) -> &'static str {
-    let i = (index.clamp(1, 27) - 1) as usize;
-    pick(lang, YOGA_GU[i], YOGA_EN[i])
+    lang.data().yoga[(index.clamp(1, 27) - 1) as usize]
 }
-
-const KARANA_GU: [&str; 11] = [
-    "બવ",
-    "બાલવ",
-    "કૌલવ",
-    "તૈતિલ",
-    "ગર",
-    "વણિજ",
-    "વિષ્ટિ (ભદ્રા)",
-    "શકુનિ",
-    "ચતુષ્પદ",
-    "નાગ",
-    "કિંસ્તુઘ્ન",
-];
-const KARANA_EN: [&str; 11] = [
-    "Bava",
-    "Balava",
-    "Kaulava",
-    "Taitila",
-    "Garaja",
-    "Vanija",
-    "Vishti (Bhadra)",
-    "Shakuni",
-    "Chatushpada",
-    "Naga",
-    "Kimstughna",
-];
 
 /// Name of karana by its index 1..=60 within the lunar month.
 pub fn karana(lang: Lang, index: u8) -> &'static str {
@@ -278,228 +194,96 @@ pub fn karana(lang: Lang, index: u8) -> &'static str {
         60 => 9,
         n => ((n.clamp(2, 57)) - 2) % 7,
     } as usize;
-    pick(lang, KARANA_GU[kind], KARANA_EN[kind])
+    lang.data().karana[kind]
 }
 
-const MONTH_GU: [&str; 12] = [
-    "ચૈત્ર",
-    "વૈશાખ",
-    "જેઠ",
-    "અષાઢ",
-    "શ્રાવણ",
-    "ભાદરવો",
-    "આસો",
-    "કારતક",
-    "માગશર",
-    "પોષ",
-    "મહા",
-    "ફાગણ",
-];
-const MONTH_EN: [&str; 12] = [
-    "Chaitra",
-    "Vaishakha",
-    "Jyeshtha",
-    "Ashadha",
-    "Shravana",
-    "Bhadrapada",
-    "Ashwin",
-    "Kartik",
-    "Margashirsha",
-    "Pausha",
-    "Magha",
-    "Phalguna",
-];
-
-/// Name of Amanta lunar month `number` (1 = Chaitra .. 12 = Phalguna), with "Adhik" prefix if `adhik`.
+/// Name of Amanta lunar month `number` (1 = Chaitra .. 12 = Phalguna), with the "Adhik" prefix if `adhik`.
 pub fn month(lang: Lang, number: u8, adhik: bool) -> String {
-    let i = (number.clamp(1, 12) - 1) as usize;
-    let name = pick(lang, MONTH_GU[i], MONTH_EN[i]);
-    match (lang, adhik) {
-        (_, false) => name.to_string(),
-        (Lang::Gu, true) => format!("અધિક {name}"),
-        (Lang::En, true) => format!("Adhik {name}"),
+    let d = lang.data();
+    let name = d.month[(number.clamp(1, 12) - 1) as usize];
+    if adhik {
+        format!("{} {name}", d.adhik)
+    } else {
+        name.to_string()
     }
 }
 
 /// Weekday name, 0 = Sunday.
 pub fn weekday(lang: Lang, day: u8) -> &'static str {
-    const GU: [&str; 7] = [
-        "રવિવાર",
-        "સોમવાર",
-        "મંગળવાર",
-        "બુધવાર",
-        "ગુરુવાર",
-        "શુક્રવાર",
-        "શનિવાર",
-    ];
-    const EN: [&str; 7] = [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-    ];
-    let i = (day % 7) as usize;
-    pick(lang, GU[i], EN[i])
+    lang.data().weekday[(day % 7) as usize]
 }
 
-/// Short weekday name (one or two letters in Gujarati, three in English), 0 = Sunday.
+/// Short weekday name, 0 = Sunday.
 pub fn weekday_short(lang: Lang, day: u8) -> &'static str {
-    const GU: [&str; 7] = ["રવિ", "સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ"];
-    const EN: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    let i = (day % 7) as usize;
-    pick(lang, GU[i], EN[i])
+    lang.data().weekday_short[(day % 7) as usize]
 }
 
 /// Gregorian month name, 1..=12.
 pub fn gregorian_month(lang: Lang, month: u32) -> &'static str {
-    const GU: [&str; 12] = [
-        "જાન્યુઆરી",
-        "ફેબ્રુઆરી",
-        "માર્ચ",
-        "એપ્રિલ",
-        "મે",
-        "જૂન",
-        "જુલાઈ",
-        "ઓગસ્ટ",
-        "સપ્ટેમ્બર",
-        "ઓક્ટોબર",
-        "નવેમ્બર",
-        "ડિસેમ્બર",
-    ];
-    const EN: [&str; 12] = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
-    let i = (month.clamp(1, 12) - 1) as usize;
-    pick(lang, GU[i], EN[i])
+    lang.data().gregorian_month[(month.clamp(1, 12) - 1) as usize]
 }
 
 /// Choghadiya name by kind index 0..=6 in the order Udveg, Chal, Labh, Amrit, Kaal, Shubh, Rog.
 pub fn choghadiya(lang: Lang, kind: u8) -> &'static str {
-    const GU: [&str; 7] = ["ઉદ્વેગ", "ચલ", "લાભ", "અમૃત", "કાળ", "શુભ", "રોગ"];
-    const EN: [&str; 7] = ["Udveg", "Chal", "Labh", "Amrit", "Kaal", "Shubh", "Rog"];
-    let i = (kind % 7) as usize;
-    pick(lang, GU[i], EN[i])
+    lang.data().choghadiya[(kind % 7) as usize]
 }
 
-/// Format minutes since local midnight as `h:mm` with Gujarati or Western digits and a day-part word.
-/// Minutes beyond 1440 are shown as the next morning (`24:30` style is avoided).
+/// Format minutes since local midnight as `h:mm` in the language's digits with a day-part word.
+/// Minutes beyond 1440 wrap to the next morning (`24:30` style is avoided).
 pub fn clock(lang: Lang, minutes: i32) -> String {
+    let d = lang.data();
     let m = minutes.rem_euclid(1440);
     let (h, mm) = (m / 60, m % 60);
     let h12 = if h % 12 == 0 { 12 } else { h % 12 };
-    let part = match (lang, h) {
-        (Lang::Gu, 4..=11) => "સવારે",
-        (Lang::Gu, 12..=15) => "બપોરે",
-        (Lang::Gu, 16..=19) => "સાંજે",
-        (Lang::Gu, _) => "રાત્રે",
-        (Lang::En, 0..=11) => "AM",
-        (Lang::En, _) => "PM",
-    };
-    let t = format!("{h12}:{mm:02}");
-    match lang {
-        Lang::Gu => format!("{part} {}", to_gujarati_digits(&t)),
-        Lang::En => format!("{t} {part}"),
+    let t = to_digits(lang, &format!("{h12}:{mm:02}"));
+    if let Some(ampm) = d.ampm {
+        return format!("{t} {}", ampm[usize::from(h >= 12)]);
     }
+    let part = match h {
+        4..=11 => d.day_parts[0],
+        12..=15 => d.day_parts[1],
+        16..=19 => d.day_parts[2],
+        _ => d.day_parts[3],
+    };
+    format!("{part} {t}")
 }
 
-/// Interface labels. Unknown keys return the key itself, so a missing translation is visible.
+/// True if `key` is declared as falling back to English for languages without their own text.
+fn falls_back(key: &str) -> bool {
+    keys::FALLBACK_TO_EN.contains(&key)
+}
+
+fn find(lang: Lang, key: &str) -> Option<&'static str> {
+    lang.data()
+        .ui
+        .iter()
+        .find_map(|(k, v)| (*k == key).then_some(*v))
+}
+
+/// Interface label. A key a language has not translated falls back to English (only keys in
+/// `keys::FALLBACK_TO_EN` may be missing); an unknown key returns the key itself, so a gap is visible.
 pub fn ui(lang: Lang, key: &'static str) -> &'static str {
-    let (gu, en) = match key {
-        "app_name" => ("કાળચક્ર", "KaalChakra"),
-        "tagline" => ("ગુજરાતી પંચાંગ", "Gujarati Panchang"),
-        "today" => ("આજે", "Today"),
-        "month_view" => ("માસ", "Month"),
-        "festival_view" => ("તહેવારો", "Festivals"),
-        "city" => ("શહેર", "City"),
-        "language" => ("ભાષા", "Language"),
-        "filters" => ("ફિલ્ટર", "Filters"),
-        "hindu" => ("હિંદુ", "Hindu"),
-        "gujarati" => ("ગુજરાતી", "Gujarati"),
-        "jain" => ("જૈન", "Jain"),
-        "vrat" => ("વ્રત", "Vrat"),
-        "holiday" => ("રજા", "Holidays"),
-        "sunrise" => ("સૂર્યોદય", "Sunrise"),
-        "sunset" => ("સૂર્યાસ્ત", "Sunset"),
-        "moonrise" => ("ચંદ્રોદય", "Moonrise"),
-        "moonset" => ("ચંદ્રાસ્ત", "Moonset"),
-        "tithi" => ("તિથિ", "Tithi"),
-        "nakshatra" => ("નક્ષત્ર", "Nakshatra"),
-        "yoga" => ("યોગ", "Yoga"),
-        "karana" => ("કરણ", "Karana"),
-        "until" => ("સુધી", "until"),
-        "samvat" => ("વિક્રમ સંવત", "Vikram Samvat"),
-        "shaka" => ("શક સંવત", "Shaka Samvat"),
-        "panchang" => ("પંચાંગ", "Panchang"),
-        "choghadiya_day" => ("દિવસના ચોઘડિયાં", "Day choghadiya"),
-        "choghadiya_night" => ("રાત્રિના ચોઘડિયાં", "Night choghadiya"),
-        "kaal" => ("અશુભ સમય", "Inauspicious periods"),
-        "rahu" => ("રાહુકાળ", "Rahu kaal"),
-        "yamaganda" => ("યમગંડ", "Yamaganda"),
-        "gulika" => ("ગુલિક", "Gulika"),
-        "shubh_time" => ("શુભ સમય", "Auspicious periods"),
-        "abhijit" => ("અભિજિત મુહૂર્ત", "Abhijit muhurta"),
-        "brahma" => ("બ્રહ્મ મુહૂર્ત", "Brahma muhurta"),
-        "festivals_today" => ("તહેવાર / વ્રત", "Festivals and vrat"),
-        "none" => ("કોઈ નહીં", "None"),
-        "loading" => ("લોડ થઈ રહ્યું છે…", "Loading…"),
-        "error" => ("માહિતી લોડ થઈ શકી નહીં. ઇન્ટરનેટ તપાસો.", "Could not load data. Check your connection."),
-        "why" => ("આ શું છે?", "What is this?"),
-        "verify" => (
-            "સમય શહેર અને ગણતરી પદ્ધતિ પર આધારિત છે. મહત્વના નિર્ણય પહેલાં સ્થાનિક પંચાંગ સાથે ચકાસો.",
-            "Times depend on the city and calculation method. Verify with your local almanac before important decisions.",
-        ),
-        "purnima" => ("પૂનમ", "Purnima"),
-        "amavasya" => ("અમાસ", "Amavasya"),
-        "close" => ("બંધ કરો", "Close"),
-        "prev" => ("પાછલો", "Previous"),
-        "next" => ("આગલો", "Next"),
-        "year" => ("વર્ષ", "Year"),
-        "subscribe" => ("કૅલેન્ડર સબ્સ્ક્રાઇબ કરો (.ics)", "Subscribe to calendar (.ics)"),
-        "tomorrow" => ("આવતીકાલે", "Tomorrow"),
-        "days_later" => ("દિવસ પછી", "days from now"),
-        "rahu_alert" => ("રાહુકાળ શરૂ થાય છે", "Rahu kaal begins"),
-        "source" => ("ઓપન સોર્સ · AGPL-3.0", "Open source · AGPL-3.0"),
-        _ => return key,
-    };
-    pick(lang, gu, en)
+    find(lang, key)
+        .or_else(|| {
+            if falls_back(key) {
+                find(Lang::En, key)
+            } else {
+                None
+            }
+        })
+        .unwrap_or(key)
 }
 
 /// A short plain-language explanation of a Panchang element (`tithi`, `nakshatra`, `yoga`, `karana`).
 pub fn why(lang: Lang, key: &'static str) -> &'static str {
-    let (gu, en) = match key {
-        "tithi" => (
-            "તિથિ એટલે ચંદ્ર અને સૂર્ય વચ્ચેનું ૧૨° નું અંતર. ચંદ્ર સૂર્યથી ૧૨° આગળ વધે ત્યારે એક તિથિ પૂરી થાય છે. દિવસની તિથિ સૂર્યોદય સમયે ચાલતી તિથિ ગણાય છે.",
-            "A tithi is each 12° the Moon gains on the Sun. The tithi running at sunrise names the day.",
-        ),
-        "nakshatra" => (
-            "નક્ષત્ર એટલે ચંદ્ર જે તારાસમૂહમાં હોય તે. આકાશના ૩૬૦°ના ૨૭ ભાગ છે, દરેક ૧૩°૨૦′ નો.",
-            "The nakshatra is the star group the Moon is in: 27 equal parts of 13°20′ each along the sky.",
-        ),
-        "yoga" => (
-            "યોગ સૂર્ય અને ચંદ્રના રેખાંશના સરવાળાથી બને છે. દરેક ૧૩°૨૦′ એ નવો યોગ શરૂ થાય છે.",
-            "A yoga comes from the sum of the Sun's and Moon's longitudes; a new yoga starts every 13°20′.",
-        ),
-        "karana" => (
-            "કરણ એટલે અડધી તિથિ (૬° નું અંતર). એક ચંદ્રમાસમાં ૬૦ કરણ આવે છે.",
-            "A karana is half a tithi (6° of Moon–Sun distance); a lunar month has 60 of them.",
-        ),
+    let k = match key {
+        "tithi" => "why_tithi",
+        "nakshatra" => "why_nakshatra",
+        "yoga" => "why_yoga",
+        "karana" => "why_karana",
         _ => return key,
     };
-    pick(lang, gu, en)
+    ui(lang, k)
 }
 
 #[cfg(test)]
@@ -536,25 +320,138 @@ mod tests {
     }
 
     #[test]
-    fn ui_labels_exist_in_both_languages() {
-        for key in [
-            "today",
-            "tomorrow",
-            "days_later",
-            "rahu_alert",
-            "tithi",
-            "sunrise",
-            "hindu",
-            "jain",
-            "festival_view",
-            "verify",
-            "error",
-        ] {
-            assert_ne!(ui(Lang::Gu, key), key);
-            assert_ne!(ui(Lang::En, key), key);
+    fn every_key_is_present_in_every_language_or_declared() {
+        for lang in Lang::ALL {
+            let d = lang.data();
+            for key in keys::KEYS {
+                let own = d.ui.iter().any(|(k, _)| k == key);
+                let declared = keys::FALLBACK_TO_EN.contains(key);
+                assert!(
+                    own || declared,
+                    "{}: key `{key}` is neither translated nor declared as an English fallback",
+                    d.code
+                );
+                if lang.is_reviewed() {
+                    assert!(own, "{}: reviewed language must carry `{key}`", d.code);
+                }
+                let text = ui(lang, key);
+                if lang != Lang::En {
+                    assert_ne!(text, *key, "{}: `{key}` resolved to itself", d.code);
+                }
+                assert!(!text.trim().is_empty());
+            }
+            for (k, v) in d.ui {
+                assert!(keys::KEYS.contains(k), "{}: unknown key `{k}`", d.code);
+                assert!(!v.trim().is_empty(), "{}: empty `{k}`", d.code);
+            }
+            let mut seen: Vec<&str> = d.ui.iter().map(|(k, _)| *k).collect();
+            seen.sort_unstable();
+            seen.dedup();
+            assert_eq!(seen.len(), d.ui.len(), "{}: duplicate keys", d.code);
         }
         assert_eq!(ui(Lang::En, "no_such_key"), "no_such_key");
+    }
+
+    #[test]
+    fn fallback_keys_really_fall_back_to_english() {
+        for key in keys::FALLBACK_TO_EN {
+            assert_eq!(ui(Lang::Hi, key), ui(Lang::En, key));
+        }
         assert!(why(Lang::Gu, "tithi").contains("તિથિ"));
+        assert_eq!(why(Lang::Ta, "tithi"), why(Lang::En, "tithi"));
+    }
+
+    #[test]
+    fn name_tables_are_complete_distinct_and_in_the_right_script() {
+        // Unicode block of each script, to catch Latin text or another script pasted into a table.
+        let block = |script: &str| match script {
+            "Gujr" => 0x0A80..=0x0AFF,
+            "Deva" => 0x0900..=0x097F,
+            "Beng" => 0x0980..=0x09FF,
+            "Taml" => 0x0B80..=0x0BFF,
+            "Telu" => 0x0C00..=0x0C7F,
+            "Knda" => 0x0C80..=0x0CFF,
+            "Mlym" => 0x0D00..=0x0D7F,
+            _ => 0..=0,
+        };
+        for lang in Lang::ALL {
+            let d = lang.data();
+            assert_eq!(Lang::parse(d.code), Some(lang));
+            assert!(
+                (d.digits.iter().collect::<std::collections::HashSet<_>>()).len() == 10,
+                "{}: digits",
+                d.code
+            );
+            // Names within one table must not collide (a repeated name is a copy and paste error).
+            for (what, names) in [
+                ("tithi", d.tithi.to_vec()),
+                ("nakshatra", d.nakshatra.to_vec()),
+                ("yoga", d.yoga.to_vec()),
+                ("karana", d.karana.to_vec()),
+                ("month", d.month.to_vec()),
+                ("weekday", d.weekday.to_vec()),
+                ("weekday_short", d.weekday_short.to_vec()),
+                ("gregorian_month", d.gregorian_month.to_vec()),
+                ("choghadiya", d.choghadiya.to_vec()),
+            ] {
+                let set: std::collections::HashSet<_> = names.iter().collect();
+                assert_eq!(set.len(), names.len(), "{}: duplicate in {what}", d.code);
+                assert!(names.iter().all(|n| !n.trim().is_empty()));
+                if d.script != "Latn" {
+                    let r = block(d.script);
+                    for n in &names {
+                        let letters = n.chars().filter(|c| c.is_alphabetic());
+                        assert!(
+                            letters.clone().all(|c| r.contains(&(c as u32))),
+                            "{}: `{n}` in {what} has a character outside {}",
+                            d.code,
+                            d.script
+                        );
+                    }
+                }
+            }
+            if d.script != "Latn" {
+                let r = block(d.script);
+                for key in ["app_name", "today", "tithi", "city", "language"] {
+                    assert!(
+                        ui(lang, key)
+                            .chars()
+                            .filter(|c| c.is_alphabetic())
+                            .all(|c| r.contains(&(c as u32))),
+                        "{}: `{key}` is not in {}",
+                        d.code,
+                        d.script
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn codes_round_trip_and_unknown_is_gujarati() {
+        for lang in Lang::ALL {
+            assert_eq!(Lang::from_code(lang.code()), lang);
+            assert_eq!(Lang::from_code(&lang.code().to_uppercase()), lang);
+        }
+        assert_eq!(Lang::from_code(""), Lang::Gu);
+        assert_eq!(Lang::from_code("fr"), Lang::Gu);
+        assert_eq!(Lang::parse("fr"), None);
+    }
+
+    #[test]
+    fn indic_numbers_and_clock() {
+        assert_eq!(number(Lang::Hi, 2082), "२०८२");
+        assert_eq!(number(Lang::Mr, 2082), "२०८२");
+        assert_eq!(number(Lang::Bn, 2026), "২০২৬");
+        assert_eq!(number(Lang::Ta, 2026), "2026");
+        assert_eq!(clock(Lang::Hi, 6 * 60 + 45), "सुबह ६:४५");
+        assert_eq!(clock(Lang::Ta, 18 * 60 + 30), "மாலை 6:30");
+        assert_eq!(tithi(Lang::Hi, 11), "एकादशी");
+        assert_eq!(tithi(Lang::Mr, 15), "पौर्णिमा");
+        assert_eq!(tithi(Lang::Ta, 30), "அமாவாசை");
+        assert_eq!(month(Lang::Hi, 5, true), "अधिक श्रावण");
+        assert_eq!(nakshatra(Lang::Ml, 1), "അശ്വതി");
+        assert_eq!(karana(Lang::Bn, 2), "বব");
     }
 
     #[test]
