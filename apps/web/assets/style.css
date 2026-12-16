@@ -335,7 +335,7 @@ main{min-width:0;outline:none}
 }
 @media (max-width:620px){.lang-full{display:none}.lang-btn{min-width:44px}}
 @media (min-width:621px){.lang-short{display:none}}
-@media (max-width:460px){.brand-name{display:none}.city-name{max-width:none}}
+@media (max-width:460px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.city-name{max-width:none}}
 @media (max-width:380px){.lang-btn{padding:0 10px}.city-btn{padding:0 10px}.city-name{max-width:4.5em}}
 
 /* ---- motion ------------------------------------------------------------------------------------------- */

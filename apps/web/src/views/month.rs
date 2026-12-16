@@ -33,27 +33,7 @@ fn grid(s: AppState, yd: YearData) -> impl IntoView {
                 _ => "",
             };
             let date = d.date.clone();
-            let label = format!(
-                "{} {}",
-                i18n::tithi(l, d.tithi.index),
-                i18n::paksha(l, d.paksha == 0)
-            );
             let first_of_month = day_of(&date) == 1;
-            let aria = format!(
-                "{}, {} {}. {}{}",
-                i18n::weekday(l, d.weekday),
-                i18n::number(l, day_of(&date) as i64),
-                i18n::gregorian_month(l, month),
-                label,
-                if fests.is_empty() {
-                    String::new()
-                } else {
-                    format!(
-                        ". {}",
-                        fests.iter().map(|x| fest_name(x, l)).collect::<Vec<_>>().join(", ")
-                    )
-                }
-            );
             let (a, b, c, e) = (date.clone(), date.clone(), date.clone(), date.clone());
             view! {
                 <button
@@ -64,11 +44,11 @@ fn grid(s: AppState, yd: YearData) -> impl IntoView {
                     class:today=date == today
                     class:sel=move || s.selected.get().as_deref() == Some(a.as_str())
                     tabindex=move || if s.focus.get() == e { "0" } else { "-1" }
-                    aria-label=aria
                     aria-current=(date == today).then_some("date")
                     aria-pressed=move || (s.selected.get().as_deref() == Some(b.as_str())).to_string()
                     on:click=move |_| s.open_day(&c)
                 >
+                    <span class="sr">{format!("{}, {}", i18n::weekday(l, d.weekday), i18n::gregorian_month(l, month))}</span>
                     <span class="num">{i18n::number(l, day_of(&date) as i64)}</span>
                     <span class="moon" aria-hidden="true">{moon}</span>
                     <span class="tithi">
