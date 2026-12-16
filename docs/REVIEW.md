@@ -13,3 +13,6 @@ Known judgement calls that may differ from your family's almanac:
 - **Night choghadiya order**: only the Sunday night sequence is covered by a test. Please check other nights.
 - **Vikram Samvat** changes on Kartik Sud 1 (Gujarati new year). Check the date it flips each year.
 - **Kshaya / vriddhi tithis**: when a tithi is skipped or repeated the day is named by the sunrise tithi.
+- **Overseas cities**: sunrise-based tithis use the city's own sunrise and local time zone. Daylight saving uses the
+  offset at local noon, so limb end times on the two switch days can be off by an hour. Please spot-check one
+  overseas city (for example London or New York) against a diaspora temple calendar.
