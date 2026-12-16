@@ -1,0 +1,24 @@
+@startuml c4-component
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+title KaalChakra: calculation engine components
+Container_Boundary(engine, "Rust workspace") {
+  Component(astro, "astro", "crate", "Time scales, Ephemeris trait, eclipses")
+  Component(panchang, "panchang", "crate", "Tithi, nakshatra, yoga, karana, months, samvat, regional calendars")
+  Component(fest, "festivals", "crate", "Rule engine over data/festivals/*.toml")
+  Component(data, "calendar-data", "crate", "DayRecord schema, cities, muhurat windows")
+  Component(i18n, "i18n", "crate", "Glossaries, numerals, UI strings in 9 languages")
+  Component(rem, "reminders", "crate", "Preferences, due reminders, iCalendar alarms")
+  Component(core, "app-core", "crate", "Preferences, data loading, tray summary, deep links")
+  Component(gen, "gen", "crate", "Static API, .ics feeds, share cards")
+}
+System_Ext(swiss, "Swiss Ephemeris", "Primary backend")
+Rel(astro, swiss, "Wraps")
+Rel(panchang, astro, "Uses")
+Rel(fest, panchang, "Uses")
+Rel(fest, data, "Emits days")
+Rel(gen, fest, "Calls")
+Rel(gen, i18n, "Localises")
+Rel(gen, rem, "Builds feeds")
+Rel(core, data, "Reads")
+Rel(core, rem, "Schedules")
+@enduml

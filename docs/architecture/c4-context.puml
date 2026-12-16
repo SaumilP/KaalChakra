@@ -1,0 +1,19 @@
+@startuml c4-context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+title KaalChakra: system context
+Person(user, "Calendar user", "Checks Panchang, festivals and muhurat")
+Person(dev, "Integrator", "Builds bots, widgets and apps on the API")
+Person(rev, "Date reviewer", "Family and community who verify dates")
+System(kc, "KaalChakra", "Gujarati-first Panchang calendar, static API and apps")
+System_Ext(vercel, "Vercel", "Static hosting and CDN")
+System_Ext(gh, "GitHub", "Source, CI and release assets")
+System_Ext(cal, "Calendar apps", "Google, Apple, Outlook subscribe to .ics")
+System_Ext(msg, "WhatsApp and social", "Shares day cards and links")
+Rel(user, kc, "Uses", "Browser, desktop app")
+Rel(dev, kc, "Reads JSON", "HTTPS")
+Rel(rev, kc, "Reports wrong dates", "GitHub issues")
+Rel(kc, vercel, "Deployed to")
+Rel(kc, gh, "Built and released by")
+Rel(cal, kc, "Subscribes to feeds", "HTTPS")
+Rel(user, msg, "Shares cards via")
+@enduml
