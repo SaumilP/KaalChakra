@@ -370,11 +370,11 @@ fn App() -> impl IntoView {
         }}
 
         <footer>
-            <p>{move || t("verify")}</p>
+            <p>{ui(Lang::En, "verify")}</p>
             <p>
-                <a href=move || format!("/ics/{}/all.ics", city_id.get())>{move || t("subscribe")}</a>
+                <a href=move || format!("/ics/{}/all.ics", city_id.get())>{ui(Lang::En, "subscribe")}</a>
                 " · "
-                <a href="https://github.com/SaumilP/KaalChakra" rel="noopener">{move || t("source")}</a>
+                <a href="https://github.com/SaumilP/KaalChakra" rel="noopener">{ui(Lang::En, "source")}</a>
             </p>
         </footer>
     }

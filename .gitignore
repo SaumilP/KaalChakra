@@ -2,3 +2,8 @@
 /dist
 *.pack
 .DS_Store
+
+# Vercel CLI link files and local env (contain tokens)
+.vercel/
+.env
+.env.*
