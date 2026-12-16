@@ -9,7 +9,7 @@ See the execution plan: https://claude.ai/artifact/5mg22AkgD7oWrsY1YFZJUc
 
 Execution plan and workstreams: [docs/PLAN.md](docs/PLAN.md). Working agreement for contributors and agents: [CLAUDE.md](CLAUDE.md).
 
-Static API and calendar feeds: [docs/API.md](docs/API.md). Dates to verify: [docs/REVIEW.md](docs/REVIEW.md).
+Static API and calendar feeds: [docs/API.md](docs/API.md). Dates to verify: [docs/REVIEW.md](docs/REVIEW.md). Desktop app (Tauri): [docs/desktop.md](docs/desktop.md).
 
 ## Layout
 

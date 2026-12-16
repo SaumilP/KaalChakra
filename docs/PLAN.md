@@ -38,7 +38,7 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | G | [Public API v2, integrations and share cards](workstreams/ws-g-api-v2.md) | 1 | D (additive schema notes) | In review: endpoints, schemas, OpenAPI, share cards, WhatsApp design (PR raised) |
 | H | [Build speed, size, deployment and CSP hardening](workstreams/ws-h-delivery-security.md) | 1 | none (G informs payload choices) | In review: external boot scripts (no `unsafe-inline`), pinned verified tools, build cache, deploy docs; Vercel warm timing unverified |
 | I | [Testing, CI/CD and repository hygiene](workstreams/ws-i-quality-ci.md) | 1 | none | PR open: e2e, axe, Lighthouse, nightly, deny, MSRV, templates, release |
-| J | [Tauri v2 shell: Linux, macOS and Windows](workstreams/ws-j-desktop-tauri.md) | 2 | L (snapshot and reminders crate), A (UI stable enough to wrap) | Not started |
+| J | [Tauri v2 shell: Linux, macOS and Windows](workstreams/ws-j-desktop-tauri.md) | 2 | L (snapshot and reminders crate), A (UI stable enough to wrap) | In review: `apps/app-core`, Tauri shell (tray, notifications, deep links, single-instance), CI matrix, signing and updater design in `docs/desktop.md`; only Linux built locally |
 | K | [Android app, Glance widgets and notifications](workstreams/ws-k-android.md) | 3 | J (app-core), L | Not started |
 | L | [Reminders and widget snapshot core crate](workstreams/ws-l-reminders-core.md) | 1 | none | PR open: `crates/reminders` and `docs/reminders.md` (contract published) |
 | M | [iOS app, WidgetKit and notifications](workstreams/ws-m-ios.md) | 3 | J (app-core), L | Not started |

@@ -81,3 +81,9 @@ against two printed almanacs for 2024-2030 (only the dates pinned in `crates/gen
 - **Vaishnava Ekadashi twins** computed for 2024-2027 (Mar 7, Jun 3, Jun 18, Oct 28 2024; Mar 26 2025; May 27 2026;
   Mar 4 and Oct 26 2027) are pinned as regression snapshots and have not been cross-checked against two almanacs.
 - **Bhadra Puchchha fraction** (65% to 75%) was calibrated on Holika Dahan 2017-2026; 2027 (Mar 22) is held out and agrees.
+
+## Desktop app (workstream J) — please verify
+
+- Gujarati wording of the three desktop menu strings in `crates/i18n/src/lib.rs`: `open_app` (કાળચક્ર ખોલો), `quit` (બહાર નીકળો),
+  `notifications_on` (સૂચનાઓ ચાલુ). Drafts, not read by a native speaker.
+- Desktop notification and tray behaviour on macOS and Windows has not been run on real machines; see `docs/desktop.md`.

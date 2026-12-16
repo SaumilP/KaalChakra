@@ -472,6 +472,9 @@ pub fn ui(lang: Lang, key: &'static str) -> &'static str {
         "tomorrow" => ("આવતીકાલે", "Tomorrow"),
         "days_later" => ("દિવસ પછી", "days from now"),
         "rahu_alert" => ("રાહુકાળ શરૂ થાય છે", "Rahu kaal begins"),
+        "open_app" => ("કાળચક્ર ખોલો", "Open KaalChakra"),
+        "quit" => ("બહાર નીકળો", "Quit"),
+        "notifications_on" => ("સૂચનાઓ ચાલુ", "Notifications on"),
         "source" => ("ઓપન સોર્સ · AGPL-3.0", "Open source · AGPL-3.0"),
         _ => return key,
     };
