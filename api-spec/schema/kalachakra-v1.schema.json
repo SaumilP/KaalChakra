@@ -1,0 +1,783 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KalaChakra API v1",
+  "description": "All response bodies of the static API. Refer to one with `kalachakra-v1.schema.json#/$defs/<Name>`. Additive changes (new optional fields) keep schema 1; see api-spec/CHANGELOG.md.",
+  "$defs": {
+    "Tithi": {
+      "type": "object",
+      "required": [
+        "index",
+        "ends"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "ends": {
+          "type": "integer",
+          "description": "Minutes since local midnight when the limb ends."
+        }
+      }
+    },
+    "Nakshatra": {
+      "type": "object",
+      "required": [
+        "index",
+        "ends"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 27
+        },
+        "ends": {
+          "type": "integer",
+          "description": "Minutes since local midnight when the limb ends."
+        }
+      }
+    },
+    "Yoga": {
+      "type": "object",
+      "required": [
+        "index",
+        "ends"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 27
+        },
+        "ends": {
+          "type": "integer",
+          "description": "Minutes since local midnight when the limb ends."
+        }
+      }
+    },
+    "Karana": {
+      "type": "object",
+      "required": [
+        "index",
+        "ends"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "ends": {
+          "type": "integer",
+          "description": "Minutes since local midnight when the limb ends."
+        }
+      }
+    },
+    "DayRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "weekday",
+        "sunrise",
+        "sunset",
+        "next_sunrise",
+        "moonrise",
+        "moonset",
+        "tithi",
+        "nakshatra",
+        "yoga",
+        "karana",
+        "month",
+        "adhik",
+        "paksha",
+        "tithi_in_paksha",
+        "vikram_samvat",
+        "shaka",
+        "utc_offset",
+        "festivals"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "weekday": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "sunrise": {
+          "type": "integer"
+        },
+        "sunset": {
+          "type": "integer"
+        },
+        "next_sunrise": {
+          "type": "integer"
+        },
+        "moonrise": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "moonset": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tithi": {
+          "$ref": "#/$defs/Tithi"
+        },
+        "nakshatra": {
+          "$ref": "#/$defs/Nakshatra"
+        },
+        "yoga": {
+          "$ref": "#/$defs/Yoga"
+        },
+        "karana": {
+          "$ref": "#/$defs/Karana"
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "adhik": {
+          "type": "boolean"
+        },
+        "paksha": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tithi_in_paksha": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "vikram_samvat": {
+          "type": "integer"
+        },
+        "shaka": {
+          "type": "integer"
+        },
+        "utc_offset": {
+          "type": "integer",
+          "description": "Minutes east of UTC on this day, daylight saving included."
+        },
+        "festivals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "polar": {
+          "type": "string",
+          "enum": [
+            "midnight_sun",
+            "polar_night"
+          ],
+          "description": "Present only when the Sun neither rises nor sets; sunrise and sunset are then nominal."
+        },
+        "eclipses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EclipseRecord"
+          },
+          "description": "Present only on days with an eclipse."
+        }
+      }
+    },
+    "YearData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "city",
+        "year",
+        "tz",
+        "days"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "tz": {
+          "type": "string"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DayRecord"
+          }
+        }
+      }
+    },
+    "MonthData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "city",
+        "year",
+        "month",
+        "tz",
+        "days"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "tz": {
+          "type": "string"
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DayRecord"
+          }
+        }
+      }
+    },
+    "YearColumnar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "city",
+        "year",
+        "tz",
+        "start",
+        "count",
+        "columns"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "tz": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "weekday",
+            "sunrise",
+            "sunset",
+            "next_sunrise",
+            "moonrise",
+            "moonset",
+            "tithi",
+            "tithi_ends",
+            "nakshatra",
+            "nakshatra_ends",
+            "yoga",
+            "yoga_ends",
+            "karana",
+            "karana_ends",
+            "month",
+            "adhik",
+            "paksha",
+            "tithi_in_paksha",
+            "vikram_samvat",
+            "shaka",
+            "utc_offset",
+            "festivals"
+          ],
+          "properties": {
+            "weekday": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "sunrise": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "sunset": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "next_sunrise": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "moonrise": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "moonset": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "tithi": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "tithi_ends": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "nakshatra": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "nakshatra_ends": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "yoga": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "yoga_ends": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "karana": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "karana_ends": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "month": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "adhik": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "paksha": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "tithi_in_paksha": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "vikram_samvat": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "shaka": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "utc_offset": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "festivals": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "Each array has `count` entries; entry i belongs to date `start` + i days."
+        }
+      }
+    },
+    "TodayData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "city",
+        "tz",
+        "generated_for",
+        "days"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "tz": {
+          "type": "string"
+        },
+        "generated_for": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "days": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/DayRecord"
+          }
+        }
+      }
+    },
+    "UpcomingFestival": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "days_away",
+        "weekday",
+        "id",
+        "name_gu",
+        "name_en",
+        "tags",
+        "tithi",
+        "month",
+        "paksha"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "days_away": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "weekday": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "id": {
+          "type": "string"
+        },
+        "name_gu": {
+          "type": "string"
+        },
+        "name_en": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tithi": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "month": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "paksha": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "NextFestivals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "city",
+        "generated_for",
+        "festivals"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "city": {
+          "type": "string"
+        },
+        "generated_for": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "festivals": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/UpcomingFestival"
+          }
+        }
+      }
+    },
+    "City": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_gu",
+        "name_en",
+        "group",
+        "longitude",
+        "latitude",
+        "altitude",
+        "tz"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name_gu": {
+          "type": "string"
+        },
+        "name_en": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "altitude": {
+          "type": "number"
+        },
+        "tz": {
+          "type": "string"
+        }
+      }
+    },
+    "Cities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/City"
+      }
+    },
+    "FestivalInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name_gu",
+        "name_en",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name_gu": {
+          "type": "string"
+        },
+        "name_en": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tradition and kind tags: hindu, gujarati, jain, jain-shwetambar, jain-digambar, vrat, holiday, ekadashi. New tags may appear."
+        },
+        "desc_gu": {
+          "type": "string",
+          "description": "Short Gujarati description; absent when empty."
+        },
+        "desc_en": {
+          "type": "string",
+          "description": "Short English description; absent when empty."
+        },
+        "needs_review": {
+          "type": "boolean",
+          "description": "Present and true while the Gujarati wording awaits review."
+        }
+      }
+    },
+    "Festivals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FestivalInfo"
+      }
+    },
+    "Meta": {
+      "type": "object",
+      "required": [
+        "schema",
+        "first_year",
+        "last_year",
+        "ayanamsa",
+        "month_system",
+        "ephemeris"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer",
+          "const": 1
+        },
+        "first_year": {
+          "type": "integer"
+        },
+        "last_year": {
+          "type": "integer"
+        },
+        "ayanamsa": {
+          "type": "string"
+        },
+        "month_system": {
+          "type": "string"
+        },
+        "ephemeris": {
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "openapi": {
+          "type": "string"
+        },
+        "schema_file": {
+          "type": "string"
+        }
+      }
+    },
+    "EclipseRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "type",
+        "visible",
+        "max"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "solar",
+            "lunar"
+          ]
+        },
+        "type": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        },
+        "end": {
+          "type": "integer"
+        },
+        "local_type": {
+          "type": "string"
+        },
+        "magnitude": {
+          "type": "number"
+        },
+        "obscuration": {
+          "type": "number"
+        },
+        "sutak_start": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
