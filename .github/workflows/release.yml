@@ -1,5 +1,6 @@
 name: Release
-# Push a tag like v0.2.0 to publish a GitHub release with the built site and data as artefacts.
+# Push a tag like v0.2.0 to publish a GitHub release with the built site and data and the unsigned desktop installers
+# (Linux deb/AppImage, macOS dmg, Windows msi/exe). Tags starting with v0 are published as pre-releases.
 on:
   push:
     tags: ["v*.*.*"]
@@ -28,12 +29,40 @@ jobs:
       - name: Build site and data
         run: scripts/vercel-build.sh
       - name: Package
+        run: tar -czf "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" -C dist .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kalachakra-site
+          path: kalachakra-site-*.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  # Builds and smoke-tests the unsigned desktop installers (same workflow that runs on desktop pull requests).
+  desktop:
+    uses: ./.github/workflows/desktop.yml
+
+  publish:
+    needs: [release, desktop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: "{kalachakra-site,kaalchakra-desktop-*-unsigned}"
+          path: assets
+          merge-multiple: true
+      - name: Checksums
+        working-directory: assets
         run: |
-          tar -czf "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" -C dist .
-          sha256sum "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" > SHA256SUMS
+          ls -l
+          sha256sum * > SHA256SUMS
       - name: Publish release with generated notes
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME" \
-            "kalachakra-site-${GITHUB_REF_NAME}.tar.gz" SHA256SUMS
+          flags=""
+          case "$GITHUB_REF_NAME" in v0.*|*-*) flags="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" $flags --generate-notes --title "$GITHUB_REF_NAME" \
+            --notes "Unsigned test builds. macOS and Windows will show a security warning on first open; see docs/desktop.md. Verify downloads with SHA256SUMS." \
+            assets/*
