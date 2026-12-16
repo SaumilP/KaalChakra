@@ -13,6 +13,7 @@ step "tests";   cargo test --workspace
 step "web crate compiles for wasm"
 rustup target list --installed | grep -q wasm32-unknown-unknown || rustup target add wasm32-unknown-unknown
 cargo check --target wasm32-unknown-unknown -p kalachakra-web --release
+cargo check --target wasm32-unknown-unknown -p reminders --release
 
 step "vercel.json is valid and keeps required security headers"
 python3 - <<'PY'
@@ -41,6 +42,10 @@ test -s "$OUT/api/v1/ahmedabad/2026.json" && test -s "$OUT/ics/london/all.ics" &
 step "info pages build and validate (links, SEO tags, CSP-safe markup)"
 node apps/web/pages/build.mjs --check
 
+if command -v cargo-deny >/dev/null 2>&1; then
+  step "cargo deny (licences, bans, sources)"; cargo deny check bans licenses sources
+fi
+
 if [ "$FULL" = 1 ]; then
   step "trunk build and browser smoke test"
   (cd apps/web && trunk build --release)
@@ -48,5 +53,9 @@ if [ "$FULL" = 1 ]; then
   node apps/web/pages/build.mjs dist
   node scripts/smoke.mjs dist
   node apps/web/pages/smoke.mjs dist
+
+  step "Playwright e2e and accessibility (tests/e2e)"
+  [ -d tests/e2e/node_modules ] || npm ci --prefix tests/e2e
+  npm test --prefix tests/e2e -- --trace off
 fi
 printf '\nALL CHECKS PASSED\n'

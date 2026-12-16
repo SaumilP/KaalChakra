@@ -37,7 +37,12 @@ self.addEventListener("fetch", (e) => {
     caches.match(req).then((hit) => {
       const net = fetch(req)
         .then((res) => {
-          if (res.ok) caches.open(SHELL).then((c) => c.put(req, res.clone()));
+          // Clone synchronously: cloning inside the async callback fails once the page has consumed the body,
+          // which silently left the hashed js/wasm/css out of the cache and broke offline reloads.
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(SHELL).then((c) => c.put(req, copy));
+          }
           return res;
         })
         .catch(() => hit);

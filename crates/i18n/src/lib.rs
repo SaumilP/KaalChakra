@@ -467,6 +467,9 @@ pub fn ui(lang: Lang, key: &'static str) -> &'static str {
         "next" => ("આગલો", "Next"),
         "year" => ("વર્ષ", "Year"),
         "subscribe" => ("કૅલેન્ડર સબ્સ્ક્રાઇબ કરો (.ics)", "Subscribe to calendar (.ics)"),
+        "tomorrow" => ("આવતીકાલે", "Tomorrow"),
+        "days_later" => ("દિવસ પછી", "days from now"),
+        "rahu_alert" => ("રાહુકાળ શરૂ થાય છે", "Rahu kaal begins"),
         "source" => ("ઓપન સોર્સ · AGPL-3.0", "Open source · AGPL-3.0"),
         _ => return key,
     };
@@ -534,6 +537,9 @@ mod tests {
     fn ui_labels_exist_in_both_languages() {
         for key in [
             "today",
+            "tomorrow",
+            "days_later",
+            "rahu_alert",
             "tithi",
             "sunrise",
             "hindu",
