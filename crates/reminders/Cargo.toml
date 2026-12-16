@@ -1,0 +1,20 @@
+[package]
+name = "reminders"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Notification schedules, widget snapshots and iCalendar alarms from KalaChakra day data. Pure Rust, no clock, no threads, wasm-safe."
+
+[dependencies]
+calendar-data.workspace = true
+i18n.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+gen = { path = "../gen" }
+festivals.workspace = true
+astro.workspace = true

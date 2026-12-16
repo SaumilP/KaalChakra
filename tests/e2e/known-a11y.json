@@ -1,0 +1,17 @@
+{
+  "_comment": "Accessibility issues already present on main when this suite was added. Each belongs to workstream A (UI v2) and must be removed from this list when fixed. Never add entries to hide new regressions.",
+  "known": [
+    {
+      "id": "label-content-name-mismatch",
+      "selector": ".lang",
+      "owner": "ws-a",
+      "reason": "aria-label=\"language\" does not contain the visible text (EN / ગુ); use aria-label that includes it"
+    },
+    {
+      "id": "color-contrast",
+      "selector": "summary",
+      "owner": "ws-a",
+      "reason": "day-sheet 'why' summary text is below 4.5:1 in light mode"
+    }
+  ]
+}

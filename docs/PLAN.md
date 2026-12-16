@@ -37,10 +37,10 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 | F | [Regional calendar systems](workstreams/ws-f-regional-calendars.md) | 2 | C merged (shares panchang internals) | Not started |
 | G | [Public API v2, integrations and share cards](workstreams/ws-g-api-v2.md) | 1 | D (additive schema notes) | Not started |
 | H | [Build speed, size, deployment and CSP hardening](workstreams/ws-h-delivery-security.md) | 1 | none (G informs payload choices) | Not started |
-| I | [Testing, CI/CD and repository hygiene](workstreams/ws-i-quality-ci.md) | 1 | none | Not started |
+| I | [Testing, CI/CD and repository hygiene](workstreams/ws-i-quality-ci.md) | 1 | none | PR open: e2e, axe, Lighthouse, nightly, deny, MSRV, templates, release |
 | J | [Tauri v2 shell: Linux, macOS and Windows](workstreams/ws-j-desktop-tauri.md) | 2 | L (snapshot and reminders crate), A (UI stable enough to wrap) | Not started |
 | K | [Android app, Glance widgets and notifications](workstreams/ws-k-android.md) | 3 | J (app-core), L | Not started |
-| L | [Reminders and widget snapshot core crate](workstreams/ws-l-reminders-core.md) | 1 | none | Not started |
+| L | [Reminders and widget snapshot core crate](workstreams/ws-l-reminders-core.md) | 1 | none | PR open: `crates/reminders` and `docs/reminders.md` (contract published) |
 | M | [iOS app, WidgetKit and notifications](workstreams/ws-m-ios.md) | 3 | J (app-core), L | Not started |
 | N | [Launch plan, store listings and community review](workstreams/ws-n-launch-growth.md) | 1 | none (uses A/K/M screenshots later) | Not started |
 

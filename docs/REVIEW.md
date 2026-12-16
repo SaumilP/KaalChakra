@@ -31,6 +31,7 @@ Known judgement calls that may differ from your family's almanac:
   mean solar times. No bundled city is affected.
 - **Ayanamsa**: Lahiri is the default; Raman and KP are available through the library and `gen --ayanamsa`.
   Published data is Lahiri only.
+- **Reminder and widget wording** (`tomorrow`, `days_later`, `rahu_alert` strings and the notification body format, see `docs/reminders.md`): please have a native Gujarati reader check them.
 
 ## Festival catalogue (workstream D) — please verify
 
