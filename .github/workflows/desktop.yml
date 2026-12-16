@@ -76,7 +76,7 @@ jobs:
           key: tauri-cli-${{ runner.os }}-${{ env.TAURI_CLI_VERSION }}
       - name: Install tauri-cli (pinned)
         if: steps.cli.outputs.cache-hit != 'true'
-        run: cargo install tauri-cli --version "${TAURI_CLI_VERSION}" --locked
+        run: cargo install tauri-cli --version "${{ env.TAURI_CLI_VERSION }}" --locked
       - name: Build bundles (unsigned)
         working-directory: apps/desktop/src-tauri
         run: cargo tauri build --bundles ${{ matrix.bundles }} -- --locked
