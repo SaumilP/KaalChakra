@@ -67,9 +67,32 @@ pub struct Limb {
     pub ends: f64,
 }
 
+/// Why a day has no real sunrise and sunset.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PolarDay {
+    /// The Sun stays above the horizon all day (midnight sun).
+    MidnightSun,
+    /// The Sun stays below the horizon all day (polar night).
+    PolarNight,
+}
+
+impl PolarDay {
+    /// Stable id used in the data files.
+    pub fn id(self) -> &'static str {
+        match self {
+            PolarDay::MidnightSun => "midnight_sun",
+            PolarDay::PolarNight => "polar_night",
+        }
+    }
+}
+
 /// Panchang values for one civil day at one place, taken at local sunrise.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DayPanchang {
+    /// `Some` when the Sun neither rises nor sets that day. `sunrise`, `sunset` and `next_sunrise` are then
+    /// nominal (06:00 and 18:00 local mean solar time) so the limbs stay defined, and must not be shown as
+    /// real sunrise or sunset times.
+    pub polar: Option<PolarDay>,
     /// Weekday, 0 = Sunday.
     pub weekday: u8,
     /// Sunrise (JD, UT).
@@ -181,6 +204,56 @@ pub fn karana_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     })
 }
 
+/// One Vishti (Bhadra) karana: a half-tithi that is considered inauspicious for starting new work.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct VishtiWindow {
+    /// Start (JD, UT).
+    pub start: f64,
+    /// End (JD, UT).
+    pub end: f64,
+}
+
+impl VishtiWindow {
+    /// Bhadra Puchchha, the harmless tail of Bhadra in which urgent work is permitted. Modelled as the
+    /// 20th to 23rd of the 30 ghatis (65% to 75% of the window), calibrated against published Holika
+    /// Dahan dates 2017-2026; see `docs/REVIEW.md`.
+    pub fn puchchha(&self) -> (f64, f64) {
+        let len = self.end - self.start;
+        (self.start + 0.65 * len, self.start + 0.75 * len)
+    }
+
+    /// True if `t` is inside Bhadra but not in its Puchchha.
+    pub fn blocks(&self, t: f64) -> bool {
+        let (a, b) = self.puchchha();
+        t >= self.start && t < self.end && !(t >= a && t < b)
+    }
+}
+
+/// Every Vishti karana overlapping `[from, to]` (JD, UT), in order.
+pub fn vishti_windows<E: Ephemeris>(
+    eph: &E,
+    from: f64,
+    to: f64,
+) -> Result<Vec<VishtiWindow>, Error> {
+    let mut out = Vec::new();
+    // Start a day early so the karana running at `from` has a known start.
+    let mut start = from - 1.0;
+    let mut cur = karana_at(eph, start)?;
+    // `cur` began before `start`; move to its end so every window we see has an exact start.
+    start = cur.ends;
+    while start <= to {
+        cur = karana_at(eph, start + 1e-5)?;
+        if karana_kind(cur.index) == 6 && cur.ends >= from {
+            out.push(VishtiWindow {
+                start,
+                end: cur.ends,
+            });
+        }
+        start = cur.ends;
+    }
+    Ok(out)
+}
+
 /// Compute the Panchang for the civil date `year-month-day` at `loc` (using `loc.utc_offset_hours`).
 pub fn day_panchang<E: Ephemeris>(
     eph: &E,
@@ -191,9 +264,36 @@ pub fn day_panchang<E: Ephemeris>(
 ) -> Result<DayPanchang, Error> {
     let tz = loc.utc_offset_hours / 24.0;
     let local_midnight = julian_day(year, month, day as f64) - tz;
-    let sunrise = eph.sunrise(local_midnight, loc)?;
-    let sunset = eph.sunset(sunrise, loc)?;
-    let next_sunrise = eph.sunrise(sunrise + 0.5, loc)?;
+    // Nominal times from local mean solar time, used only where the Sun does not rise or set.
+    let solar_noon = julian_day(year, month, day as f64 + 0.5) - loc.longitude / 360.0;
+    let (sunrise, sunset, next_sunrise, polar) = match (|| {
+        let sunrise = eph.sunrise(local_midnight, loc)?;
+        let sunset = eph.sunset(sunrise, loc)?;
+        let next_sunrise = eph.sunrise(sunrise + 0.5, loc)?;
+        Ok::<_, Error>((sunrise, sunset, next_sunrise))
+    })() {
+        Ok((a, b, c)) => (a, b, c, None),
+        Err(Error::NoRiseSet) => {
+            // Circumpolar: the Sun is up all day in local summer, down all day in local winter.
+            let summer = if loc.latitude >= 0.0 {
+                (4..=9).contains(&month)
+            } else {
+                !(4..=9).contains(&month)
+            };
+            let kind = if summer {
+                PolarDay::MidnightSun
+            } else {
+                PolarDay::PolarNight
+            };
+            (
+                solar_noon - 0.25,
+                solar_noon + 0.25,
+                solar_noon + 0.75,
+                Some(kind),
+            )
+        }
+        Err(e) => return Err(e),
+    };
     let sun_moon_at_sunrise = eph.sun_moon(sunrise)?;
     let moonrise = eph
         .moonrise(local_midnight, loc)
@@ -201,6 +301,7 @@ pub fn day_panchang<E: Ephemeris>(
         .filter(|&t| t < local_midnight + 1.0);
     let moonset = moonrise.and_then(|r| eph.moonset(r, loc).ok());
     Ok(DayPanchang {
+        polar,
         weekday: weekday(local_midnight + 0.5),
         sunrise,
         sunset,
@@ -240,6 +341,25 @@ mod tests {
         assert_eq!(karana_kind(8), 6); // Vishti
         assert_eq!(karana_kind(9), 0); // Bava again
         assert_eq!(karana_kind(60), 9); // Naga
+    }
+
+    #[test]
+    fn vishti_windows_are_half_tithis() {
+        let eph = astro::SwissBackend::new().unwrap();
+        let from = julian_day(2026, 3, 1.0);
+        let w = vishti_windows(&eph, from, from + 30.0).unwrap();
+        // Vishti recurs eight times in a lunar month, each about half a tithi (about 11 to 13 hours) long.
+        assert!((7..=9).contains(&w.len()), "{} windows", w.len());
+        for x in &w {
+            let hours = (x.end - x.start) * 24.0;
+            assert!((9.0..15.0).contains(&hours), "{hours} h");
+            let mid = 0.5 * (x.start + x.end);
+            assert!(
+                x.blocks(x.start + 1e-3)
+                    && !x.blocks(x.end + 1e-3)
+                    && x.blocks(mid - 0.2 * (x.end - x.start))
+            );
+        }
     }
 
     #[test]
