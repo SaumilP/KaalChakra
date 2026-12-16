@@ -1,26 +1,81 @@
 #!/usr/bin/env bash
-# Vercel build: compile the Leptos web app with trunk, then generate the static data API (JSON + .ics)
-# into the same output directory. Vercel has no Rust toolchain, so install one first.
+# Vercel build: compile the Leptos web app with trunk, generate the static data API (JSON + .ics), then make the
+# HTML CSP-clean. Vercel has no Rust toolchain, so install a pinned one first.
+#
+# Caching (see docs/deploy.md): Vercel restores node_modules between builds of a project, so toolchain, cargo
+# registry, target/ and the generated data live in node_modules/.cache/kalachakra. The data is keyed by a hash of
+# everything that can change it, so a web-only change skips the long generation step.
+# Set KC_NO_CACHE=1 to force a cold build. Local runs can use KC_CACHE_DIR=/some/dir.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+ROOT="$PWD"
+T0=$(date +%s)
+lap() { printf '[build] %-28s %4ss (total %ss)\n' "$1" "$(( $(date +%s) - ${LAP:-$T0} ))" "$(( $(date +%s) - T0 ))"; LAP=$(date +%s); }
 
-if ! command -v cargo >/dev/null 2>&1; then
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
-fi
-export PATH="$HOME/.cargo/bin:$PATH"
-rustup target add wasm32-unknown-unknown
-
+# Pinned tool versions. Bump deliberately and update the checksum (docs/deploy.md explains how).
+RUST_VERSION="${RUST_VERSION:-1.97.0}"
+RUSTUP_VERSION="1.28.2"
+RUSTUP_SHA256="20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c"   # rustup-init, x86_64-unknown-linux-gnu
 TRUNK_VERSION="${TRUNK_VERSION:-0.22.2}"
-if ! command -v trunk >/dev/null 2>&1; then
-  mkdir -p "$HOME/.local/bin"
-  curl -sSfL "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-musl.tar.gz" \
-    | tar -xz -C "$HOME/.local/bin"
-  export PATH="$HOME/.local/bin:$PATH"
+TRUNK_SHA256="4a90216d93c553f3d8b7401fce0dee588e0fb1eb1c6a379ebac81fabe820f25b"     # trunk-x86_64-unknown-linux-musl.tar.gz
+
+CACHE="${KC_CACHE_DIR:-$ROOT/node_modules/.cache/kalachakra}"
+[ "${KC_NO_CACHE:-0}" = 1 ] && rm -rf "$CACHE"
+mkdir -p "$CACHE"
+export CARGO_HOME="$CACHE/cargo" RUSTUP_HOME="$CACHE/rustup" CARGO_TARGET_DIR="$CACHE/target"
+export CARGO_INCREMENTAL=0 CARGO_NET_RETRY=5 CARGO_TERM_COLOR=never
+export PATH="$CARGO_HOME/bin:$CACHE/bin:$PATH"
+
+verify() { echo "$2  $1" | sha256sum -c --quiet - || { echo "checksum mismatch for $1" >&2; exit 1; }; }
+
+if ! command -v rustc >/dev/null 2>&1 || ! rustc --version | grep -q " ${RUST_VERSION} "; then
+  curl --proto '=https' --tlsv1.2 -sSfLo "$CACHE/rustup-init" "https://static.rust-lang.org/rustup/archive/${RUSTUP_VERSION}/x86_64-unknown-linux-gnu/rustup-init"
+  verify "$CACHE/rustup-init" "$RUSTUP_SHA256"
+  chmod +x "$CACHE/rustup-init"
+  "$CACHE/rustup-init" -y --no-modify-path --profile minimal --default-toolchain "$RUST_VERSION" -t wasm32-unknown-unknown
+else
+  rustup target add wasm32-unknown-unknown --toolchain "$RUST_VERSION" >/dev/null 2>&1 || true
 fi
 
+if ! command -v trunk >/dev/null 2>&1 || ! trunk --version | grep -q " ${TRUNK_VERSION}$"; then
+  mkdir -p "$CACHE/bin" "$CACHE/dl"
+  curl --proto '=https' --tlsv1.2 -sSfLo "$CACHE/dl/trunk.tgz" \
+    "https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/trunk-x86_64-unknown-linux-musl.tar.gz"
+  verify "$CACHE/dl/trunk.tgz" "$TRUNK_SHA256"
+  tar -xz -C "$CACHE/bin" -f "$CACHE/dl/trunk.tgz"
+fi
+# trunk downloads wasm-bindgen (matched to Cargo.lock) and wasm-opt into its own cache; keep that in the build cache too.
+export XDG_CACHE_HOME="$CACHE/xdg"
+lap "toolchain"
+
+# Web app. cargo's own fingerprinting makes this incremental when target/ was restored.
 rm -rf dist
-(cd apps/web && trunk build --release)
-cargo run --release -p gen -- --out dist
+(cd apps/web && trunk build --release --locked)
+lap "trunk build"
+
+# Generated data, keyed by everything that can change it.
+KEY=$(
+  { git ls-files -z crates/astro crates/panchang crates/festivals crates/calendar-data crates/i18n crates/gen data Cargo.lock \
+      2>/dev/null || find crates data Cargo.lock -type f -print0; } \
+  | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-24
+)
+DATA="$CACHE/data-$KEY"
+if [ -f "$DATA/.complete" ]; then
+  echo "[build] data cache hit ($KEY)"
+else
+  echo "[build] data cache miss ($KEY): generating"
+  rm -rf "$CACHE"/data-* "$CACHE/data-tmp"
+  cargo run --release --locked -p gen -- --out "$CACHE/data-tmp"
+  touch "$CACHE/data-tmp/.complete"
+  mv "$CACHE/data-tmp" "$DATA"
+fi
+cp -a "$DATA/." dist/ && rm -f dist/.complete
+lap "data"
+
 command -v node >/dev/null || { echo "node is required to build the info pages" >&2; exit 1; }
 node apps/web/pages/build.mjs dist   # info pages, sitemap.xml, robots.txt (set SITE_URL for the production origin)
-echo "built $(du -sh dist | cut -f1) into dist/"
+python3 scripts/postbuild-csp.py dist
+# Build artefacts only; never ship build bookkeeping.
+rm -f dist/.trunk-lock
+lap "postbuild"
+echo "built $(du -sh dist | cut -f1) into dist/ in $(( $(date +%s) - T0 ))s"

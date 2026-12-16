@@ -28,7 +28,7 @@ need = {"Content-Security-Policy", "Strict-Transport-Security", "X-Content-Type-
 missing = need - keys
 if missing: sys.exit(f"vercel.json is missing headers: {sorted(missing)}")
 csp = next(h["value"] for r in v["headers"] for h in r["headers"] if h["key"] == "Content-Security-Policy")
-for bad in ("http:", "https:", "*", "unsafe-eval"):
+for bad in ("http:", "https:", "*", "unsafe-eval", "unsafe-inline"):
     if bad in csp.replace("'wasm-unsafe-eval'", ""): sys.exit(f"CSP must not contain {bad!r}")
 print("ok")
 PY
@@ -54,6 +54,7 @@ if [ "$FULL" = 1 ]; then
   (cd apps/web && trunk build --release)
   cargo run -q --release -p gen -- --out dist --from 2026 --to 2026 --cities ahmedabad,london
   node apps/web/pages/build.mjs dist
+  python3 scripts/postbuild-csp.py dist   # same step as the Vercel build: no inline scripts may remain
   node scripts/smoke.mjs dist
   node apps/web/pages/smoke.mjs dist
 
