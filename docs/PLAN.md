@@ -17,7 +17,10 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 - **Single gate:** `scripts/check.sh` (fmt, clippy `-D warnings`, tests, wasm check, header validation, secret scan, generator smoke;
   `--full` adds trunk build and a headless-browser smoke test). CI runs the same script.
 - **Guardrails:** `CLAUDE.md` (no merging, no weakened tests or CSP, no secrets, date-accuracy rules, privacy rules, file ownership).
-- **Agents:** `.claude/agents/` has `panchang-verifier`, `ui-reviewer`, `security-reviewer`, `pr-gatekeeper`.
+- **Agents:** `.claude/agents/`. Loop gates: `panchang-verifier`, `ui-reviewer`, `security-reviewer`, `pr-gatekeeper`.
+  Roles for building and evolving the product (optional in the loop): `senior-developer` (implement and refactor), `unit-tester` (tests and
+  coverage), `senior-architect` (ADRs, schema and API design, conflict resolution), `researcher` (competitors, conventions, platform rules,
+  product evaluation with cited sources).
 - **Skills:** `workstream-loop`, `verify-panchang-dates`, `add-festival-rule`, `add-city`, `ui-change`, `open-pr`, `vercel-deploy`.
 - **Stop conditions:** five consecutive failures of the same check, an ambiguous goal, a guardrail conflict, a new paid service or third-party
   origin, or work in another workstream's paths. The thread then reports with evidence instead of pushing on.
