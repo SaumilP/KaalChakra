@@ -87,6 +87,9 @@ pub fn YearView() -> impl IntoView {
                                     </a>
                                     <span class="count">{i18n::number(l, total as i64)}</span>
                                 </h3>
+                                <div class="ym-grid ym-head" aria-hidden="true">
+                                    {(0..7u8).map(|w| view! { <span>{i18n::weekday_short(l, w)}</span> }).collect_view()}
+                                </div>
                                 <div class="ym-grid">
                                     {(0..lead).map(|_| view! { <span class="yd blank"></span> }).collect_view()}
                                     {cells}

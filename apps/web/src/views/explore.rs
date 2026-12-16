@@ -8,14 +8,14 @@ use leptos::prelude::*;
 pub fn ExploreView() -> impl IntoView {
     let s = expect_context::<AppState>();
     let tiles: [(&'static str, &'static str, &'static str, &'static str); 8] = [
-        ("#/week", "◧", "week_view", "ex_week_d"),
-        ("#/year", "❖", "year_view", "ex_year_d"),
-        ("#/choghadiya", "◔", "view_chogh", "ex_cho_d"),
-        ("#/moon", "☾", "view_moon", "ex_moon_d"),
-        ("#/nakshatra", "✧", "nakshatra", "ex_nak_d"),
-        ("/learn", "✎", "view_learn", "ex_learn_d"),
-        ("#/search", "⌕", "view_search", "ex_search_d"),
-        ("#/settings", "⚙", "view_settings", "ex_set_d"),
+        ("#/week", "week", "week_view", "ex_week_d"),
+        ("#/year", "year", "year_view", "ex_year_d"),
+        ("#/choghadiya", "chogh", "view_chogh", "ex_cho_d"),
+        ("#/moon", "moon", "view_moon", "ex_moon_d"),
+        ("#/nakshatra", "nakshatra", "nakshatra", "ex_nak_d"),
+        ("/learn", "learn", "view_learn", "ex_learn_d"),
+        ("#/search", "search", "view_search", "ex_search_d"),
+        ("#/settings", "settings", "view_settings", "ex_set_d"),
     ];
     let _ = View::Explore;
     view! {
@@ -29,7 +29,7 @@ pub fn ExploreView() -> impl IntoView {
                         view! {
                             <li>
                                 <a class="tile" href=href>
-                                    <span class="tile-ico" aria-hidden="true">{icon}</span>
+                                    <span class="tile-ico" aria-hidden="true">{crate::components::intro::icon(icon)}</span>
                                     <span class="tile-t">{move || t(s.lang.get(), title)}</span>
                                     <span class="tile-d muted">{move || t(s.lang.get(), desc)}</span>
                                 </a>

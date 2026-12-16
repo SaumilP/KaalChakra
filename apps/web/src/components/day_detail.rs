@@ -6,7 +6,7 @@ use crate::state::AppState;
 use crate::util::*;
 use calendar_data::muhurat::{self, Window};
 use calendar_data::DayRecord;
-use i18n::{ui, Lang};
+use i18n::Lang;
 use leptos::prelude::*;
 
 fn range_text(l: Lang, w: Window) -> String {
@@ -75,14 +75,6 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
         d.sunset as f64 / 1440.0,
         d.next_sunrise as f64 / 1440.0,
     );
-    let slot = move |(k, w): (muhurat::Choghadiya, Window)| {
-        view! {
-            <li class=if k.is_auspicious() { "win good" } else { "win" }>
-                <span>{i18n::choghadiya(l, k as u8)}</span>
-                <span class="time">{range_text(l, w)}</span>
-            </li>
-        }
-    };
     let day_slots = muhurat::day_choghadiya(d.weekday, rise, set);
     let night_slots = muhurat::night_choghadiya(d.weekday, set, next_rise);
     let fests = visible(&d, &cat, f);
@@ -147,14 +139,8 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                     {win_row("brahma", muhurat::brahma_muhurta(rise), l, true)}
                 </ul>
             </section>
-            <section class="card">
-                <h4>{ui(l, "choghadiya_day")}</h4>
-                <ul class="plain cho">{day_slots.into_iter().map(slot).collect_view()}</ul>
-            </section>
-            <section class="card">
-                <h4>{ui(l, "choghadiya_night")}</h4>
-                <ul class="plain cho">{night_slots.into_iter().map(slot).collect_view()}</ul>
-            </section>
+            {super::cho_card::cho_card(l, day_slots, false)}
+            {super::cho_card::cho_card(l, night_slots, true)}
         </div>
     }
 }

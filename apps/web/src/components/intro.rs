@@ -13,15 +13,16 @@ use std::f64::consts::PI;
 
 /// "Label · Other-language label": a bilingual heading in the reader's language plus Gujarati (or English in Gujarati mode).
 pub fn bi(l: Lang, key: &'static str) -> String {
-    let other = if l == Lang::Gu { Lang::En } else { Lang::Gu };
+    let other = other(l);
     format!("{} · {}", t(l, key), t(other, key))
 }
 
-fn other(l: Lang) -> Lang {
-    if l == Lang::Gu {
-        Lang::En
-    } else {
+/// The second language shown beside the reader's: English for Gujarati and for every language except English, which gets Gujarati.
+pub fn other(l: Lang) -> Lang {
+    if l == Lang::En {
         Lang::Gu
+    } else {
+        Lang::En
     }
 }
 
@@ -36,6 +37,11 @@ pub fn icon(kind: &'static str) -> impl IntoView {
         "chogh" => "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z",
         "fest" => "M12 4c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8zM8 20h8",
         "moon" => "M17 15A7 7 0 0 1 9 5a8 8 0 1 0 8 10z",
+        "sun" => "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8",
+        "week" => "M4 5h16v15H4zM4 9h16M9 9v11M15 9v11M8 3v4M16 3v4",
+        "year" => "M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01",
+        "search" => "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21",
+        "settings" => "M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6",
         "learn" => "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v13",
         _ => "M12 4v16M4 12h16",
     };
@@ -293,23 +299,50 @@ pub fn moon_card(s: AppState, d: &DayRecord) -> impl IntoView {
     }
 }
 
-/// A little motif for a festival: diya, kite, moon or flower. Original drawings.
+/// A little motif for a festival, chosen from its id so people can recognise it at a glance. Original drawings.
 pub fn motif(id: &str) -> &'static str {
-    if id.contains("sankranti") || id.contains("uttarayan") {
+    let has = |parts: &[&str]| parts.iter().any(|p| id.contains(p));
+    if has(&["sankranti", "uttarayan"]) {
         "kite"
-    } else if id.contains("diwali")
-        || id.contains("dhanteras")
-        || id.contains("chaudas")
-        || id.contains("labh")
-        || id.contains("bestu")
-    {
+    } else if has(&["shivratri", "shivaratri"]) {
+        "trishul"
+    } else if has(&["ganesh", "vinayaki", "sankashti"]) {
+        "modak"
+    } else if has(&[
+        "republic",
+        "independence",
+        "gujarat_day",
+        "gandhi",
+        "sardar",
+        "ambedkar",
+    ]) {
+        "flag"
+    } else if has(&["holika"]) {
+        "fire"
+    } else if has(&["dhuleti"]) {
+        "colours"
+    } else if has(&["raksha_bandhan", "bhai_bij"]) {
+        "rakhi"
+    } else if has(&["navratri", "durgashtami", "dussehra", "garba"]) {
+        "dandiya"
+    } else if has(&["janmashtami", "radhashtami"]) {
+        "flute"
+    } else if has(&["ram_navami", "sita_navami"]) {
+        "bow"
+    } else if has(&["hanuman"]) {
+        "gada"
+    } else if has(&["christmas"]) {
+        "tree"
+    } else if has(&[
+        "diwali",
+        "dhanteras",
+        "chaudas",
+        "labh",
+        "bestu",
+        "new_year",
+    ]) {
         "diya"
-    } else if id.contains("purnima")
-        || id.contains("amavasya")
-        || id.contains("ekadashi")
-        || id.contains("pradosh")
-        || id.contains("chaturthi")
-    {
+    } else if has(&["purnima", "amavasya", "ekadashi", "pradosh", "poonam"]) {
         "moon"
     } else {
         "flower"
@@ -336,6 +369,64 @@ pub fn thumb(kind: &'static str) -> impl IntoView {
                 <path class="t-a" d="M17 15A7 7 0 0 1 9 5a8 8 0 1 0 8 10z"/>
             </g>
             <circle class="t-f" cx="35" cy="12" r="2.2"/>
+        }
+        .into_any(),
+        "trishul" => view! {
+            <g class="t-s"><path d="M24 12v31M15 14v8a9 9 0 0 0 18 0v-8"/><path d="M15 14l-2.5-4M33 14l2.5-4M24 12l0-5"/></g>
+            <circle class="t-f" cx="24" cy="6" r="2"/>
+        }
+        .into_any(),
+        "modak" => view! {
+            <path class="t-a" d="M24 7c-2 6-14 8-14 20 0 8 6 13 14 13s14-5 14-13C38 15 26 13 24 7z"/>
+            <path class="t-b" d="M14 28c4 3 16 3 20 0M17 34c3 2 11 2 14 0"/>
+            <circle class="t-f" cx="24" cy="8" r="2.4"/>
+        }
+        .into_any(),
+        "flag" => view! {
+            <path class="t-s" d="M11 8v34"/>
+            <rect x="13" y="9" width="24" height="6" fill="#F59E2D"/><rect x="13" y="15" width="24" height="6" fill="#FFFFFF" stroke="#E5D9C6" stroke-width=".6"/><rect x="13" y="21" width="24" height="6" fill="#1E8B3E"/>
+            <circle cx="25" cy="18" r="2.2" fill="none" stroke="#2B3753" stroke-width="1"/>
+        }
+        .into_any(),
+        "fire" => view! {
+            <path class="t-a" d="M24 5c3 8 11 11 11 22a11 11 0 0 1-22 0c0-6 3-9 6-12 0 4 2 5 3 5 0-5-1-9 2-15z"/>
+            <path class="t-f" d="M24 22c2 4 5 6 5 10a5 5 0 0 1-10 0c0-3 3-5 5-10z"/>
+        }
+        .into_any(),
+        "colours" => view! {
+            <circle cx="17" cy="19" r="9" fill="#E0457B"/><circle cx="31" cy="19" r="9" fill="#F2B134"/><circle cx="24" cy="31" r="9" fill="#35A7C9"/>
+            <circle cx="24" cy="23" r="5" fill="#fff" fill-opacity=".55"/>
+        }
+        .into_any(),
+        "rakhi" => view! {
+            <circle class="t-s" cx="24" cy="26" r="13" stroke-dasharray="3 3"/>
+            <g transform="translate(24 12)">{(0..6).map(|i| view! { <ellipse class="t-a" rx="2.6" ry="5" cy="-4" transform=format!("rotate({})", i * 60)/> }).collect_view()}<circle class="t-f" r="3"/></g>
+        }
+        .into_any(),
+        "dandiya" => view! {
+            <g class="t-s"><path d="M12 38L34 10M36 38L14 10"/></g>
+            <circle class="t-f" cx="34" cy="10" r="3"/><circle class="t-f" cx="14" cy="10" r="3"/>
+            <path class="t-b" d="M19 29l4-3M29 29l-4-3"/>
+        }
+        .into_any(),
+        "flute" => view! {
+            <g transform="rotate(-35 24 24)"><rect class="t-a" x="5" y="20" width="38" height="8" rx="4"/><circle class="t-b" cx="16" cy="24" r="1.4"/><circle class="t-b" cx="23" cy="24" r="1.4"/><circle class="t-b" cx="30" cy="24" r="1.4"/></g>
+            <circle class="t-f" cx="37" cy="12" r="3"/>
+        }
+        .into_any(),
+        "bow" => view! {
+            <path class="t-s" d="M14 8c14 4 14 28 0 32M14 8v32"/>
+            <path class="t-s" d="M14 24h26M34 20l6 4-6 4"/>
+        }
+        .into_any(),
+        "gada" => view! {
+            <path class="t-s" d="M14 40l14-14"/>
+            <circle class="t-a" cx="32" cy="16" r="10"/><circle class="t-f" cx="32" cy="16" r="3"/>
+        }
+        .into_any(),
+        "tree" => view! {
+            <path d="M24 5l11 14H29l9 12H10l9-12h-6z" fill="#2F7D4F"/><rect x="21" y="31" width="6" height="8" fill="#8A5A2B"/>
+            <path class="t-f" d="M24 3l1.4 3 3.2.4-2.3 2.2.6 3.2-2.9-1.6-2.9 1.6.6-3.2-2.3-2.2 3.2-.4z"/>
         }
         .into_any(),
         _ => view! {
