@@ -1,14 +1,14 @@
 {
   "site": "https://kaal-chakra-kappa.vercel.app",
-  "name": "KalaChakra",
+  "name": "KaalChakra",
   "pages": [
-    { "slug": "about", "title": "About KalaChakra", "description": "KalaChakra is a free, open-source Gujarati Panchang calendar: tithi, nakshatra, choghadiya, festivals and vrat, computed from astronomy.", "footer": "About" },
+    { "slug": "about", "title": "About KaalChakra", "description": "KaalChakra is a free, open-source Gujarati Panchang calendar: tithi, nakshatra, choghadiya, festivals and vrat, computed from astronomy.", "footer": "About" },
     { "slug": "help", "title": "Help and FAQ", "description": "How to read tithi, paksha, nakshatra, yoga, karana, choghadiya and Rahu kaal, how Amanta and Vikram Samvat work, and how to use the calendar feeds and API.", "footer": "Help" },
-    { "slug": "privacy", "title": "Privacy policy", "description": "KalaChakra has no accounts, no analytics and no ads. It stores only your language and city choice on your own device.", "footer": "Privacy" },
-    { "slug": "cookies", "title": "Cookies and local storage", "description": "KalaChakra sets no cookies. This page lists exactly what the app saves in your browser and how to clear it.", "footer": "Cookies" },
-    { "slug": "terms", "title": "Terms and disclaimer", "description": "KalaChakra is provided as is, without warranty. Dates are computed and should be confirmed with your family priest or almanac for religious use.", "footer": "Terms" },
-    { "slug": "accessibility", "title": "Accessibility statement", "description": "What KalaChakra does for accessibility, known gaps, and how to report a problem.", "footer": "Accessibility" },
-    { "slug": "licences", "title": "Licences and credits", "description": "KalaChakra is AGPL-3.0-or-later open source. Credits for the Swiss Ephemeris, fonts and data sources.", "footer": "Licences" },
+    { "slug": "privacy", "title": "Privacy policy", "description": "KaalChakra has no accounts, no analytics and no ads. It stores only your language and city choice on your own device.", "footer": "Privacy" },
+    { "slug": "cookies", "title": "Cookies and local storage", "description": "KaalChakra sets no cookies. This page lists exactly what the app saves in your browser and how to clear it.", "footer": "Cookies" },
+    { "slug": "terms", "title": "Terms and disclaimer", "description": "KaalChakra is provided as is, without warranty. Dates are computed and should be confirmed with your family priest or almanac for religious use.", "footer": "Terms" },
+    { "slug": "accessibility", "title": "Accessibility statement", "description": "What KaalChakra does for accessibility, known gaps, and how to report a problem.", "footer": "Accessibility" },
+    { "slug": "licences", "title": "Licences and credits", "description": "KaalChakra is AGPL-3.0-or-later open source. Credits for the Swiss Ephemeris, fonts and data sources.", "footer": "Licences" },
     { "slug": "contact", "title": "Contact and reporting a wrong date", "description": "Report a wrong date, a bug or an idea on GitHub. There is no email form and no data is collected.", "footer": "Contact" }
   ]
 }

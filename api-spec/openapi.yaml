@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: KalaChakra static API
+  title: KaalChakra static API
   version: "1.1.0"
   summary: Gujarati Panchang data as static JSON, iCalendar feeds and share cards.
   description: |
@@ -14,7 +14,7 @@ info:
     identifier: AGPL-3.0-or-later
 servers:
   - url: "{origin}"
-    description: The KalaChakra deployment (replace with the production domain).
+    description: The KaalChakra deployment (replace with the production domain).
     variables:
       origin:
         default: https://kalachakra-tdh-projects.vercel.app

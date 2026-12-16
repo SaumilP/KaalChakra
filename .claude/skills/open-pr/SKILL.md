@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: Raise a KalaChakra pull request correctly (body template, assignee, subscription). Use after pr-gatekeeper says READY.
+description: Raise a KaalChakra pull request correctly (body template, assignee, subscription). Use after pr-gatekeeper says READY.
 ---
 0. Before committing run `git status` and `git diff --cached --stat`; stage explicit paths, never `git add -A`; confirm no `.env*` or `.vercel/` files are staged.
 1. Push with `git -c push.negotiate=true push -u origin <branch>`.

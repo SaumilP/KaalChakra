@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-description = "KalaChakra web app (Leptos, client-side rendered, built with trunk)."
+description = "KaalChakra web app (Leptos, client-side rendered, built with trunk)."
 
 [dependencies]
 leptos = { version = "0.8", features = ["csr"] }

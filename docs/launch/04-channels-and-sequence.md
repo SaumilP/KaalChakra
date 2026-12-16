@@ -44,9 +44,9 @@ Admin ask:
 
 Press note (outline): who built it and why; what it does; what is free and promised (no ads, no tracking); how dates are checked and how to report a wrong one; link; contact. Include one honest line: "Dates are computed and still being verified."
 
-Show HN title: "Show HN: KalaChakra, an open-source Gujarati Panchang in Rust (Swiss Ephemeris, Leptos, Tauri)".
+Show HN title: "Show HN: KaalChakra, an open-source Gujarati Panchang in Rust (Swiss Ephemeris, Leptos, Tauri)".
 
-## Calendar of launch moments (verify each date from KalaChakra's own output for the launch year before using)
+## Calendar of launch moments (verify each date from KaalChakra's own output for the launch year before using)
 | Moment | Why it matters | Use |
 |---|---|---|
 | Uttarayan / Makar Sankranti (mid-January) | high family-sharing moment; short, fun | quick share graphic, if v1 is ready |

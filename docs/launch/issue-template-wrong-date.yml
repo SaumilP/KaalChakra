@@ -22,7 +22,7 @@ body:
   - type: textarea
     id: shown
     attributes:
-      label: What KalaChakra shows
+      label: What KaalChakra shows
     validations: { required: true }
   - type: textarea
     id: expected

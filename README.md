@@ -1,4 +1,4 @@
-# KalaChakra (કાળચક્ર)
+# KaalChakra (કાળચક્ર)
 
 A free, open-source, Gujarati-first Panchang calendar written in Rust: daily tithi, nakshatra, yoga, karana,
 sunrise/sunset, choghadiya, vrat and festivals (Hindu, Gujarati and Jain) for Vikram Samvat years covering
@@ -42,7 +42,7 @@ with `scripts/vercel-build.sh` (see `vercel.json`).
 ## Licence and content
 
 AGPL-3.0-or-later (so Swiss Ephemeris can be used). Dates are computed astronomically; no almanac text or
-branding from other products is copied. KalaChakra is an independent project.
+branding from other products is copied. KaalChakra is an independent project.
 
 ## Oracle data
 

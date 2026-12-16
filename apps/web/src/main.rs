@@ -1,4 +1,4 @@
-//! KalaChakra web app: a Gujarati-first Panchang calendar. Client-side rendered with Leptos; all
+//! KaalChakra web app: a Gujarati-first Panchang calendar. Client-side rendered with Leptos; all
 //! data comes from the static JSON API (`/api/v1/...`) written by the `gen` crate.
 
 mod components;

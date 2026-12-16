@@ -1,4 +1,4 @@
-//! KalaChakra data generator.
+//! KaalChakra data generator.
 //!
 //! ```text
 //! cargo run --release -p gen -- --out dist --from 2016 --to 2036 [--cities ahmedabad,vadodara] [--ayanamsa lahiri|raman|kp]

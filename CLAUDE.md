@@ -1,4 +1,4 @@
-# KalaChakra (કાળચક્ર): working agreement for every session
+# KaalChakra (કાળચક્ર): working agreement for every session
 
 Free, open-source, Gujarati-first Panchang calendar in Rust. Non-commercial, no ads, no tracking. Accuracy of dates is
 the product: a wrong tithi is a worse bug than a missing feature.

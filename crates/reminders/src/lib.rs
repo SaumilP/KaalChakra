@@ -1,4 +1,4 @@
-//! Reminders and widget snapshots for KalaChakra.
+//! Reminders and widget snapshots for KaalChakra.
 //!
 //! Pure functions from [`Preferences`] plus generated day data (`calendar_data::YearData`) to
 //! * a bounded, sorted list of local notifications ([`schedule`]), and

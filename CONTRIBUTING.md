@@ -1,4 +1,4 @@
-# Contributing to KalaChakra
+# Contributing to KaalChakra
 
 Thank you for helping. Accuracy of dates is the product, so please read `CLAUDE.md` (the working agreement, also useful for
 humans) and `docs/PLAN.md`.

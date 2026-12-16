@@ -1,4 +1,4 @@
-//! Shared data schema for KalaChakra: what the generator writes and the web app, widgets and API
+//! Shared data schema for KaalChakra: what the generator writes and the web app, widgets and API
 //! consumers read. Times are whole minutes since local midnight of the record's date (they can exceed
 //! 1440 for events after midnight). The crate has no astronomy dependencies.
 

@@ -26,7 +26,7 @@ const updated = readFileSync(join(here, "content", "UPDATED"), "utf8").trim();
 function layout({ slug, title, description, body, noindex = false }) {
   const path = slug ? `/${slug}` : "";
   const url = `${site}${path}`;
-  const fullTitle = `${title} · KalaChakra`;
+  const fullTitle = `${title} · KaalChakra`;
   const footerLinks = cfg.pages.map((p) => `<a href="/${p.slug}">${esc(p.footer)}</a>`).join("\n        ");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -38,7 +38,7 @@ function layout({ slug, title, description, body, noindex = false }) {
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
   <meta name="theme-color" content="#2E1A6B">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="KalaChakra">
+  <meta property="og:site_name" content="KaalChakra">
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
@@ -55,7 +55,7 @@ function layout({ slug, title, description, body, noindex = false }) {
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="brand" href="/"><img src="/icons/icon.svg" width="36" height="36" alt=""><span><strong>KalaChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
+    <a class="brand" href="/"><img src="/icons/icon.svg" width="36" height="36" alt=""><span><strong>KaalChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
     <nav aria-label="Primary"><a href="/">Open calendar</a><a href="/help">Help</a><a href="/about">About</a></nav>
   </header>
   <main id="main" class="page">
@@ -66,7 +66,7 @@ ${body}
         ${footerLinks}
         <a href="${REPO}" rel="noopener">Source code</a>
     </nav>
-    <p>KalaChakra is free, open-source (AGPL-3.0-or-later) and non-commercial. No ads, no tracking.</p>
+    <p>KaalChakra is free, open-source (AGPL-3.0-or-later) and non-commercial. No ads, no tracking.</p>
   </footer>
 </body>
 </html>
@@ -79,7 +79,7 @@ for (const p of cfg.pages) {
   const body = `    <h1>${esc(p.title)}</h1>\n    <p class="meta">Last updated ${updated}</p>\n${read(p.slug)}`;
   write(`${p.slug}/index.html`, layout({ ...p, body }));
 }
-write("404.html", layout({ slug: "", title: "Page not found", description: "This page does not exist on KalaChakra. Use the links below to find the calendar, help and about pages.", noindex: true,
+write("404.html", layout({ slug: "", title: "Page not found", description: "This page does not exist on KaalChakra. Use the links below to find the calendar, help and about pages.", noindex: true,
   body: `    <h1>Page not found</h1>\n    <p>That address does not exist. Try the <a href="/">calendar</a>, the <a href="/help">help page</a> or the links below.</p>` }));
 
 const urls = ["", ...cfg.pages.map((p) => `/${p.slug}`)];
