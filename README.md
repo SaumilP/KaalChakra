@@ -30,7 +30,7 @@ cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && carg
 
 ```sh
 rustup target add wasm32-unknown-unknown && cargo install trunk
-cargo run --release -p gen -- --out dist --from 2025 --to 2027 --cities ahmedabad   # data
+cargo run --release -p gen -- --out dist --from 2025 --to 2027 --cities ahmedabad   # data (all 60 cities x 21 years takes ~7 min)
 (cd apps/web && trunk serve --port 8080)                                           # app, proxies nothing
 ```
 

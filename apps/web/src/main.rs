@@ -73,14 +73,46 @@ fn save_pref(key: &str, value: &str) {
     }
 }
 
-/// Today's date in Indian Standard Time as `(year, month, day)`.
-fn today_ist() -> (i32, u32, u32) {
-    let d = js_sys::Date::new(&(js_sys::Date::now() + 19_800_000.0).into());
+/// Today's date in the given IANA time zone as `(year, month, day)`.
+fn today_in(tz: &str) -> (i32, u32, u32) {
+    let opts = js_sys::Object::new();
+    let _ = js_sys::Reflect::set(&opts, &"timeZone".into(), &tz.into());
+    // The `en-CA` locale formats dates as `YYYY-MM-DD`.
+    let text: String = js_sys::Date::new_0()
+        .to_locale_date_string("en-CA", &opts.into())
+        .into();
+    let mut it = text.split('-').map(|p| p.parse::<i64>().unwrap_or(1));
     (
-        d.get_utc_full_year() as i32,
-        d.get_utc_month() + 1,
-        d.get_utc_date(),
+        it.next().unwrap_or(2026) as i32,
+        it.next().unwrap_or(1) as u32,
+        it.next().unwrap_or(1) as u32,
     )
+}
+
+fn tz_of(city_id: &str) -> &'static str {
+    calendar_data::city(city_id)
+        .map(|c| c.tz)
+        .unwrap_or("Asia/Kolkata")
+}
+
+fn group_label(group: &str, lang: Lang) -> &'static str {
+    let (gu, en) = match group {
+        "gujarat" => ("ગુજરાત", "Gujarat"),
+        "maharashtra" => ("મહારાષ્ટ્ર", "Maharashtra"),
+        "india" => ("ભારતના અન્ય શહેરો", "Rest of India"),
+        "uk" => ("યુનાઇટેડ કિંગડમ", "United Kingdom"),
+        "europe" => ("યુરોપ", "Europe"),
+        "usa" => ("અમેરિકા", "United States"),
+        "canada" => ("કેનેડા", "Canada"),
+        "africa" => ("આફ્રિકા", "Africa"),
+        "gulf" => ("ખાડી દેશો", "Gulf"),
+        _ => ("એશિયા-પેસિફિક", "Asia-Pacific"),
+    };
+    if lang == Lang::Gu {
+        gu
+    } else {
+        en
+    }
 }
 
 fn iso(y: i32, m: u32, d: u32) -> String {
@@ -126,17 +158,20 @@ fn month_of(date: &str) -> u32 {
 
 #[component]
 fn App() -> impl IntoView {
-    let (ty, tm, td) = today_ist();
-    let today_iso = iso(ty, tm, td);
-
     let lang = RwSignal::new(Lang::from_code(&load_pref("kc_lang").unwrap_or_default()));
     let city_id = RwSignal::new(
         load_pref("kc_city")
             .filter(|c| CITIES.iter().any(|x| x.id == c))
             .unwrap_or_else(|| "ahmedabad".to_string()),
     );
-    let year = RwSignal::new(ty.clamp(FIRST_YEAR, LAST_YEAR));
-    let month = RwSignal::new(tm);
+    let today = Memo::new(move |_| today_in(tz_of(&city_id.get())));
+    let (ty0, tm0, _) = today.get_untracked();
+    let today_iso = Memo::new(move |_| {
+        let (y, m, d) = today.get();
+        iso(y, m, d)
+    });
+    let year = RwSignal::new(ty0.clamp(FIRST_YEAR, LAST_YEAR));
+    let month = RwSignal::new(tm0);
     let selected = RwSignal::new(None::<String>);
     let tab = RwSignal::new(0u8);
     let filters = RwSignal::new(Filters::default());
@@ -161,6 +196,7 @@ fn App() -> impl IntoView {
 
     let today_data = LocalResource::new(move || {
         let c = city_id.get();
+        let ty = today.get().0;
         async move { fetch::<YearData>(format!("/api/v1/{c}/{ty}.json")).await }
     });
 
@@ -173,13 +209,11 @@ fn App() -> impl IntoView {
             selected.set(None);
         }
     };
-    let go_today = {
-        let today_iso = today_iso.clone();
-        move |_| {
-            year.set(ty.clamp(FIRST_YEAR, LAST_YEAR));
-            month.set(tm);
-            selected.set(Some(today_iso.clone()));
-        }
+    let go_today = move |_| {
+        let (y, m, _) = today.get_untracked();
+        year.set(y.clamp(FIRST_YEAR, LAST_YEAR));
+        month.set(m);
+        selected.set(Some(today_iso.get_untracked()));
     };
 
     let t = move |key: &'static str| ui(lang.get(), key);
@@ -217,12 +251,30 @@ fn App() -> impl IntoView {
                         selected.set(None);
                     }
                 >
-                    {CITIES
-                        .iter()
-                        .map(|c| {
-                            view! { <option value=c.id>{move || city_name(c, lang.get())}</option> }
-                        })
-                        .collect_view()}
+                    {{
+                        let mut groups: Vec<&'static str> = Vec::new();
+                        for c in CITIES.iter() {
+                            if !groups.contains(&c.group) {
+                                groups.push(c.group);
+                            }
+                        }
+                        groups
+                            .into_iter()
+                            .map(|g| {
+                                view! {
+                                    <optgroup label=move || group_label(g, lang.get())>
+                                        {CITIES
+                                            .iter()
+                                            .filter(|c| c.group == g)
+                                            .map(|c| {
+                                                view! { <option value=c.id>{move || city_name(c, lang.get())}</option> }
+                                            })
+                                            .collect_view()}
+                                    </optgroup>
+                                }
+                            })
+                            .collect_view()
+                    }}
                 </select>
                 <button
                     class="lang"
@@ -235,8 +287,8 @@ fn App() -> impl IntoView {
         </header>
 
         {
-            let today_iso = today_iso.clone();
             move || {
+                let today_iso = today_iso.get();
                 let yd = today_data.get()?.ok()?;
                 let day = yd.days.into_iter().find(|d| d.date == today_iso)?;
                 let cat: HashMap<String, FestivalInfo> = match catalogue.get() {
@@ -297,7 +349,7 @@ fn App() -> impl IntoView {
                             .filter(|d| month_of(&d.date) == month.get())
                             .collect();
                         if tab.get() == 0 {
-                            month_grid(days, cat, lang, filters, selected, today_iso.clone()).into_any()
+                            month_grid(days, cat, lang, filters, selected, today_iso.get()).into_any()
                         } else {
                             festival_list(days, cat, lang, filters, selected, tab).into_any()
                         }

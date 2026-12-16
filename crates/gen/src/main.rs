@@ -59,6 +59,9 @@ fn parse_args() -> Args {
     }
 }
 
+/// First year included in the `.ics` feeds.
+const ICS_FIRST_YEAR: i32 = 2024;
+
 fn main() {
     let args = parse_args();
     let eph = SwissBackend::new().expect("ephemeris");
@@ -110,7 +113,12 @@ fn main() {
     all.sort_by_key(|y| (y.city.clone(), y.year));
 
     for c in &args.cities {
-        let years: Vec<YearData> = all.iter().filter(|y| y.city == c.id).cloned().collect();
+        // Calendar feeds only cover recent and future years; the JSON API has the full range.
+        let years: Vec<YearData> = all
+            .iter()
+            .filter(|y| y.city == c.id && y.year >= ICS_FIRST_YEAR)
+            .cloned()
+            .collect();
         for tradition in ["all", "hindu", "gujarati", "jain", "vrat", "holiday"] {
             write(
                 args.out.join(format!("ics/{}/{}.ics", c.id, tradition)),

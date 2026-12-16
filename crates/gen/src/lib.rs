@@ -9,12 +9,30 @@ use festivals::{resolve, DayContext, Rule};
 use panchang::{day_panchang, DayPanchang};
 use std::{fs, path::PathBuf};
 
-pub fn location(c: &City) -> GeoLocation {
+/// UTC offset in minutes (east positive, daylight saving included) of the city's zone at local noon on a date.
+pub fn utc_offset_minutes(c: &City, y: i32, m: u32, d: u32) -> i32 {
+    use chrono::{NaiveDate, Offset, TimeZone};
+    let tz: chrono_tz::Tz = c.tz.parse().expect("valid IANA zone");
+    let noon = NaiveDate::from_ymd_opt(y, m, d)
+        .unwrap()
+        .and_hms_opt(12, 0, 0)
+        .unwrap();
+    let off = tz
+        .from_local_datetime(&noon)
+        .earliest()
+        .expect("noon exists")
+        .offset()
+        .fix();
+    off.local_minus_utc() / 60
+}
+
+/// The city's location with the UTC offset valid on the given civil date.
+pub fn location(c: &City, offset_minutes: i32) -> GeoLocation {
     GeoLocation {
         longitude: c.longitude,
         latitude: c.latitude,
         altitude: c.altitude,
-        utc_offset_hours: c.utc_offset_hours,
+        utc_offset_hours: offset_minutes as f64 / 60.0,
     }
 }
 
@@ -27,6 +45,7 @@ pub fn limb(l: panchang::Limb, midnight: f64) -> LimbRecord {
 
 pub struct Computed {
     date: (i32, u32, u32),
+    offset: i32,
     midnight: f64,
     p: DayPanchang,
 }
@@ -35,8 +54,6 @@ pub struct Computed {
 pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> YearData {
     const MARGIN_BEFORE: i32 = 6;
     const MARGIN_AFTER: i32 = 12;
-    let loc = location(c);
-    let tz = c.utc_offset_hours / 24.0;
     let first = julian_day(year, 1, 1.0);
     let last = julian_day(year, 12, 31.0);
     let total = (last - first) as i32 + 1;
@@ -44,10 +61,13 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
     let mut days: Vec<Computed> = Vec::new();
     for k in -MARGIN_BEFORE..total + MARGIN_AFTER {
         let (y, m, d, _) = calendar_date(first + k as f64 + 0.01);
+        let offset = utc_offset_minutes(c, y, m, d);
+        let loc = location(c, offset);
         let p = day_panchang(eph, y, m, d, &loc).expect("panchang for day");
         days.push(Computed {
             date: (y, m, d),
-            midnight: julian_day(y, m, d as f64) - tz,
+            offset,
+            midnight: julian_day(y, m, d as f64) - offset as f64 / 1440.0,
             p,
         });
     }
@@ -90,6 +110,7 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
                 tithi_in_paksha: cal.tithi_in_paksha,
                 vikram_samvat: cal.vikram_samvat,
                 shaka: cal.shaka,
+                utc_offset: d.offset,
                 festivals,
             }
         })
@@ -98,7 +119,7 @@ pub fn build_year(eph: &SwissBackend, rules: &[Rule], c: &City, year: i32) -> Ye
         schema: SCHEMA_VERSION,
         city: c.id.to_string(),
         year,
-        tz_minutes: (c.utc_offset_hours * 60.0) as i32,
+        tz: c.tz.to_string(),
         days: records,
     }
 }
@@ -122,9 +143,10 @@ pub fn ics(city: &City, tradition: &str, years: &[YearData], info: &[FestivalInf
     };
     let mut s = String::from("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//KalaChakra//Panchang//GU\r\nCALSCALE:GREGORIAN\r\n");
     s += &format!(
-        "X-WR-CALNAME:{} - {}\r\nX-WR-TIMEZONE:Asia/Kolkata\r\n",
+        "X-WR-CALNAME:{} - {}\r\nX-WR-TIMEZONE:{}\r\n",
         ics_escape(&title),
-        ics_escape(city.name_en)
+        ics_escape(city.name_en),
+        city.tz
     );
     for y in years {
         for d in &y.days {
