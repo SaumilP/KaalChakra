@@ -572,13 +572,14 @@ h1,h2,h3{text-wrap:balance}
 /* today in the month grid: the ring pings twice, then rests */
 .cell.today::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--saffron);pointer-events:none;animation:ping 1.4s var(--ease) .7s 2 both}
 
-/* entrance: views rise in with a short stagger (first screenful only) */
-.view>*:not(.sheet){animation:rise .5s var(--ease) both}
+/* entrance: views rise in with a short stagger (transform only: text is never drawn at partial opacity) */
+.view>*:not(.sheet){animation:lift .5s var(--ease) both}
 .view>*:nth-child(2){animation-delay:50ms}.view>*:nth-child(3){animation-delay:100ms}.view>*:nth-child(4){animation-delay:150ms}.view>*:nth-child(n+5){animation-delay:200ms}
-.view .detail>.card{animation:rise .5s var(--ease) both}
+.view .detail>.card{animation:lift .5s var(--ease) both}
 .view .detail>.card:nth-child(1){animation-delay:120ms}.view .detail>.card:nth-child(2){animation-delay:170ms}.view .detail>.card:nth-child(3){animation-delay:220ms}.view .detail>.card:nth-child(n+4){animation-delay:270ms}
-.view-explore .tile{animation:rise .45s var(--ease) both}
+.view-explore .tile{animation:lift .45s var(--ease) both}
 .view-explore .tile:nth-child(2){animation-delay:40ms}.view-explore .tile:nth-child(3){animation-delay:80ms}.view-explore .tile:nth-child(4){animation-delay:120ms}.view-explore .tile:nth-child(n+5){animation-delay:160ms}
+@keyframes lift{from{transform:translateY(12px)}to{transform:none}}
 @keyframes ping{from{transform:scale(.9);opacity:.9}to{transform:scale(1);opacity:0}}
 
 /* ---- print: one clean month page ----------------------------------------------------------------------- */
