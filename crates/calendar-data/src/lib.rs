@@ -763,8 +763,18 @@ pub struct FestivalInfo {
     pub name_gu: String,
     /// English name.
     pub name_en: String,
-    /// Tradition and kind tags: `hindu`, `gujarati`, `jain`, `vrat`, `holiday`, ...
+    /// Tradition and kind tags: `hindu`, `gujarati`, `jain`, `jain-shwetambar`, `jain-digambar`, `vrat`,
+    /// `holiday`, ...
     pub tags: Vec<String>,
+    /// Short Gujarati description (optional, additive field; absent when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub desc_gu: String,
+    /// Short English description (optional, additive field; absent when empty).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub desc_en: String,
+    /// True while the Gujarati wording still awaits review by the owner or family.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub needs_review: bool,
 }
 
 /// Minutes since local midnight for a Julian Day (UT), rounded to the nearest minute.

@@ -80,6 +80,15 @@ pub struct Rule {
     /// Tags such as `hindu`, `gujarati`, `jain`, `vrat`, `holiday`.
     #[serde(default)]
     pub tags: Vec<String>,
+    /// Short Gujarati description (wording awaiting review while `needs_review` is set).
+    #[serde(default)]
+    pub desc_gu: String,
+    /// Short English description.
+    #[serde(default)]
+    pub desc_en: String,
+    /// Gujarati wording not yet approved by the owner or family.
+    #[serde(default)]
+    pub needs_review: bool,
     /// Rule kind.
     #[serde(default)]
     pub kind: Kind,
@@ -141,6 +150,9 @@ pub fn catalogue(rules: &[Rule]) -> Vec<FestivalInfo> {
             name_gu: r.name_gu.clone(),
             name_en: r.name_en.clone(),
             tags: r.tags.clone(),
+            desc_gu: r.desc_gu.clone(),
+            desc_en: r.desc_en.clone(),
+            needs_review: r.needs_review,
         })
         .collect()
 }
@@ -397,5 +409,49 @@ mod tests {
                 ),
             }
         }
+    }
+
+    #[test]
+    fn every_rule_has_descriptions_and_sect_tags_are_known() {
+        let rules = load_rules().unwrap();
+        for r in &rules {
+            assert!(
+                !r.desc_en.is_empty() && !r.desc_gu.is_empty(),
+                "{} desc",
+                r.id
+            );
+            assert!(
+                r.needs_review,
+                "{}: Gujarati wording must stay flagged until approved",
+                r.id
+            );
+            for t in &r.tags {
+                assert!(
+                    [
+                        "hindu",
+                        "gujarati",
+                        "jain",
+                        "jain-shwetambar",
+                        "jain-digambar",
+                        "vrat",
+                        "holiday",
+                        "ekadashi"
+                    ]
+                    .contains(&t.as_str()),
+                    "{}: unknown tag {t}",
+                    r.id
+                );
+            }
+            if r.tags.iter().any(|t| t.starts_with("jain-")) {
+                assert!(
+                    r.tags.iter().any(|t| t == "jain"),
+                    "{} needs generic jain tag",
+                    r.id
+                );
+            }
+        }
+        let cat = catalogue(&rules);
+        assert_eq!(cat.len(), rules.len());
+        assert!(rules.len() >= 115, "only {} rules", rules.len());
     }
 }
