@@ -114,6 +114,78 @@ pub struct YearData {
     pub days: Vec<DayRecord>,
 }
 
+/// One calendar month of one city (`api/v1/{city}/{year}/{MM}.json`): the same day records as the year file.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MonthData {
+    /// Schema version, same as [`YearData::schema`].
+    pub schema: u32,
+    /// City id.
+    pub city: String,
+    /// Gregorian year.
+    pub year: i32,
+    /// Gregorian month, 1..=12.
+    pub month: u32,
+    /// IANA time zone name of the city.
+    pub tz: String,
+    /// One record per civil day of the month.
+    pub days: Vec<DayRecord>,
+}
+
+/// `api/v1/{city}/today.json`: the day the site was built plus the days after it, for widgets and bots.
+/// Static hosting cannot know "today" per request, so clients pick the record whose `date` matches their
+/// local date and fall back to the year file when it is missing.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TodayData {
+    /// Schema version.
+    pub schema: u32,
+    /// City id.
+    pub city: String,
+    /// IANA time zone name of the city.
+    pub tz: String,
+    /// ISO date (city-local) the file was built for; `days[0].date` equals it.
+    pub generated_for: String,
+    /// The build day and up to six following days.
+    pub days: Vec<DayRecord>,
+}
+
+/// One entry of `api/v1/{city}/next-festivals.json`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UpcomingFestival {
+    /// ISO date.
+    pub date: String,
+    /// Whole days from `generated_for` (0 = that day).
+    pub days_away: u32,
+    /// 0 = Sunday .. 6 = Saturday.
+    pub weekday: u8,
+    /// Festival id, see `festivals.json`.
+    pub id: String,
+    /// Gujarati name.
+    pub name_gu: String,
+    /// English name.
+    pub name_en: String,
+    /// Tradition tags (`hindu`, `gujarati`, `jain`, `vrat`, `holiday`).
+    pub tags: Vec<String>,
+    /// Tithi index at sunrise, 1..=30.
+    pub tithi: u8,
+    /// Amanta month 1..=12.
+    pub month: u8,
+    /// 0 = Shukla, 1 = Krishna.
+    pub paksha: u8,
+}
+
+/// `api/v1/{city}/next-festivals.json`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct NextFestivals {
+    /// Schema version.
+    pub schema: u32,
+    /// City id.
+    pub city: String,
+    /// ISO date (city-local) the list starts from.
+    pub generated_for: String,
+    /// The next festival days in date order.
+    pub festivals: Vec<UpcomingFestival>,
+}
+
 /// Current schema version.
 pub const SCHEMA_VERSION: u32 = 1;
 
