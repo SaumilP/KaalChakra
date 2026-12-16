@@ -548,6 +548,13 @@
         "name_en": {
           "type": "string"
         },
+        "names": {
+          "type": "object",
+          "description": "Names in the other interface languages by BCP 47 code (hi, mr, ta, te, kn, ml, bn); absent when empty. Machine drafts awaiting native review. Fall back to name_en when a code is missing.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "tags": {
           "type": "array",
           "items": {
@@ -664,6 +671,13 @@
         },
         "name_en": {
           "type": "string"
+        },
+        "names": {
+          "type": "object",
+          "description": "Names in the other interface languages by BCP 47 code (hi, mr, ta, te, kn, ml, bn); absent when empty. Machine drafts awaiting native review. Fall back to name_en when a code is missing.",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "tags": {
           "type": "array",

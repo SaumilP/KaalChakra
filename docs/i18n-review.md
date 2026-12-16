@@ -16,8 +16,9 @@ languages natively has checked them yet, and nothing here is presented as verifi
 ## What falls back to English on purpose
 - Keys in `FALLBACK_TO_EN`: `verify`, `subscribe`, `source` (footer, English-only by decision), `install_hint`, and the four
   "what is this?" paragraphs `why_*` (long explanations need a native writer, not a draft).
-- Festival names and descriptions, city names and region group labels exist in Gujarati and English only; every other
-  language shows the English text.
+- Festival *descriptions*, city names and region group labels exist in Gujarati and English only; every other language shows
+  the English text. Festival *names* are translated (see below). Share cards and `.ics` files stay Gujarati/English (their
+  font and calendar format only cover those).
 - The footer and info pages stay English-only.
 
 ## Decisions for the owner
@@ -58,3 +59,13 @@ languages natively has checked them yet, and nothing here is presented as verifi
 
 Screenshots of the month view in every language (phone light, desktop dark) were reviewed for missing glyphs; none were
 found. Reviewers should still look at them on real devices.
+
+## Festival names (all seven languages)
+All 119 festival, vrat and holiday names (plus the generated "(Vaishnava)" Ekadashi twins) are drafted in
+`data/festivals/names.toml` as `[names] id = { hi = "..", mr = "..", ta = "..", te = "..", kn = "..", ml = "..", bn = ".." }`.
+A test fails if a rule lacks a name in any of them or a name contains characters outside its script. Reviewers should check:
+1. Whether the language's usual festival name differs from the Sanskrit/Hindi form (for example Marathi गोकुळाष्टमी,
+   धुळवड, नाताळ; Telugu వినాయక చవితి; Bengali ভাইফোঁটা, বড়দিন).
+2. Gujarati-specific observances (Randhan Chhath, Vagh Baras, Tarnetar, Bestu Varas, Jain parva tithis), which are
+   transliterated, not translated.
+3. Ekadashi names, and the words used for Adhik and Vaishnava.

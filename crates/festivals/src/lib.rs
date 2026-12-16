@@ -17,6 +17,22 @@ const SOURCES: [&str; 4] = [
     include_str!("../../../data/festivals/holiday.toml"),
 ];
 
+/// Festival names in the other interface languages (`[names] id = { hi = "..", .. }`).
+const NAMES: &str = include_str!("../../../data/festivals/names.toml");
+
+/// Language codes that have festival names besides Gujarati and English.
+pub const NAME_LANGS: [&str; 7] = ["hi", "mr", "ta", "te", "kn", "ml", "bn"];
+
+/// The word added to a generated Vaishnava Ekadashi twin, per language in [`NAME_LANGS`] order.
+const VAISHNAVA: [&str; 7] = ["वैष्णव", "वैष्णव", "வைணவ", "వైష్ణవ", "ವೈಷ್ಣವ", "വൈഷ്ണവ", "বৈষ্ণব"];
+
+type NameTable = std::collections::BTreeMap<String, std::collections::BTreeMap<String, String>>;
+
+#[derive(Deserialize)]
+struct Names {
+    names: NameTable,
+}
+
 /// How a festival date is determined.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
@@ -89,6 +105,10 @@ pub struct Rule {
     /// Gujarati wording not yet approved by the owner or family.
     #[serde(default)]
     pub needs_review: bool,
+    /// Names in the other interface languages by language code; filled by [`load_rules`] from
+    /// `data/festivals/names.toml` (machine drafts, no native review yet).
+    #[serde(default)]
+    pub names: std::collections::BTreeMap<String, String>,
     /// Rule kind.
     #[serde(default)]
     pub kind: Kind,
@@ -152,6 +172,12 @@ pub fn load_rules() -> Result<Vec<Rule>, toml::de::Error> {
     for src in SOURCES {
         rules.extend(toml::from_str::<File>(src)?.festival);
     }
+    let names = toml::from_str::<Names>(NAMES)?.names;
+    for r in &mut rules {
+        if let Some(n) = names.get(&r.id) {
+            r.names = n.clone();
+        }
+    }
     let twins: Vec<Rule> = rules
         .iter()
         .filter(|r| r.kind == Kind::Lunar && r.tags.iter().any(|t| t == "ekadashi"))
@@ -160,6 +186,12 @@ pub fn load_rules() -> Result<Vec<Rule>, toml::de::Error> {
             t.id = format!("{}_vaishnava", r.id);
             t.name_gu = format!("{} (વૈષ્ણવ)", r.name_gu);
             t.name_en = format!("{} (Vaishnava)", r.name_en);
+            for (code, name) in &r.names {
+                if let Some(i) = NAME_LANGS.iter().position(|c| c == code) {
+                    t.names
+                        .insert(code.clone(), format!("{name} ({})", VAISHNAVA[i]));
+                }
+            }
             t.tags.push("vaishnava".into());
             t.variant = "vaishnava".into();
             t.twin_of = r.id.clone();
@@ -178,6 +210,7 @@ pub fn catalogue(rules: &[Rule]) -> Vec<FestivalInfo> {
             id: r.id.clone(),
             name_gu: r.name_gu.clone(),
             name_en: r.name_en.clone(),
+            names: r.names.clone(),
             tags: r.tags.clone(),
             desc_gu: r.desc_gu.clone(),
             desc_en: r.desc_en.clone(),
@@ -497,6 +530,54 @@ mod tests {
                 ),
             }
         }
+    }
+
+    fn script_range(code: &str) -> std::ops::RangeInclusive<char> {
+        match code {
+            "hi" | "mr" => '\u{0900}'..='\u{097F}',
+            "bn" => '\u{0980}'..='\u{09FF}',
+            "ta" => '\u{0B80}'..='\u{0BFF}',
+            "te" => '\u{0C00}'..='\u{0C7F}',
+            "kn" => '\u{0C80}'..='\u{0CFF}',
+            "ml" => '\u{0D00}'..='\u{0D7F}',
+            _ => unreachable!(),
+        }
+    }
+
+    #[test]
+    fn every_rule_is_named_in_every_language_in_its_own_script() {
+        let rules = load_rules().unwrap();
+        let table = toml::from_str::<Names>(NAMES).unwrap().names;
+        for id in table.keys() {
+            assert!(
+                rules.iter().any(|r| &r.id == id),
+                "names.toml: unknown id {id}"
+            );
+        }
+        for r in &rules {
+            for code in NAME_LANGS {
+                let n = r
+                    .names
+                    .get(code)
+                    .unwrap_or_else(|| panic!("{} has no {code} name", r.id));
+                assert!(!n.trim().is_empty(), "{} {code}", r.id);
+                let range = script_range(code);
+                assert!(
+                    n.chars().all(|c| range.contains(&c)
+                        || " ()-.,'’".contains(c)
+                        || c == '\u{200C}'
+                        || c == '\u{200D}'),
+                    "{} {code}: {n} has characters outside the script",
+                    r.id
+                );
+            }
+            assert_eq!(r.names.len(), NAME_LANGS.len(), "{} extra languages", r.id);
+        }
+        let twin = rules
+            .iter()
+            .find(|r| r.id == "ekadashi_mohini_vaishnava")
+            .unwrap();
+        assert!(twin.names["hi"].ends_with("(वैष्णव)"));
     }
 
     #[test]

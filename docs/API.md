@@ -11,7 +11,7 @@ any CDN (Vercel free tier included) and from WhatsApp bots, mobile apps and widg
 | --- | --- |
 | `/api/v1/meta.json` | ayanamsa, ephemeris, month system, first/last year, schema version |
 | `/api/v1/cities.json` | bundled cities with coordinates |
-| `/api/v1/festivals.json` | festival catalogue: `id`, `name_gu`, `name_en`, `tags`; optional `desc_gu`, `desc_en`, `needs_review` (additive in this release) |
+| `/api/v1/festivals.json` | festival catalogue: `id`, `name_gu`, `name_en`, `tags`; optional `desc_gu`, `desc_en`, `needs_review`, and `names` (language code to name for `hi mr ta te kn ml bn`; machine drafts, fall back to `name_en`) |
 | `/api/v1/{city}/{year}.json` | one `YearData` document: a `DayRecord` per civil day |
 | `/api/v1/{city}/{year}.min.json` | the same year in columnar form (one array per field, dates implied from `start`) |
 | `/api/v1/{city}/{year}/{MM}.json` | one Gregorian month (`MonthData`, about 12 KB) |
