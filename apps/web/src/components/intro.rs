@@ -317,19 +317,36 @@ pub fn motif(id: &str) -> &'static str {
 }
 
 pub fn thumb(kind: &'static str) -> impl IntoView {
+    // Every motif is drawn to sit centred in a 48 x 48 box with a few units of margin.
     let inner = match kind {
-        "kite" => view! { <path class="t-a" d="M20 4l12 14-12 22L8 18z"/><path class="t-b" d="M20 4v36M8 18h24"/><path class="t-b" d="M20 40c-2 4 2 6 0 10"/> }.into_any(),
-        "diya" => view! { <path class="t-a" d="M6 30h28c0 8-6 12-14 12S6 38 6 30z"/><path class="t-f" d="M20 8c4 5 5 8 0 14-5-6-4-9 0-14z"/> }.into_any(),
-        "moon" => view! { <path class="t-a" d="M28 30A14 14 0 0 1 14 8a16 16 0 1 0 14 22z"/><circle class="t-f" cx="30" cy="12" r="2"/> }.into_any(),
+        "kite" => view! {
+            <g transform="translate(4 -1) scale(.92)">
+                <path class="t-a" d="M20 6l12 14-12 22L8 20z"/><path class="t-b" d="M20 6v36M8 20h24"/><path class="t-b" d="M20 42c-2 3 2 4 0 7"/>
+            </g>
+        }
+        .into_any(),
+        "diya" => view! {
+            <g transform="translate(4 0)">
+                <path class="t-a" d="M6 28h28c0 8-6 12-14 12S6 36 6 28z"/><path class="t-f" d="M20 6c4 5 5 8 0 14-5-6-4-9 0-14z"/>
+            </g>
+        }
+        .into_any(),
+        "moon" => view! {
+            <g transform="translate(24 24) scale(1.5) translate(-9.5 -10)">
+                <path class="t-a" d="M17 15A7 7 0 0 1 9 5a8 8 0 1 0 8 10z"/>
+            </g>
+            <circle class="t-f" cx="35" cy="12" r="2.2"/>
+        }
+        .into_any(),
         _ => view! {
-            <g transform="translate(20 22)">
-                {(0..8).map(|i| view! { <ellipse class="t-a" rx="5" ry="10" cy="-9" transform=format!("rotate({})", i * 45)/> }).collect_view()}
+            <g transform="translate(24 24)">
+                {(0..8).map(|i| view! { <ellipse class="t-a" rx="4.6" ry="8.5" cy="-8" transform=format!("rotate({})", i * 45)/> }).collect_view()}
                 <circle class="t-f" r="5"/>
             </g>
         }
         .into_any(),
     };
-    view! { <svg class="thumb" viewBox="0 0 40 48" aria-hidden="true" focusable="false">{inner}</svg> }
+    view! { <svg class="thumb" viewBox="0 0 48 48" aria-hidden="true" focusable="false">{inner}</svg> }
 }
 
 pub fn fest_card(s: AppState, days: &[DayRecord]) -> impl IntoView {

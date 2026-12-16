@@ -501,7 +501,7 @@ a.result:hover{background:var(--surface-2)}
 .up-date span{font-size:.68rem;color:var(--muted);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 3px}
 .up-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .up-t .chips{flex-direction:row}
-.up-card .thumb{width:38px;height:46px;transition:transform .25s var(--ease)}
+.up-card .thumb{width:46px;height:46px;transition:transform .25s var(--ease)}
 .up-card:hover .thumb{transform:rotate(-6deg) scale(1.08)}
 
 /* ---- responsive --------------------------------------------------------------------------------------- */
@@ -700,7 +700,7 @@ h1,h2,h3{text-wrap:balance}
 .fr-t .muted{font-size:var(--t-sm)}
 .fr-go{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;color:var(--primary);transition:transform .2s var(--ease),background var(--dur)}
 .fest-row:hover .fr-go{transform:translateX(3px);background:var(--surface-2)}
-.thumb{width:44px;height:52px;padding:5px;border-radius:12px;background:linear-gradient(145deg,#FDEBCB,#F6C98C)}
+.thumb{width:48px;height:48px;padding:3px;flex:none;border-radius:12px;background:linear-gradient(145deg,#FDEBCB,#F6C98C)}
 .t-a{fill:#B5502F}.t-b{fill:none;stroke:#FDEBCB;stroke-width:1.6}.t-f{fill:#F2B134}
 .more{display:inline-block;margin-top:8px;font-weight:700;text-decoration:none}
 .more:hover{text-decoration:underline}
