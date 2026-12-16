@@ -13,15 +13,16 @@ use std::f64::consts::PI;
 
 /// "Label · Other-language label": a bilingual heading in the reader's language plus Gujarati (or English in Gujarati mode).
 pub fn bi(l: Lang, key: &'static str) -> String {
-    let other = if l == Lang::Gu { Lang::En } else { Lang::Gu };
+    let other = other(l);
     format!("{} · {}", t(l, key), t(other, key))
 }
 
-fn other(l: Lang) -> Lang {
-    if l == Lang::Gu {
-        Lang::En
-    } else {
+/// The second language shown beside the reader's: English for Gujarati and for every language except English, which gets Gujarati.
+pub fn other(l: Lang) -> Lang {
+    if l == Lang::En {
         Lang::Gu
+    } else {
+        Lang::En
     }
 }
 
@@ -37,6 +38,10 @@ pub fn icon(kind: &'static str) -> impl IntoView {
         "fest" => "M12 4c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8zM8 20h8",
         "moon" => "M17 15A7 7 0 0 1 9 5a8 8 0 1 0 8 10z",
         "sun" => "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8",
+        "week" => "M4 5h16v15H4zM4 9h16M9 9v11M15 9v11M8 3v4M16 3v4",
+        "year" => "M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01",
+        "search" => "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21",
+        "settings" => "M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6",
         "learn" => "M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v13",
         _ => "M12 4v16M4 12h16",
     };

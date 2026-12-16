@@ -105,7 +105,7 @@ pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl 
 
 /// Bilingual heading for keys that live in the main table (`ui`) rather than the web table.
 fn bi_ui(l: Lang, key: &'static str) -> String {
-    let other = if l == Lang::Gu { Lang::En } else { Lang::Gu };
+    let other = super::intro::other(l);
     format!("{} · {}", i18n::ui(l, key), i18n::ui(other, key))
 }
 

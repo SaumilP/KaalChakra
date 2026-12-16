@@ -69,7 +69,7 @@ pub fn CityPicker() -> impl IntoView {
                                                 }
                                             >
                                                 <span>{city_name(c, l)}</span>
-                                                <span class="cp-sub">{if l == i18n::Lang::Gu { c.name_en } else { c.name_gu }}</span>
+                                                <span class="cp-sub">{match l { i18n::Lang::Gu => c.name_en, i18n::Lang::En => c.name_gu, _ => "" }}</span>
                                             </button>
                                         </li>
                                     }

@@ -111,7 +111,7 @@ pub fn SearchView() -> impl IntoView {
                                         view! {
                                             <li><a class="result" href="#/festivals" on:click=move |_| s.fest_q.set(go.clone())>
                                                 <strong>{name}</strong>
-                                                <span class="muted">{if l == Lang::Gu { f.name_en } else { f.name_gu }}</span>
+                                                <span class="muted">{match l { Lang::Gu => f.name_en, Lang::En => f.name_gu, _ => String::new() }}</span>
                                             </a></li>
                                         }
                                     }).collect_view()}

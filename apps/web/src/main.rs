@@ -63,6 +63,16 @@ fn App() -> impl IntoView {
         }
     });
 
+    // Opening another page starts at its top, so a menu tap from the footer area does not leave the reader at the bottom.
+    Effect::new(move |prev: Option<()>| {
+        s.view.track();
+        if prev.is_some() {
+            if let Some(w) = web_sys::window() {
+                w.scroll_to_with_x_and_y(0.0, 0.0);
+            }
+        }
+    });
+
     // Preferences: only the language and the city are stored.
     Effect::new(move |_| save_pref("kc_lang", s.lang.get().code()));
     Effect::new(move |_| save_pref("kc_city", &s.city.get()));
