@@ -18,8 +18,9 @@ const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
   try {
     const file = join(root, path.endsWith("/") ? path + "index.html" : path);
+    const body = await readFile(file); // read first so a missing file gets a clean 404, not a 200 header
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream", "content-security-policy": csp });
-    res.end(await readFile(file));
+    res.end(body);
   } catch { res.writeHead(404).end("not found"); }
 }).listen(0);
 const base = `http://localhost:${server.address().port}/`;
