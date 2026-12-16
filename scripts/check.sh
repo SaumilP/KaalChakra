@@ -13,6 +13,7 @@ step "tests";   cargo test --workspace
 step "web crate compiles for wasm"
 rustup target list --installed | grep -q wasm32-unknown-unknown || rustup target add wasm32-unknown-unknown
 cargo check --target wasm32-unknown-unknown -p kalachakra-web --release
+cargo check --target wasm32-unknown-unknown -p reminders --release
 
 step "vercel.json is valid and keeps required security headers"
 python3 - <<'PY'

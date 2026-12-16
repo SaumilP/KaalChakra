@@ -16,3 +16,4 @@ Known judgement calls that may differ from your family's almanac:
 - **Overseas cities**: sunrise-based tithis use the city's own sunrise and local time zone. Daylight saving uses the
   offset at local noon, so limb end times on the two switch days can be off by an hour. Please spot-check one
   overseas city (for example London or New York) against a diaspora temple calendar.
+- **Reminder and widget wording** (`tomorrow`, `days_later`, `rahu_alert` strings and the notification body format, see `docs/reminders.md`): please have a native Gujarati reader check them.
