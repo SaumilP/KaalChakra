@@ -1,0 +1,119 @@
+pub mod banners;
+pub mod city_picker;
+pub mod day_detail;
+pub mod filters;
+pub mod footer;
+pub mod panel;
+pub mod topbar;
+
+use crate::state::{AppState, Filters};
+use crate::util::*;
+use calendar_data::{DayRecord, FestivalInfo};
+use leptos::prelude::*;
+use std::collections::HashMap;
+
+/// Festivals of `d` that pass the filters, in catalogue order.
+pub fn visible(
+    d: &DayRecord,
+    cat: &HashMap<String, FestivalInfo>,
+    f: Filters,
+) -> Vec<FestivalInfo> {
+    d.festivals
+        .iter()
+        .filter_map(|id| cat.get(id))
+        .filter(|x| f.shows(x))
+        .cloned()
+        .collect()
+}
+
+/// Coloured festival chips.
+pub fn chips(list: &[FestivalInfo], l: i18n::Lang) -> impl IntoView {
+    list.iter()
+        .map(|x| view! { <span class=chip_class(x)>{fest_name(x, l)}</span> })
+        .collect_view()
+}
+
+/// Round dots standing in for chips on small screens.
+pub fn dots(list: &[FestivalInfo]) -> impl IntoView {
+    list.iter()
+        .take(3)
+        .map(|x| {
+            let c = chip_class(x).replace("chip", "dot");
+            view! { <span class=c></span> }
+        })
+        .collect_view()
+}
+
+pub fn skeleton(rows: usize) -> impl IntoView {
+    view! {
+        <div class="skeleton" aria-hidden="true">
+            {(0..rows).map(|_| view! { <span class="sk"></span> }).collect_view()}
+        </div>
+    }
+}
+
+/// Shows `skeleton` while loading, an error card with retry on failure, `render` on success.
+pub fn resource_view<T, V>(
+    s: AppState,
+    res: LocalResource<Result<T, String>>,
+    rows: usize,
+    render: impl Fn(T) -> V + Send + Sync + 'static,
+) -> impl IntoView
+where
+    T: Clone + 'static,
+    V: IntoView + 'static,
+{
+    move || match res.get() {
+        None => skeleton(rows).into_any(),
+        Some(Err(_)) => {
+            let l = s.lang.get();
+            view! {
+                <div class="state err" role="alert">
+                    <p>{move || if s.online.get() { t(l, "error") } else { t(l, "offline") }}</p>
+                    <button class="btn" on:click=move |_| s.reload.update(|n| *n += 1)>{t(l, "retry")}</button>
+                </div>
+            }
+            .into_any()
+        }
+        Some(Ok(v)) => render(v).into_any(),
+    }
+}
+
+/// Previous / title / next row shared by the period views.
+pub fn period_nav(
+    s: AppState,
+    title: impl Fn() -> String + Send + Sync + 'static,
+    prev_key: &'static str,
+    next_key: &'static str,
+    on_prev: impl Fn() + Copy + Send + Sync + 'static,
+    on_next: impl Fn() + Copy + Send + Sync + 'static,
+) -> impl IntoView {
+    view! {
+        <div class="period">
+            <button class="icon-btn" aria-label=move || t(s.lang.get(), prev_key) on:click=move |_| on_prev()>
+                "‹"
+            </button>
+            <h2 class="period-title">{title}</h2>
+            <button class="icon-btn" aria-label=move || t(s.lang.get(), next_key) on:click=move |_| on_next()>
+                "›"
+            </button>
+            <button class="btn ghost today-btn" on:click=move |_| s.go_today()>
+                {move || t(s.lang.get(), "today")}
+            </button>
+        </div>
+    }
+}
+
+/// Focus an element by id on the next animation frame (after the DOM has caught up).
+pub fn focus_id(id: String) {
+    request_animation_frame(move || {
+        if let Some(el) = web_sys::window()
+            .and_then(|w| w.document())
+            .and_then(|d| d.get_element_by_id(&id))
+        {
+            if let Ok(h) = wasm_bindgen::JsCast::dyn_into::<web_sys::HtmlElement>(el) {
+                let _ = h.focus();
+            }
+        }
+    });
+}

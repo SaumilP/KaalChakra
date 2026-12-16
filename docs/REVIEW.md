@@ -16,3 +16,9 @@ Known judgement calls that may differ from your family's almanac:
 - **Overseas cities**: sunrise-based tithis use the city's own sunrise and local time zone. Daylight saving uses the
   offset at local noon, so limb end times on the two switch days can be off by an hour. Please spot-check one
   overseas city (for example London or New York) against a diaspora temple calendar.
+
+## Gujarati interface wording (UI v2)
+
+The strings in `crates/i18n/src/web.rs` are first drafts and need a native Gujarati reader: view names (સપ્તાહ, વર્ષ, દિવસ),
+city picker and search labels, offline and install messages, "Coming up" (આવનારા તહેવારો), scope labels (આ મહિનો, આખું વર્ષ,
+તારીખ શ્રેણી) and button labels (છાપો, ફરી પ્રયાસ કરો, પૂરું પાનું ખોલો).

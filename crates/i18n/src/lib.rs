@@ -4,6 +4,8 @@
 //! Aaso, Kartak, Magshar for months). Another language is added by extending [`Lang`] and the tables.
 //! A native Gujarati reader should review these tables (see docs/REVIEW.md).
 
+pub mod web;
+
 /// Interface language.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Lang {

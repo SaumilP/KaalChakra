@@ -26,7 +26,7 @@ brief -> branch ws-<id>/<slug> -> slice -> scripts/check.sh -> (fix root cause, 
 
 | ID | Workstream | Wave | Depends on | Status |
 | --- | --- | --- | --- | --- |
-| A | [UI v2: modern design system and views](workstreams/ws-a-ui-v2.md) | 1 | none (B adds footer links later) | Not started |
+| A | [UI v2: modern design system and views](workstreams/ws-a-ui-v2.md) | 1 | none (B adds footer links later) | In review (PR open) |
 | B | [Legal, help and about pages plus SEO](workstreams/ws-b-pages-seo.md) | 1 | A for the footer slot (add links additively) | Not started |
 | C | [Engine accuracy, eclipses and ayanamsa options](workstreams/ws-c-engine-accuracy.md) | 1 | none | Not started |
 | D | [Festival and observance data coverage](workstreams/ws-d-festival-data.md) | 1 | C for new engine features (Bhadra, Smarta/Vaishnava) | Not started |

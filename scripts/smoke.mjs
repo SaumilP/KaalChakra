@@ -13,8 +13,9 @@ const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
   try {
     const file = join(root, path.endsWith("/") ? path + "index.html" : path);
+    const body = await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
-    res.end(await readFile(file));
+    res.end(body);
   } catch { res.writeHead(404).end("not found"); }
 }).listen(0);
 const base = `http://localhost:${server.address().port}/`;
@@ -30,7 +31,7 @@ for (const [name, viewport, colorScheme, lang] of [
   const page = await ctx.newPage();
   page.on("pageerror", (e) => failures.push(`${name}: page error ${e.message}`));
   page.on("console", (m) => m.type() === "error" && failures.push(`${name}: console error ${m.text()}`));
-  await page.goto(base);
+  await page.goto(base + "#/month");
   try {
     await page.waitForSelector(".grid .cell", { timeout: 15000 });
     await page.click(".cell:not(.blank)");
