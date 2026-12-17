@@ -60,8 +60,8 @@ The Today hero is a decorative, original SVG scene (`apps/web/src/components/sky
 - **Search (`#/search`).** Client-side over the festival catalogue, nakshatras, tithis and `/learn/index.json`; nothing leaves the device. Arrow keys move
   between the box and the results.
 - **Settings (`#/settings`).** Language, city (with its IANA zone shown, read-only), traditions, theme (device, light, dark) and animation (device,
-  reduce). Theme and animation are stored as `kc_theme` / `kc_motion` only when changed from "match my device"; `assets/theme-init.js` applies them before
-  first paint. The privacy and cookies pages list them.
+  reduce). Theme and animation are stored as `kc_theme` / `kc_motion` only when changed from "match my device"; `assets/theme-init.js` applies them (and `kc_text`) before
+  first paint. **Text size** (`kc_text` = `large` or `xl`, also the A / A+ / A++ button beside the city) scales the root font size and sets `data-text` on `<html>`; in that mode Today is a single column that leads with the city, date, tithi and the current or next timing, the welcome art moves below, secondary text gets stronger contrast and nothing that tells the time is clipped. **Digits** (`kc_digits` = `ascii`) shows 0-9 whatever the language. Data shown for a city is tagged with the city and date it was fetched for and is hidden while a newer selection loads ("Loading <city> timings"); times past midnight carry the weekday ("Fri 1:05 AM"). The privacy and cookies pages list them.
 - **Learn (`/learn`, `/learn/<slug>`).** Static English guides built by `apps/web/pages/build.mjs` from `content/learn/*.html` and the `learn` block of
   `pages.json`; it also writes `learn/index.json` for the app's search. Written for KaalChakra from standard conventions, not reviewed by a scholar yet.
 

@@ -12,7 +12,7 @@ pub mod sky;
 mod sky_art;
 pub mod topbar;
 
-use crate::state::{AppState, Filters};
+use crate::state::{AppState, Filters, Fresh};
 use crate::util::*;
 use calendar_data::{DayRecord, FestivalInfo};
 use leptos::prelude::*;
@@ -50,6 +50,21 @@ pub fn dots(list: &[FestivalInfo]) -> impl IntoView {
         .collect_view()
 }
 
+/// Placeholder while the selected city's data is on its way; it names the city so old times are never mistaken for it.
+pub fn loading_city(s: AppState, rows: usize) -> impl IntoView {
+    let text = move || {
+        let l = s.lang.get();
+        let name = calendar_data::city(&s.city.get())
+            .map(|c| city_name(c, l))
+            .unwrap_or("");
+        t(l, "loading_city").replace("{city}", name)
+    };
+    view! {
+        <p class="loading-city" role="status">{text}</p>
+        {skeleton(rows)}
+    }
+}
+
 pub fn skeleton(rows: usize) -> impl IntoView {
     view! {
         <div class="skeleton" aria-hidden="true">
@@ -59,18 +74,19 @@ pub fn skeleton(rows: usize) -> impl IntoView {
 }
 
 /// Shows `skeleton` while loading, an error card with retry on failure, `render` on success.
-pub fn resource_view<T, V>(
+pub fn resource_view<K, T, V>(
     s: AppState,
-    res: LocalResource<Result<T, String>>,
+    res: Fresh<K, T>,
     rows: usize,
     render: impl Fn(T) -> V + Send + Sync + 'static,
 ) -> impl IntoView
 where
+    K: Clone + PartialEq + Send + Sync + 'static,
     T: Clone + 'static,
     V: IntoView + 'static,
 {
     move || match res.get() {
-        None => skeleton(rows).into_any(),
+        None => loading_city(s, rows).into_any(),
         Some(Err(_)) => {
             let l = s.lang.get();
             view! {

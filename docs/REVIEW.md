@@ -23,6 +23,16 @@ Known judgement calls that may differ from your family's almanac:
   second of two sunrise Ekadashis, or the next day when Dashami touches the 96 minutes before sunrise. Some Smarta
   almanacs also move an Ekadashi that begins mid-morning one day earlier (for example Dev Uthani 2025: Nov 1 in
   published tables, while the sunrise rule gives Nov 2); that variant is not modelled yet.
+- **Vaishnava profile (Pushtimarg / Nathdwara Tippani, ISKCON/Gaudiya)**: not offered. The `(Vaishnava, computed,
+  unverified)` entries are our own Dashami/arunodaya rule, labelled as such, and are not any haveli's or ISKCON's date.
+  A named Pushtimarg profile needs a haveli reviewer to confirm what to show: Ekadashi fasting date, the parana window
+  for the user's city, and a few utsavs, including at least one year where references disagree. A haveli's published
+  utsav date and the parana window are separate facts and must not be derived from each other. Until a reviewer signs
+  off, do not add a profile.
+- **Time and date trust (large-text / city-switch work)**: please check on a real Android phone set to another time
+  zone (for example Africa/Johannesburg) near midnight that Ahmedabad and London each show their own "today", that
+  Week and Choghadiya follow a rapid Ahmedabad, London, Ahmedabad switch, and that the night Choghadiya ending after
+  midnight names its day. Ask someone who prefers large text whether they can find the next Choghadiya unaided.
 - **Jain observances**: dates depend on sect (Shvetambar / Digambar, Tapagachh). Treat as a first cut.
 - **Night choghadiya order**: all seven night sequences are now pinned in tests against the standard tables.
 - **Vikram Samvat** changes on Kartik Sud 1 (Gujarati new year). Check the date it flips each year.

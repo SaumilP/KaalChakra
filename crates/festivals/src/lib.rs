@@ -166,7 +166,8 @@ struct File {
 }
 
 /// Load all bundled rules. Every Ekadashi (tag `ekadashi`) gets a generated Vaishnava twin with the id
-/// `<id>_vaishnava`, the extra tag `vaishnava` and the name suffix "(Vaishnava)" / "(વૈષ્ણવ)".
+/// `<id>_vaishnava`, the extra tag `vaishnava` and the name suffix "(Vaishnava, computed, unverified)" / "(વૈષ્ણવ, ગણતરીથી, ચકાસાયેલ નથી)": the dates come from a
+/// rule of ours, not from any sampradaya's published calendar.
 pub fn load_rules() -> Result<Vec<Rule>, toml::de::Error> {
     let mut rules = Vec::new();
     for src in SOURCES {
@@ -184,8 +185,8 @@ pub fn load_rules() -> Result<Vec<Rule>, toml::de::Error> {
         .map(|r| {
             let mut t = r.clone();
             t.id = format!("{}_vaishnava", r.id);
-            t.name_gu = format!("{} (વૈષ્ણવ)", r.name_gu);
-            t.name_en = format!("{} (Vaishnava)", r.name_en);
+            t.name_gu = format!("{} (વૈષ્ણવ, ગણતરીથી, ચકાસાયેલ નથી)", r.name_gu);
+            t.name_en = format!("{} (Vaishnava, computed, unverified)", r.name_en);
             for (code, name) in &r.names {
                 if let Some(i) = NAME_LANGS.iter().position(|c| c == code) {
                     t.names

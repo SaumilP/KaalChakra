@@ -82,6 +82,7 @@ fn App() -> impl IntoView {
     for (key, sig, attr) in [
         ("kc_theme", s.theme, "data-theme"),
         ("kc_motion", s.motion, "data-motion"),
+        ("kc_text", s.text, "data-text"),
     ] {
         Effect::new(move |_| {
             let v = sig.get();
@@ -102,6 +103,19 @@ fn App() -> impl IntoView {
             }
         });
     }
+    // Digits: `auto` follows the language. Changing the choice re-renders every view by nudging the language signal.
+    Effect::new(move |prev: Option<()>| {
+        let ascii = s.digits.get() == "ascii";
+        if ascii {
+            save_pref("kc_digits", "ascii");
+        } else {
+            remove_pref("kc_digits");
+        }
+        i18n::set_ascii_digits(ascii);
+        if prev.is_some() {
+            s.lang.set(s.lang.get_untracked());
+        }
+    });
     Effect::new(move |_| {
         if let Some(d) = web_sys::window()
             .and_then(|w| w.document())

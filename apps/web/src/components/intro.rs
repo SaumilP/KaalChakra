@@ -244,13 +244,14 @@ fn limb(
     name: &'static str,
     ends: i32,
     l: Lang,
+    wd: u8,
 ) -> impl IntoView {
     view! {
         <li class="plimb">
             <span class="pico">{icon(kind)}</span>
             <span class="k">{t(l, key)}</span>
             <span class="v">{name}</span>
-            <span class="e">{i18n::until(l, ends)}</span>
+            <span class="e">{i18n::until_day(l, ends, wd)}</span>
         </li>
     }
 }
@@ -261,10 +262,10 @@ pub fn panchang_card(s: AppState, d: &DayRecord) -> impl IntoView {
         <section class="card card-panchang">
             <h4>{bi(l, "card_panchang")}</h4>
             <ul class="plain">
-                {limb("tithi", "tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l)}
-                {limb("nakshatra", "nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l)}
-                {limb("yoga", "yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l)}
-                {limb("karana", "karana", i18n::karana(l, d.karana.index), d.karana.ends, l)}
+                {limb("tithi", "tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l, d.weekday)}
+                {limb("nakshatra", "nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l, d.weekday)}
+                {limb("yoga", "yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l, d.weekday)}
+                {limb("karana", "karana", i18n::karana(l, d.karana.index), d.karana.ends, l, d.weekday)}
             </ul>
             <details class="why">
                 <summary>{t(l, "why")}</summary>
@@ -572,7 +573,7 @@ pub fn now_strip(s: AppState, d: &DayRecord) -> impl IntoView {
                 "chogh",
                 t(l, "cho_now"),
                 i18n::choghadiya(l, k as u8).to_string(),
-                i18n::until(l, min(w.end)),
+                i18n::until_day(l, min(w.end), d.weekday),
                 Some(crate::util::cho_learn_href(l, Some(k as u8))),
             )
             .into_any(),
@@ -611,8 +612,8 @@ pub fn now_strip(s: AppState, d: &DayRecord) -> impl IntoView {
                 i18n::choghadiya(l, k as u8).to_string(),
                 format!(
                     "{} – {}",
-                    i18n::clock(l, min(w.start)),
-                    i18n::clock(l, min(w.end))
+                    i18n::clock_day(l, min(w.start), d.weekday),
+                    i18n::clock_day(l, min(w.end), d.weekday)
                 ),
                 Some(crate::util::cho_learn_href(l, Some(k as u8))),
             )

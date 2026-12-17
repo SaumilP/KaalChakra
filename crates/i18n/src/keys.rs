@@ -212,11 +212,33 @@ pub const KEYS: &[&str] = &[
     "share_lead",
     "share_copy",
     "share_copied",
+    "loading_city",
+    "set_text",
+    "text_std",
+    "text_large",
+    "text_xl",
+    "text_aria",
+    "set_digits",
+    "digits_native",
+    "digits_ascii",
+    "why_time",
+    "why_time_body",
 ];
 
 /// Keys that non-Gujarati, non-English languages deliberately show in English until a native reviewer supplies text.
 /// The footer and the long explanatory paragraphs are English-only by decision (see docs/i18n-review.md).
 pub const FALLBACK_TO_EN: &[&str] = &[
+    "loading_city",
+    "set_text",
+    "text_std",
+    "text_large",
+    "text_xl",
+    "text_aria",
+    "set_digits",
+    "digits_native",
+    "digits_ascii",
+    "why_time",
+    "why_time_body",
     "share_lead",
     "crashed",
     "next_good",

@@ -34,6 +34,14 @@ fn view_links(
         .collect_view()
 }
 
+fn text_label_key(v: &str) -> &'static str {
+    match v {
+        "large" => "text_large",
+        "xl" => "text_xl",
+        _ => "text_std",
+    }
+}
+
 /// Sticky glass top bar: brand, views (wide screens), city picker and language switch.
 #[component]
 pub fn TopBar() -> impl IntoView {
@@ -72,6 +80,21 @@ pub fn TopBar() -> impl IntoView {
                 >
                     <span aria-hidden="true" class="pin">"⌖"</span>
                     <span class="city-name">{city_label}</span>
+                </button>
+                <button
+                    class="pill text-btn"
+                    aria-label=move || format!("{}: {}", t(s.lang.get(), "text_aria"), t(s.lang.get(), text_label_key(&s.text.get())))
+                    on:click=move |_| {
+                        let next = match s.text.get_untracked().as_str() {
+                            "auto" => "large",
+                            "large" => "xl",
+                            _ => "auto",
+                        };
+                        s.text.set(next.to_string());
+                        s.announce.set(t(s.lang.get_untracked(), text_label_key(next)).to_string());
+                    }
+                >
+                    <span aria-hidden="true">{move || match s.text.get().as_str() { "auto" => "A", "large" => "A+", _ => "A++" }}</span>
                 </button>
                 <LangPicker/>
             </div>

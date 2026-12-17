@@ -200,6 +200,10 @@ pub struct AppState {
     /// Appearance choices kept on this device: `auto`, `light`, `dark` and `auto`, `reduce`.
     pub theme: RwSignal<String>,
     pub motion: RwSignal<String>,
+    /// Text size: `auto` (standard), `large` or `xl`; stored as `kc_text` when not standard.
+    pub text: RwSignal<String>,
+    /// Digits: `auto` (the language's own) or `ascii` (0-9); stored as `kc_digits` when not auto.
+    pub digits: RwSignal<String>,
 }
 
 impl AppState {
@@ -216,6 +220,9 @@ impl AppState {
             iso(y, m, d)
         });
         let (ty, tm, _) = today.get_untracked();
+        let digits_sig = RwSignal::new(pref_of("kc_digits", &["ascii"]));
+        // Applied before the first render so the first paint already uses the chosen digits.
+        i18n::set_ascii_digits(digits_sig.get_untracked() == "ascii");
         let catalogue =
             LocalResource::new(|| fetch::<Vec<FestivalInfo>>("/api/v1/festivals.json".to_string()));
         AppState {
@@ -241,6 +248,8 @@ impl AppState {
             nak: RwSignal::new(1),
             theme: RwSignal::new(pref_of("kc_theme", &["light", "dark"])),
             motion: RwSignal::new(pref_of("kc_motion", &["reduce"])),
+            text: RwSignal::new(pref_of("kc_text", &["large", "xl"])),
+            digits: digits_sig,
         }
     }
 
@@ -295,15 +304,54 @@ impl AppState {
     }
 }
 
+/// A fetch whose answer is only shown while it still matches what is on screen. Every result carries the key it was
+/// fetched for (city plus date or year); a late answer for an earlier city or date is hidden, so one city's times
+/// can never appear under another city's name. While the newest answer is in flight `get` is `None` (loading).
+pub struct Fresh<K: Send + Sync + 'static, T: 'static> {
+    res: LocalResource<(K, Result<T, String>)>,
+    key: Memo<K>,
+}
+
+impl<K: Send + Sync, T> Clone for Fresh<K, T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<K: Send + Sync, T> Copy for Fresh<K, T> {}
+
+impl<K, T> Fresh<K, T>
+where
+    K: Clone + PartialEq + Send + Sync + 'static,
+    T: Clone + 'static,
+{
+    fn pick(&self, got: Option<(K, Result<T, String>)>, want: K) -> Option<Result<T, String>> {
+        got.filter(|(k, _)| *k == want).map(|(_, r)| r)
+    }
+    pub fn get(&self) -> Option<Result<T, String>> {
+        let want = self.key.get();
+        self.pick(self.res.get(), want)
+    }
+    pub fn get_untracked(&self) -> Option<Result<T, String>> {
+        let want = self.key.get_untracked();
+        self.pick(self.res.get_untracked(), want)
+    }
+}
+
 /// Year data for the current city, refetched when `year` or the reload counter changes.
 pub fn use_year(
     s: AppState,
-    year: impl Fn() -> i32 + 'static,
-) -> LocalResource<Result<YearData, String>> {
-    LocalResource::new(move || {
-        let (c, y, _) = (s.city.get(), year(), s.reload.get());
-        async move { fetch_year(c, y).await }
-    })
+    year: impl Fn() -> i32 + Send + Sync + 'static,
+) -> Fresh<(String, i32), YearData> {
+    let key = Memo::new(move |_| (s.city.get(), year()));
+    let res = LocalResource::new(move || {
+        let (c, y) = key.get();
+        let _ = s.reload.get();
+        async move {
+            let out = fetch_year(c.clone(), y).await;
+            ((c, y), out)
+        }
+    });
+    Fresh { res, key }
 }
 
 /// A run of `n` days starting at `start`, for the city on screen.
@@ -311,13 +359,18 @@ pub fn use_range(
     s: AppState,
     start: impl Fn() -> String + Send + Sync + 'static,
     n: i32,
-) -> LocalResource<Result<Vec<DayRecord>, String>> {
-    // Key the fetch on a memo so that a change of city, start date or reload always refetches.
-    let key = Memo::new(move |_| (s.city.get(), start(), s.reload.get()));
-    LocalResource::new(move || {
-        let (c, st, _) = key.get();
-        async move { fetch_range(c, st, n).await }
-    })
+) -> Fresh<(String, String), Vec<DayRecord>> {
+    // The key covers city and start date, so a change of either refetches and hides the old answer at once.
+    let key = Memo::new(move |_| (s.city.get(), start()));
+    let res = LocalResource::new(move || {
+        let (c, st) = key.get();
+        let _ = s.reload.get();
+        async move {
+            let out = fetch_range(c.clone(), st.clone(), n).await;
+            ((c, st), out)
+        }
+    });
+    Fresh { res, key }
 }
 
 /// Hash route: `#/<view>[/<date>]`.

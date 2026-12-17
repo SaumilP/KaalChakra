@@ -1,13 +1,14 @@
 // Applies the saved appearance choices before first paint so a chosen theme never flashes the other one.
 // Shared by the app (index.html) and every static page (apps/web/pages/build.mjs). It must stay a plain external
-// script: the CSP forbids inline scripts. Only reads the kc_theme and kc_motion keys listed in PREFS (see the
+// script: the CSP forbids inline scripts. Only reads the kc_theme, kc_motion and kc_text keys listed in PREFS (see the
 // privacy page); no data leaves the device. To add a preference, add one line to PREFS.
 (function () {
   var r = document.documentElement;
   var PREFS = [
     // [localStorage key, html attribute, allowed values]
     ["kc_theme", "data-theme", ["light", "dark"]],
-    ["kc_motion", "data-motion", ["reduce"]]
+    ["kc_motion", "data-motion", ["reduce"]],
+    ["kc_text", "data-text", ["large", "xl"]]
   ];
   try {
     PREFS.forEach(function (p) {

@@ -64,3 +64,7 @@ details[open] summary{margin-bottom:.4rem}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:2rem}
 .pager a{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;min-height:44px}
 th,td{overflow-wrap:anywhere}@media (max-width:480px){table{font-size:.85rem}th,td{padding:6px}}
+
+/* Text size chosen in the app (kc_text) applies to the info pages too. */
+:root[data-text=large]{font-size:125%}
+:root[data-text=xl]{font-size:150%}

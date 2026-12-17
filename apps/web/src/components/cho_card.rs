@@ -28,15 +28,15 @@ fn clock_min(w: f64) -> i32 {
     (w * 1440.0).round() as i32
 }
 
-pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl IntoView {
+pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool, wd: u8) -> impl IntoView {
     let n = slots.len().max(1) as f64;
     let (cx, cy, ro, ri) = (120.0, 120.0, 112.0, 64.0);
     let start = slots.first().map(|(_, w)| w.start).unwrap_or(0.0);
     let end = slots.last().map(|(_, w)| w.end).unwrap_or(0.0);
     let span = format!(
         "{} – {}",
-        i18n::clock(l, clock_min(start)),
-        i18n::clock(l, clock_min(end))
+        i18n::clock_day(l, clock_min(start), wd),
+        i18n::clock_day(l, clock_min(end), wd)
     );
     let segs = slots
         .iter()
@@ -67,7 +67,7 @@ pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl 
             view! {
                 <li class="cr">
                     <span class="ct">
-                        {format!("{} – {}", i18n::clock(l, clock_min(w.start)), i18n::clock(l, clock_min(w.end)))}
+                        {format!("{} – {}", i18n::clock_day(l, clock_min(w.start), wd), i18n::clock_day(l, clock_min(w.end), wd))}
                     </span>
                     <span class="cn"><i class=format!("cd {}", kind_class(*k))></i><a class="learn-link" href=crate::util::cho_learn_href(l, Some(*k as u8))>{i18n::choghadiya(l, *k as u8)}</a></span>
                 </li>

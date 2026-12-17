@@ -9,29 +9,29 @@ use calendar_data::DayRecord;
 use i18n::Lang;
 use leptos::prelude::*;
 
-fn range_text(l: Lang, w: Window) -> String {
+fn range_text(l: Lang, w: Window, wd: u8) -> String {
     format!(
         "{} – {}",
-        i18n::clock(l, (w.start * 1440.0).round() as i32),
-        i18n::clock(l, (w.end * 1440.0).round() as i32)
+        i18n::clock_day(l, (w.start * 1440.0).round() as i32, wd),
+        i18n::clock_day(l, (w.end * 1440.0).round() as i32, wd)
     )
 }
 
-fn win_row(label: &'static str, w: Window, l: Lang, good: bool) -> impl IntoView {
+fn win_row(label: &'static str, w: Window, l: Lang, good: bool, wd: u8) -> impl IntoView {
     view! {
         <li class=if good { "win good" } else { "win bad" }>
             <span>{t(l, label)}</span>
-            <span class="time">{range_text(l, w)}</span>
+            <span class="time">{range_text(l, w, wd)}</span>
         </li>
     }
 }
 
-fn limb_row(key: &'static str, name: &'static str, ends: i32, l: Lang) -> impl IntoView {
+fn limb_row(key: &'static str, name: &'static str, ends: i32, l: Lang, wd: u8) -> impl IntoView {
     view! {
         <li class="limb">
             <span class="k">{t(l, key)}</span>
             <span class="v">{name}</span>
-            <span class="e">{i18n::until(l, ends)}</span>
+            <span class="e">{i18n::until_day(l, ends, wd)}</span>
         </li>
     }
 }
@@ -100,10 +100,10 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
             <section class="card">
                 <h4>{t(l, "panchang")}</h4>
                 <ul class="plain">
-                    {limb_row("tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l)}
-                    {limb_row("nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l)}
-                    {limb_row("yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l)}
-                    {limb_row("karana", i18n::karana(l, d.karana.index), d.karana.ends, l)}
+                    {limb_row("tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l, d.weekday)}
+                    {limb_row("nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l, d.weekday)}
+                    {limb_row("yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l, d.weekday)}
+                    {limb_row("karana", i18n::karana(l, d.karana.index), d.karana.ends, l, d.weekday)}
                 </ul>
                 <details class="why">
                     <summary>{t(l, "why")}</summary>
@@ -146,18 +146,18 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
             <section class="card kaalcard">
                 <h4>{t(l, "kaal")}</h4>
                 <ul class="plain">
-                    {win_row("rahu", muhurat::rahu_kaal(d.weekday, rise, set), l, false)}
-                    {win_row("yamaganda", muhurat::yamaganda(d.weekday, rise, set), l, false)}
-                    {win_row("gulika", muhurat::gulika(d.weekday, rise, set), l, false)}
+                    {win_row("rahu", muhurat::rahu_kaal(d.weekday, rise, set), l, false, d.weekday)}
+                    {win_row("yamaganda", muhurat::yamaganda(d.weekday, rise, set), l, false, d.weekday)}
+                    {win_row("gulika", muhurat::gulika(d.weekday, rise, set), l, false, d.weekday)}
                 </ul>
                 <h4>{t(l, "shubh_time")}</h4>
                 <ul class="plain">
-                    {win_row("abhijit", muhurat::abhijit(rise, set), l, true)}
-                    {win_row("brahma", muhurat::brahma_muhurta(rise), l, true)}
+                    {win_row("abhijit", muhurat::abhijit(rise, set), l, true, d.weekday)}
+                    {win_row("brahma", muhurat::brahma_muhurta(rise), l, true, d.weekday)}
                 </ul>
             </section>
-            {super::cho_card::cho_card(l, day_slots, false)}
-            {super::cho_card::cho_card(l, night_slots, true)}
+            {super::cho_card::cho_card(l, day_slots, false, d.weekday)}
+            {super::cho_card::cho_card(l, night_slots, true, d.weekday)}
         </div>
     }
 }

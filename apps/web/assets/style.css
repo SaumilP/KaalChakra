@@ -933,3 +933,54 @@ h1,h2,h3{text-wrap:balance}
 .foot-btn:hover{background:rgba(255,255,255,.12)}
 .foot-btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .share-dialog .share-card h4{display:none}
+
+/* ---- reliable timing: loading label, explainer ---------------------------------------------------------- */
+.loading-city{margin:0 0 var(--s-2);font-weight:700;color:var(--ink)}
+.lt-city{display:none}
+.why-time{margin-top:var(--s-4);padding:var(--s-3) var(--s-4)}
+.why-time summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.why-time p{margin:var(--s-2) 0 0;color:var(--muted);max-width:60em}
+.text-btn{font-weight:800;min-width:44px;justify-content:center;cursor:pointer}
+
+/* ---- text size (Settings > Text size, or A / A+ in the top bar) -------------------------------------- */
+:root[data-text=large]{font-size:125%}
+:root[data-text=xl]{font-size:150%}
+:root[data-text]{--muted:#3F474D}
+@media (prefers-color-scheme:dark){:root[data-text]:not([data-theme=light]){--muted:#D3D7D9}}
+:root[data-text=large][data-theme=dark],:root[data-text=xl][data-theme=dark]{--muted:#D3D7D9}
+:root[data-text] .btn,:root[data-text] .pill,:root[data-text] .seg,:root[data-text] .icon-btn,:root[data-text] .tab,:root[data-text] .navlink{min-height:48px}
+:root[data-text] .tab{min-height:56px}
+/* nothing that tells the time may be cut off, and long Gujarati labels wrap */
+:root[data-text] .city-name,:root[data-text] .tithi,:root[data-text] .up-date span,:root[data-text] .sc-m b,:root[data-text] .sc-m i,
+:root[data-text] .chip,:root[data-text] .ns-t *{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;max-width:none}
+:root[data-text] .city-btn{height:auto;min-height:48px;padding-top:6px;padding-bottom:6px}
+:root[data-text] .top{flex-wrap:wrap;height:auto;row-gap:var(--s-2)}
+:root[data-text] .brand-tag,:root[data-text] .desk-only{display:none}
+/* Today: one column, the date and the current or next timing first, the welcome art last */
+:root[data-text] .view-today{display:flex;flex-direction:column}
+:root[data-text] .view-today .today-main{order:1;min-height:0;display:flex;flex-direction:column}
+:root[data-text] .view-today .why-time{order:2}
+:root[data-text] .view-today .upcoming{order:3;min-height:0}
+:root[data-text] .view-today .intro{order:4}
+:root[data-text] .lt-city{display:block;order:-1;margin:var(--s-2) 0;font-family:var(--f-display);font-weight:var(--fw-d);font-size:var(--t-lg);color:var(--primary)}
+:root[data-text] .today-main .bento{display:contents}
+:root[data-text] .today-main .bento>*,:root[data-text] .today-main .bento .quad>*{grid-column:auto;grid-row:auto;margin-top:var(--s-3)}
+:root[data-text] .today-main .hero{order:0}
+:root[data-text] .today-main .nowstrip{order:1;grid-template-columns:minmax(0,1fr)}
+:root[data-text] .today-main .hero-stage{order:30}
+:root[data-text] .ns{align-items:flex-start}
+:root[data-text] .ns-t{display:flex}
+:root[data-text] .quick{grid-template-columns:minmax(0,1fr)}
+:root[data-text] .up-grid{grid-template-columns:minmax(0,1fr)}
+:root[data-text] .intro{min-height:0}
+:root[data-text] .intro-text{max-width:none}
+:root[data-text] .intro-art{position:static;width:min(100%,320px)}
+:root[data-text] .win{flex-wrap:wrap}
+:root[data-text] .win .time{white-space:normal}
+:root[data-text] .limb{grid-template-columns:minmax(0,1fr);gap:2px}
+:root[data-text] .limb .e{font-size:var(--t-md)}
+:root[data-text] .plimb{grid-template-columns:28px minmax(0,1fr);grid-template-areas:"i k" "i v" "i e"}
+:root[data-text] .plimb .e{text-align:left;font-size:var(--t-md)}
+:root[data-text] .card,:root[data-text] .detail{min-width:0;max-width:100%}
+:root[data-text] .cr{grid-template-columns:minmax(0,1fr);gap:2px}
+:root[data-text] .ct{white-space:normal}

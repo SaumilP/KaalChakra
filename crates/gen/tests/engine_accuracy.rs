@@ -151,3 +151,29 @@ fn limb_times_on_daylight_saving_switch_days_use_the_offset_at_that_instant() {
         );
     }
 }
+
+#[test]
+fn london_days_carry_the_offset_in_force_and_night_runs_past_midnight() {
+    // Clocks go forward on 2026-03-29 and back on 2026-10-25: each record states the offset of its own day.
+    let y = year("london", 2026);
+    let off = |date: &str| y.days.iter().find(|d| d.date == date).unwrap().utc_offset;
+    assert_eq!((off("2026-03-28"), off("2026-03-29")), (0, 60));
+    assert_eq!((off("2026-10-24"), off("2026-10-25")), (60, 0));
+    // The night after sunset ends at the next sunrise, which lies after local midnight (minutes beyond 1440), so
+    // every view must name that later day; the web app does so with `i18n::clock_day`.
+    for date in [
+        "2026-03-28",
+        "2026-03-29",
+        "2026-10-24",
+        "2026-10-25",
+        "2026-06-21",
+    ] {
+        let d = y.days.iter().find(|d| d.date == date).unwrap();
+        assert!(
+            d.next_sunrise > 1440,
+            "{date}: next sunrise {}",
+            d.next_sunrise
+        );
+        assert!(d.sunset < 1440 && d.sunrise < d.sunset, "{date}");
+    }
+}

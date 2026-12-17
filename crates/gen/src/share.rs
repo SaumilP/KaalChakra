@@ -129,7 +129,7 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
             esc(&clip(value.split(" (").next().unwrap_or(value), 22)),
             x + 28,
             y + 110,
-            i18n::until(lang, *ends),
+            i18n::until_day(lang, *ends, day.weekday),
         );
     }
 
