@@ -186,7 +186,7 @@ pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
             .get_untracked()
             .map(|el| el.get_bounding_client_rect().bottom() > 0.0)
             .unwrap_or(true);
-        live.set(on_screen && !hidden);
+        live.try_set(on_screen && !hidden);
     };
     window_event_listener(leptos::ev::scroll, move |_| check());
     window_event_listener_untyped("visibilitychange", move |_| check());
