@@ -84,7 +84,6 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
         (t, "#F29A2E")
     };
     // The four limbs as panchang boxes: label, name, and when it ends.
-    let until = i18n::ui(lang, "until");
     let limbs: [(&str, String, i32); 4] = [
         (
             "tithi",
@@ -116,7 +115,7 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
 <rect x=\"{x}\" y=\"{y}\" width=\"10\" height=\"124\" rx=\"5\" fill=\"#E0457B\"/>\
 <text x=\"{}\" y=\"{}\" font-size=\"24\" fill=\"#A34428\">{}</text>\
 <text x=\"{}\" y=\"{}\" font-size=\"{}\" fill=\"#2A1020\">{}</text>\
-<text x=\"{}\" y=\"{}\" font-size=\"24\" fill=\"#6B5E4F\">{} {}</text>",
+<text x=\"{}\" y=\"{}\" font-size=\"24\" fill=\"#6B5E4F\">{}</text>",
             x + 28,
             y + 36,
             i18n::ui(lang, key),
@@ -130,8 +129,7 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
             esc(&clip(value.split(" (").next().unwrap_or(value), 22)),
             x + 28,
             y + 110,
-            until,
-            clock(lang, *ends),
+            i18n::until(lang, *ends),
         );
     }
 

@@ -274,6 +274,19 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
     }
 }
 
+/// Link target in the choghadiya Learn guide: the guide itself, or the section for one kind (anchor ids are the
+/// English names, shared by every language's copy of the page).
+pub fn cho_learn_href(lang: Lang, kind: Option<u8>) -> String {
+    let base = learn_href(lang, "choghadiya");
+    match kind {
+        Some(k) => format!(
+            "{base}#{}",
+            ["udveg", "chal", "labh", "amrit", "kaal", "shubh", "rog"][(k % 7) as usize]
+        ),
+        None => base,
+    }
+}
+
 /// Learn guides exist as static pages; Gujarati has its own copy under `/gu/learn`, every other language reads the
 /// English pages (the i18n fallback). `slug` is empty for the index.
 pub fn learn_href(lang: Lang, slug: &str) -> String {
@@ -310,6 +323,16 @@ mod tests {
         assert_eq!(days_in_month(2024, 2), 29);
         assert_eq!(add_months("2026-01-31", 1), "2026-02-28");
         assert_eq!(week_start("2026-12-16"), "2026-12-13");
+    }
+
+    #[test]
+    fn choghadiya_links_point_at_kind_sections() {
+        assert_eq!(cho_learn_href(Lang::En, None), "/learn/choghadiya");
+        assert_eq!(
+            cho_learn_href(Lang::Gu, Some(3)),
+            "/gu/learn/choghadiya#amrit"
+        );
+        assert_eq!(cho_learn_href(Lang::Hi, Some(4)), "/learn/choghadiya#kaal");
     }
 
     #[test]

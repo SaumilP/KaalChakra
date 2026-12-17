@@ -248,6 +248,17 @@ pub fn clock(lang: Lang, minutes: i32) -> String {
     format!("{part} {t}")
 }
 
+/// "until <time>" in the language's own word order: English puts the word first ("until 10:21 AM"); every other
+/// supported language is postpositional, so the time comes first and the word follows ("સવારે ૧૦:૨૧ સુધી").
+pub fn until(lang: Lang, minutes: i32) -> String {
+    let (word, time) = (ui(lang, "until"), clock(lang, minutes));
+    if lang == Lang::En {
+        format!("{word} {time}")
+    } else {
+        format!("{time} {word}")
+    }
+}
+
 /// True if `key` is declared as falling back to English for languages without their own text.
 fn falls_back(key: &str) -> bool {
     keys::FALLBACK_TO_EN.contains(&key)
@@ -355,6 +366,31 @@ pub fn why(lang: Lang, key: &'static str) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn until_puts_the_time_before_the_word_except_in_english() {
+        let m = 10 * 60 + 21;
+        assert_eq!(
+            until(Lang::Gu, m),
+            format!("{} {}", clock(Lang::Gu, m), ui(Lang::Gu, "until"))
+        );
+        assert_eq!(until(Lang::Gu, m), "સવારે ૧૦:૨૧ સુધી");
+        assert_eq!(
+            until(Lang::En, m),
+            format!("{} {}", ui(Lang::En, "until"), clock(Lang::En, m))
+        );
+        for l in [
+            Lang::Hi,
+            Lang::Mr,
+            Lang::Ta,
+            Lang::Te,
+            Lang::Kn,
+            Lang::Ml,
+            Lang::Bn,
+        ] {
+            assert!(until(l, m).ends_with(ui(l, "until")), "{l:?}");
+        }
+    }
 
     #[test]
     fn digits_and_numbers() {

@@ -909,3 +909,11 @@ h1,h2,h3{text-wrap:balance}
 @media (min-width:721px){.share-card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.share-card .sh-body{padding:var(--s-4)}}
 @media (prefers-reduced-motion:reduce){.sh-btn{transition:none}}
 .crash{position:fixed;z-index:90;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;padding:14px 16px;text-align:center;font-weight:700;color:#fff;background:#B42318;border-radius:var(--r-lg);box-shadow:var(--shadow-3);text-decoration:none}
+
+/* links from every choghadiya mention to the Learn guide */
+.learn-link{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.learn-link:hover,.learn-link:focus-visible{color:var(--primary);text-decoration-style:solid}
+.ns-t strong .learn-link{text-decoration-color:var(--muted)}
+.cho-head .cho-learn{margin-left:auto;font-size:var(--t-xs);font-weight:600;white-space:nowrap}
+.cl-link{cursor:pointer}
+.cl-link:focus-visible .cl{text-decoration:underline}

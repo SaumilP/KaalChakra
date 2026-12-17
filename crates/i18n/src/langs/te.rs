@@ -163,6 +163,7 @@ pub static DATA: Data = Data {
         ("yoga", "యోగం"),
         ("karana", "కరణం"),
         ("until", "వరకు"),
+        ("cho_learn", "చౌఘడియా గురించి తెలుసుకోండి"),
         ("samvat", "విక్రమ సంవత్"),
         ("shaka", "శక సంవత్"),
         ("panchang", "పంచాంగం"),

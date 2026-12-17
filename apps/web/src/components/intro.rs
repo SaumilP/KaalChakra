@@ -249,7 +249,7 @@ fn limb(
             <span class="pico">{icon(kind)}</span>
             <span class="k">{t(l, key)}</span>
             <span class="v">{name}</span>
-            <span class="e">{format!("{} {}", t(l, "until"), i18n::clock(l, ends))}</span>
+            <span class="e">{i18n::until(l, ends)}</span>
         </li>
     }
 }
@@ -544,55 +544,85 @@ pub fn now_strip(s: AppState, d: &DayRecord) -> impl IntoView {
         .cloned();
     let rahu = muhurat::rahu_kaal(d.weekday, rise, set);
     let (rs, re) = (min(rahu.start), min(rahu.end));
-    let tile =
-        |cls: &'static str, ico: &'static str, label: &'static str, value: String, sub: String| {
-            view! {
-                <li class=format!("ns {cls}")>
-                    <span class="ns-i">{icon(ico)}</span>
-                    <span class="ns-t"><b>{label}</b><strong>{value}</strong><i>{sub}</i></span>
-                </li>
-            }
+    let tile = |cls: &'static str,
+                ico: &'static str,
+                label: &'static str,
+                value: String,
+                sub: String,
+                href: Option<String>| {
+        let value = match href {
+            Some(h) => view! { <a class="learn-link" href=h>{value}</a> }.into_any(),
+            None => value.into_any(),
         };
+        view! {
+            <li class=format!("ns {cls}")>
+                <span class="ns-i">{icon(ico)}</span>
+                <span class="ns-t"><b>{label}</b><strong>{value}</strong><i>{sub}</i></span>
+            </li>
+        }
+    };
+    // Each tile carries the minute it starts so the strip reads in time order, left to right.
     let now_tile = running.map(|(k, w)| {
         let cls = if k.is_auspicious() { "good" } else { "bad" };
-        tile(
-            cls,
-            "chogh",
-            t(l, "cho_now"),
-            i18n::choghadiya(l, k as u8).to_string(),
-            format!("{} {}", t(l, "until"), i18n::clock(l, min(w.end))),
+        (
+            min(w.start),
+            tile(
+                cls,
+                "chogh",
+                t(l, "cho_now"),
+                i18n::choghadiya(l, k as u8).to_string(),
+                i18n::until(l, min(w.end)),
+                Some(crate::util::cho_learn_href(l, Some(k as u8))),
+            )
+            .into_any(),
         )
     });
     let rahu_tile = (now < re).then(|| {
         let running = now >= rs;
-        tile(
-            "bad",
-            "moon",
-            t(l, "rahu"),
-            if running {
-                t(l, "cho_now").to_string()
-            } else {
-                format!("{} – {}", i18n::clock(l, rs), i18n::clock(l, re))
-            },
-            if running {
-                format!("{} {}", t(l, "until"), i18n::clock(l, re))
-            } else {
-                String::new()
-            },
+        (
+            rs,
+            tile(
+                "bad",
+                "moon",
+                t(l, "rahu"),
+                if running {
+                    t(l, "cho_now").to_string()
+                } else {
+                    format!("{} – {}", i18n::clock(l, rs), i18n::clock(l, re))
+                },
+                if running {
+                    i18n::until(l, re)
+                } else {
+                    String::new()
+                },
+                None,
+            )
+            .into_any(),
         )
     });
     let next_tile = upcoming.map(|(k, w)| {
-        tile(
-            "good",
-            "sun",
-            t(l, "next_good"),
-            i18n::choghadiya(l, k as u8).to_string(),
-            format!(
-                "{} – {}",
-                i18n::clock(l, min(w.start)),
-                i18n::clock(l, min(w.end))
-            ),
+        (
+            min(w.start),
+            tile(
+                "good",
+                "sun",
+                t(l, "next_good"),
+                i18n::choghadiya(l, k as u8).to_string(),
+                format!(
+                    "{} – {}",
+                    i18n::clock(l, min(w.start)),
+                    i18n::clock(l, min(w.end))
+                ),
+                Some(crate::util::cho_learn_href(l, Some(k as u8))),
+            )
+            .into_any(),
         )
     });
-    view! { <ul class="nowstrip plain" aria-label=t(l, "next_good")>{now_tile}{rahu_tile}{next_tile}</ul> }.into_any()
+    let mut tiles: Vec<(i32, AnyView)> = [now_tile, rahu_tile, next_tile]
+        .into_iter()
+        .flatten()
+        .collect();
+    tiles.sort_by_key(|(start, _)| *start); // stable: ties keep the running-first order
+    let tiles = tiles.into_iter().map(|(_, v)| v).collect_view();
+    view! { <ul class="nowstrip plain" aria-label=t(l, "next_good")>{tiles}</ul> }.into_any()
 }

@@ -45,6 +45,7 @@ pub static DATA: Data = Data {
         ("yoga", "Yoga"),
         ("karana", "Karana"),
         ("until", "until"),
+        ("cho_learn", "Learn about choghadiya"),
         ("samvat", "Vikram Samvat"),
         ("shaka", "Shaka Samvat"),
         ("panchang", "Panchang"),

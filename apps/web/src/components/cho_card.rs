@@ -55,9 +55,11 @@ pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl 
             let (tx, ty) = arc(cx, cy, (ro + ri) / 2.0, (a0 + a1) / 2.0);
             view! {
                 <path class=format!("cs {}", kind_class(*k)) d=d/>
-                <text class="cl" x=format!("{tx:.1}") y=format!("{ty:.1}") text-anchor="middle" dominant-baseline="central">
-                    {i18n::choghadiya(l, *k as u8)}
-                </text>
+                <a href=crate::util::cho_learn_href(l, Some(*k as u8)) class="cl-link" aria-label=i18n::choghadiya(l, *k as u8)>
+                    <text class="cl" x=format!("{tx:.1}") y=format!("{ty:.1}") text-anchor="middle" dominant-baseline="central">
+                        {i18n::choghadiya(l, *k as u8)}
+                    </text>
+                </a>
             }
         })
         .collect_view();
@@ -69,7 +71,7 @@ pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl 
                     <span class="ct">
                         {format!("{} – {}", i18n::clock(l, clock_min(w.start)), i18n::clock(l, clock_min(w.end)))}
                     </span>
-                    <span class="cn"><i class=format!("cd {}", kind_class(*k))></i>{i18n::choghadiya(l, *k as u8)}</span>
+                    <span class="cn"><i class=format!("cd {}", kind_class(*k))></i><a class="learn-link" href=crate::util::cho_learn_href(l, Some(*k as u8))>{i18n::choghadiya(l, *k as u8)}</a></span>
                 </li>
             }
         })
@@ -90,6 +92,7 @@ pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl 
                 <span class="cho-ico">{icon(if night { "moon" } else { "sun" })}</span>
                 <h4>{bi_ui(l, title)}</h4>
                 <span class="cho-span">{span}</span>
+                <a class="learn-link cho-learn" href=crate::util::cho_learn_href(l, None)>{t(l, "cho_learn")}</a>
             </div>
             <div class="cho-body">
                 <svg class="cho-ring" viewBox="0 0 240 240" role="img" aria-label=t(l, "cho_wheel")>
