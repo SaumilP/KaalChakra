@@ -162,6 +162,26 @@ pub fn wheel(l: Lang, tithi: Option<u8>, night: bool) -> impl IntoView {
     }
 }
 
+/// Which festival symbols today's welcome band may show: clay diyas only on the Diwali days, kites only on Uttarayan.
+/// An ordinary day shows neither. Ids are listed on purpose; the generic `motif()` icon also marks other observances
+/// (for example the Jain Chaudas and Gregorian New Year) that are not Diwali.
+fn festival_motifs(day: &Option<DayRecord>) -> (bool, bool) {
+    const DIWALI: [&str; 6] = [
+        "dhanteras",
+        "kali_chaudas",
+        "diwali",
+        "jain_diwali",
+        "bestu_varas",
+        "labh_pancham",
+    ];
+    const UTTARAYAN: [&str; 3] = ["uttarayan", "vasi_uttarayan", "makar_sankranti"];
+    let has = |list: &[&str]| {
+        day.as_ref()
+            .is_some_and(|d| d.festivals.iter().any(|id| list.contains(&id.as_str())))
+    };
+    (has(&DIWALI), has(&UTTARAYAN))
+}
+
 /// Welcome band. Headline in the reader's language, the other language as the subline.
 pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
     let tithi = day.as_ref().map(|d| d.tithi.index);
@@ -172,6 +192,7 @@ pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
         phase_at(minutes_now_in(tz), d.sunrise, d.sunset, d.polar.as_deref())
     });
     let night = phase == Some(Phase::Night);
+    let (diyas, kites) = festival_motifs(&day);
     let phase_slug = phase.map(Phase::slug).unwrap_or("day");
     let l = s.lang.get();
     let o = other(l);
@@ -195,8 +216,8 @@ pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
     window_event_listener_untyped("visibilitychange", move |_| check());
     view! {
         <section class="intro" class:night=night aria-labelledby="intro-h">
-            <div class=format!("bd bd-{phase_slug}") class:paused=move || !live.get() aria-hidden="true">{super::scene::sky()}</div>
-            <div class=format!("bd bd-fg bd-{phase_slug}") class:paused=move || !live.get() aria-hidden="true">{super::scene::ground()}</div>
+            <div class=format!("bd bd-{phase_slug}") class:paused=move || !live.get() aria-hidden="true">{super::scene::sky(kites)}</div>
+            <div class=format!("bd bd-fg bd-{phase_slug}") class:paused=move || !live.get() aria-hidden="true">{super::scene::ground(diyas)}</div>
             <div class="intro-text">
                 <p class="eyebrow">{t(l, "intro_eyebrow")}</p>
                 <h1 id="intro-h">{t(l, "intro_h")}</h1>
