@@ -55,7 +55,7 @@ pub fn TopBar() -> impl IntoView {
     view! {
         <header class="top">
             <a class="brand" href="#/today">
-                <img src="/icons/icon.svg" alt="" width="40" height="40"/>
+                <img src="/icons/icon.svg?v=2" alt="" width="40" height="40"/>
                 <span class="brand-text">
                     <span class="brand-name">{move || t(s.lang.get(), "app_name")}</span>
                     <span class="brand-tag" aria-hidden="true">{move || t(s.lang.get(), "tagline")}</span>

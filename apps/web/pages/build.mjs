@@ -56,15 +56,16 @@ function layout({ slug, title, description, body, noindex = false, lang = "en", 
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${site}/share/brand.png">
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=2">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/${cssName}">
+  <script src="/theme-init.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">${ui.skip}</a>
   <header class="top">
-    <a class="brand" href="/"><img src="/icons/icon.svg" width="36" height="36" alt=""><span><strong>KaalChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
+    <a class="brand" href="/"><img src="/icons/icon.svg?v=2" width="36" height="36" alt=""><span><strong>KaalChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
     <nav aria-label="Primary"><a href="/">${ui.cal}</a><a href="${ui.learnHref}">${ui.learn}</a><a href="/help">${ui.help}</a><a href="/about">${ui.about}</a></nav>
   </header>
   <main id="main" class="page">
@@ -165,7 +166,7 @@ for (const f of files) {
   const html = readFileSync(join(out, f), "utf8");
   const bad = (m) => problems.push(`${f}: ${m}`);
   if (/\sstyle\s*=/i.test(html)) bad("inline style attribute (CSP forbids it)");
-  if (/<script[\s>]/i.test(html)) bad("script tag (pages are script-free)");
+  if ([...html.matchAll(/<script\b[^>]*>/gi)].some(([t]) => t !== '<script src="/theme-init.js">')) bad("script tag other than the shared /theme-init.js");
   for (const [tag] of html.matchAll(/<(link|img|iframe|source)\b[^>]*>/gi)) {
     if (/(src|href)="https?:/i.test(tag) && !/rel="canonical"/.test(tag) && !(/rel="alternate" hreflang=/.test(tag) && tag.includes(`href="${site}/`))) bad(`third-party resource: ${tag}`);
   }

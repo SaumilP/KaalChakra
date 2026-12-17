@@ -381,7 +381,7 @@ pub fn share_page_html(
 <meta name=\"twitter:title\" content=\"{title}\">\n<meta name=\"twitter:description\" content=\"{desc}\">\n\
 <meta name=\"twitter:image\" content=\"{img}\">\n<meta name=\"twitter:image:alt\" content=\"{alt}\">\n\
 <meta name=\"theme-color\" content=\"#141A22\">\n\
-<link rel=\"icon\" type=\"image/svg+xml\" href=\"/icons/icon.svg\">\n\
+<link rel=\"icon\" type=\"image/svg+xml\" href=\"/icons/icon.svg?v=2\">\n\
 <link rel=\"stylesheet\" href=\"/s/share.css\">\n</head>\n\
 <body><main><img src=\"{img}\" width=\"{w}\" height=\"{h}\" alt=\"{alt}\"><a class=\"go\" href=\"{app}\">{go}</a></main></body></html>\n",
         lang = if gu { "gu" } else { "en" },
