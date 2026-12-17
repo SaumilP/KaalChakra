@@ -902,8 +902,8 @@ h1,h2,h3{text-wrap:balance}
 .sh-btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 .sh-g{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.8rem;line-height:1}
 .sh-ico .ico-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sh-btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
-.sh-btn.wa .sh-g{background:#fff;color:#1f8f4e}
+.sh-btn.wa{background:#17703c;border-color:#17703c;color:#fff}
+.sh-btn.wa .sh-g{background:#fff;color:#17703c}
 .sh-native{background:var(--primary-solid);border-color:transparent;color:var(--on-primary)}
 .sh-live{min-height:1.2em;margin:8px 0 0;font-size:var(--t-sm);color:var(--muted)}
 @media (min-width:721px){.share-card{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.share-card .sh-body{padding:var(--s-4)}}
