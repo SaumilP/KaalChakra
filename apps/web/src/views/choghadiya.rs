@@ -263,8 +263,8 @@ pub fn ChoghadiyaView() -> impl IntoView {
                                 <line class="tick" x1=format!("{sx0:.1}") y1=format!("{sy0:.1}") x2=format!("{sx1:.1}") y2=format!("{sy1:.1}")/>
                                 {needle}
                                 <circle class="hub" cx=C cy=C r="5"/>
-                                <text class="dial-c" x=C y="140" text-anchor="middle">{move || t(s.lang.get(), "sunrise")}</text>
-                                <text class="dial-c big" x=C y="160" text-anchor="middle">{i18n::clock(l, d.sunrise)}</text>
+                                <text class="dial-c" x=C y="174" text-anchor="middle">{move || t(s.lang.get(), "sunrise")}</text>
+                                <text class="dial-c big" x=C y="196" text-anchor="middle">{i18n::clock(l, d.sunrise)}</text>
                             </svg>
                             <p class="muted dial-note">{move || t(s.lang.get(), "cho_note")}</p>
                         </div>

@@ -10,6 +10,7 @@ use components::banners::Banners;
 use components::city_picker::CityPicker;
 use components::footer::Footer;
 use components::panel::{view_has_panel, DayPanel};
+use components::share::ShareDialog;
 use components::topbar::{TabBar, TopBar};
 use i18n::Lang;
 use leptos::prelude::*;
@@ -155,6 +156,7 @@ fn App() -> impl IntoView {
         <Footer/>
         <TabBar/>
         <CityPicker/>
+        <ShareDialog/>
         <p class="sr" aria-live="polite" role="status">{move || s.announce.get()}</p>
     }
 }

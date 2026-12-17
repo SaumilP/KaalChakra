@@ -31,7 +31,6 @@ pub fn TodayView() -> impl IntoView {
                                 {intro::moon_card(s, &d)}
                                 {intro::fest_card(s, &days)}
                             </div>
-                            {crate::components::share::share_bar(s, &d)}
                             {intro::quicklinks(s)}
                             <div class="today-detail">{day_detail_ex(s, d.clone(), true)}</div>
                             </div>

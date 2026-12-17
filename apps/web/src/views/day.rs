@@ -40,7 +40,7 @@ pub fn DayView() -> impl IntoView {
                     view! {
                         <h1 class="day-title">{title_of(&d, l)}</h1>
                         <p class="lunar-line">{lunar_line(&d, l)}</p>
-                        {crate::components::share::share_bar(s, &d)}
+                        {crate::components::share::share_button(s, "share-btn", "btn ghost share-open")}
                         {day_detail(s, d)}
                     }
                 })

@@ -58,6 +58,10 @@ pub fn Footer() -> impl IntoView {
                     </a>
                     <p>"A free, open-source Panchang calendar for the Gujarati community and everyone who follows the Indian calendar."</p>
                     <p class="foot-note">{i18n::ui(Lang::En, "verify")}</p>
+                    <button id="share-btn" class="foot-btn" aria-haspopup="dialog" on:click=move |_| s.share_open.set(true)>
+                        <span aria-hidden="true">"↗"</span>
+                        <span>"Share today's Panchang"</span>
+                    </button>
                 </div>
                 {col("Explore", explore)}
                 <nav class="foot-col" aria-label="Project">
