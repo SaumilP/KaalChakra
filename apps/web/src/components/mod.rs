@@ -2,6 +2,7 @@ pub mod banners;
 pub mod cho_card;
 pub mod city_picker;
 pub mod day_detail;
+pub mod festive_art;
 pub mod filters;
 pub mod footer;
 pub mod intro;

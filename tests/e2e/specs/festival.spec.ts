@@ -63,3 +63,41 @@ test("a festival chip on a day opens that festival's page", async ({ page, reque
   // The Festivals tab stays current while a festival page is open.
   expect(await page.locator('a[href="#/festivals"][aria-current="page"]').count()).toBeGreaterThan(0);
 });
+
+test("each festival has its own scene: kites for Uttarayan, the diya only for Diwali", async ({ page }) => {
+  await openApp(page, "en");
+  await open(page, "uttarayan");
+  await expect(page.locator("svg.fa-kite")).toBeVisible();
+  await expect(page.locator("svg.fa-diya")).toHaveCount(0);
+  await open(page, "diwali");
+  await expect(page.locator("svg.fa-diya")).toBeVisible();
+  await open(page, "christmas");
+  await expect(page.locator("svg.fa-tree")).toBeVisible();
+});
+
+test("a major festival day gets the celebration layout, an ordinary day does not", async ({ page }) => {
+  await openApp(page, "en");
+  await page.goto("/#/day/2026-12-25");
+  const hero = page.locator(".view-day .day-hero");
+  await expect(hero).toBeVisible({ timeout: 20_000 });
+  await expect(hero).toHaveClass(/fd-hol/);
+  await expect(hero.locator("h1.day-title")).toBeVisible();
+  await expect(hero.locator("svg.fa-tree")).toBeVisible();
+  await hero.locator("a.dh-main").click();
+  await expect(page).toHaveURL(/#\/festival\/christmas/);
+  await page.goto("/#/day/2026-12-20");
+  await expect(page.locator(".view-day h1.day-title")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".view-day .day-hero")).toHaveCount(0);
+  await expect(page.locator(".view-day svg.fa-diya")).toHaveCount(0);
+});
+
+test("the Festivals list rows are tradition-coloured and open the festival page", async ({ page }) => {
+  await openApp(page, "en");
+  await page.goto("/#/festivals");
+  const row = page.locator(".view-fest li.fl").first();
+  await expect(row).toBeVisible({ timeout: 20_000 });
+  await expect(row).toHaveClass(/fd-(hindu|guj|jain|vrat|hol)/);
+  await row.locator("a.chip").first().click();
+  await expect(page).toHaveURL(/#\/festival\//);
+  await expect(page.locator(".view-festival h1")).toBeVisible();
+});

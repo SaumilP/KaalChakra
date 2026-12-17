@@ -1,5 +1,5 @@
 use crate::components::filters::FilterBar;
-use crate::components::{chips, period_nav, resource_view, visible};
+use crate::components::{chip_links, period_nav, resource_view, visible};
 use crate::state::{use_year, AppState};
 use crate::util::*;
 use calendar_data::{FIRST_YEAR, LAST_YEAR};
@@ -56,6 +56,10 @@ pub fn FestivalsView() -> impl IntoView {
     };
     view! {
         <section class="view view-fest">
+            <div class="fl-hero" aria-hidden="true">
+                {crate::components::festive_art::scene_of("flower")}
+                <i></i><i></i><i></i><i></i><i></i>
+            </div>
             {period_nav(
                 s,
                 title,
@@ -133,6 +137,7 @@ pub fn FestivalsView() -> impl IntoView {
                     })
                     .map(|(d, xs)| {
                         let date = d.date.clone();
+                        let kind = kind_class(&xs[0]);
                         let header = (month_of(&date) != last_month).then(|| {
                             last_month = month_of(&date);
                             view! {
@@ -143,23 +148,38 @@ pub fn FestivalsView() -> impl IntoView {
                         });
                         view! {
                             {header}
-                            <li>
-                                <a
-                                    class="row"
-                                    href=format!("#/day/{date}")
-                                    on:click={
-                                        let date = date.clone();
-                                        move |_| s.focus.set(date.clone())
-                                    }
-                                >
-                                    <span class="rd">{i18n::number(l, day_of(&date) as i64)}</span>
+                            <li class=format!("fl {kind}")>
+                                // Not one big link: the chips open the festival page, the date and lunar day open the day.
+                                <div class="row">
+                                    <a
+                                        class="rd"
+                                        href=format!("#/day/{date}")
+                                        aria-label=format!(
+                                            "{} {}",
+                                            i18n::weekday(l, d.weekday),
+                                            long_date(l, &date)
+                                        )
+                                        on:click={
+                                            let date = date.clone();
+                                            move |_| s.focus.set(date.clone())
+                                        }
+                                    >
+                                        {i18n::number(l, day_of(&date) as i64)}
+                                    </a>
                                     <span class="rw">{i18n::weekday_short(l, d.weekday)}</span>
-                                    <span class="rn chips wrap">{chips(&xs, l)}</span>
-                                    <span class="rt">
+                                    <span class="rn chips wrap">{chip_links(&xs, l)}</span>
+                                    <a
+                                        class="rt"
+                                        href=format!("#/day/{date}")
+                                        on:click={
+                                            let date = date.clone();
+                                            move |_| s.focus.set(date.clone())
+                                        }
+                                    >
                                         {i18n::month(l, d.month, d.adhik)} " " {i18n::paksha(l, d.paksha == 0)} " "
                                         {i18n::number(l, d.tithi_in_paksha as i64)}
-                                    </span>
-                                </a>
+                                    </a>
+                                </div>
                             </li>
                         }
                     })
@@ -172,4 +192,13 @@ pub fn FestivalsView() -> impl IntoView {
             })}
         </section>
     }
+}
+
+fn long_date(l: i18n::Lang, date: &str) -> String {
+    format!(
+        "{} {} {}",
+        i18n::number(l, day_of(date) as i64),
+        i18n::gregorian_month(l, month_of(date)),
+        i18n::number(l, year_of(date) as i64)
+    )
 }

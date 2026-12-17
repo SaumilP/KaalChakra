@@ -14,16 +14,6 @@ use std::collections::HashMap;
 const OTHER_LANGS: [&str; 7] = ["hi", "mr", "ta", "te", "kn", "ml", "bn"];
 
 /// Page colour class for a festival (same precedence as `chip_class`).
-fn kind_class(f: &FestivalInfo) -> &'static str {
-    match chip_class(f) {
-        "chip jain" => "fd-jain",
-        "chip vrat" => "fd-vrat",
-        "chip holiday" => "fd-hol",
-        "chip gujarati" => "fd-guj",
-        _ => "fd-hindu",
-    }
-}
-
 /// A run of consecutive days of one festival (a multi-day festival is one run).
 #[derive(Clone)]
 struct Run {
@@ -337,18 +327,12 @@ fn page(
         }
     });
 
-    view! {
-        <header
-            class="fd-hero"
-            on:pointermove=tilt
-            on:pointerleave=untilt
-        >
-            <div class="fd-bg"></div>
-            <div class="fd-depth" aria-hidden="true">
-                <div class=move || format!("fd-tilt rx{} ry{}", rx.get(), ry.get())>
-                    <div class="fd-layer fd-back">
-                        <svg class="fd-motif" viewBox="0 0 200 200">
-                            <g fill="none" stroke="currentColor" stroke-width="1.2">
+    let art = crate::components::festive_art::kind(&f.id);
+    let scene = crate::components::festive_art::scene_of(art);
+    let rangoli = (art == "diya").then(|| {
+        view! {
+            <svg class="fd-motif" viewBox="0 0 200 200">
+                <g fill="none" stroke="currentColor" stroke-width="1.2">
                                 <circle cx="100" cy="100" r="18"/>
                                 <circle cx="100" cy="100" r="38"/>
                                 <circle cx="100" cy="100" r="62"/>
@@ -365,36 +349,34 @@ fn page(
                                     <ellipse cx="100" cy="46" rx="7" ry="24" transform="rotate(315 100 100)"/>
                                 </g>
                             </g>
-                        </svg>
-                    </div>
-                    <div class="fd-layer fd-front">
-                        <svg class="fd-diya" viewBox="0 0 300 220">
-                            <defs>
-                                <radialGradient id="fd-glow" cx="50%" cy="38%" r="55%">
-                                    <stop offset="0" stop-color="#FFD27A" stop-opacity=".9"/>
-                                    <stop offset=".5" stop-color="#F59E0B" stop-opacity=".25"/>
-                                    <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
-                                </radialGradient>
-                                <linearGradient id="fd-clay" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0" stop-color="#C77A3A"/>
-                                    <stop offset="1" stop-color="#6B3414"/>
-                                </linearGradient>
-                            </defs>
-                            <circle class="fd-halo" cx="150" cy="86" r="130" fill="url(#fd-glow)"/>
-                            <g class="fd-flame">
-                                <path d="M150 26c18 24 22 42 12 58-6 9-18 9-24 0-10-16-6-34 12-58z" fill="#FFB02E"/>
-                                <path d="M150 52c8 12 10 22 5 30-3 5-9 5-12 0-5-8-1-18 7-30z" fill="#FFF3C2"/>
-                            </g>
-                            <path d="M60 118c0 44 38 72 90 72s90-28 90-72z" fill="url(#fd-clay)"/>
-                            <path d="M60 118h180" stroke="#F0B268" stroke-width="5" stroke-linecap="round"/>
-                            <ellipse cx="150" cy="198" rx="70" ry="9" fill="#000" opacity=".35"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
+            </svg>
+        }
+    });
+    let embers = crate::components::festive_art::has_embers(art).then(|| {
+        view! {
             <div class="fd-embers" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
+        }
+    });
+    view! {
+        <header
+            class="fd-hero"
+            on:pointermove=tilt
+            on:pointerleave=untilt
+        >
+            <div class="fd-bg"></div>
+            <div class="fd-depth" aria-hidden="true">
+                <div class=move || format!("fd-tilt rx{} ry{}", rx.get(), ry.get())>
+                    <div class="fd-layer fd-back">
+                        {rangoli}
+                    </div>
+                    <div class=format!("fd-layer fd-front fd-art-{art}")>
+                        {scene}
+                    </div>
+                </div>
+            </div>
+            {embers}
             <div class="fd-scrim"></div>
             <div class="fd-copy">
                 <a class="fd-crumb" href="#/festivals">{"← "}{t(l, "festival_view")}</a>
