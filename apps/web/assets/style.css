@@ -1082,3 +1082,67 @@ h1,h2,h3{text-wrap:balance}
 :root[data-motion=reduce] .fd-tilt{transform:none!important}
 :root[data-motion=reduce] .fd-embers{display:none}
 @media print{.fd-hero{min-height:0;background:none;color:#000}.fd-depth,.fd-embers,.fd-bg,.fd-scrim{display:none}.fd-copy h1,.fd-crumb,.fd-eyebrow{color:#000}}
+
+/* welcome band backdrop: temple on hills, clay diyas, kites, birds, clouds and fireflies by time of day */
+.bd{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.bd::before{content:"";position:absolute;inset:0}
+.bd-fg{z-index:1}.bd-fg::before{display:none}
+.bd-dawn::before{background:linear-gradient(180deg,rgba(59,63,122,.16),rgba(255,176,120,.32))}
+.bd-day::before{background:linear-gradient(180deg,rgba(79,155,224,.14),rgba(252,233,200,.22))}
+.bd-dusk::before{background:linear-gradient(180deg,rgba(53,48,107,.2),rgba(255,150,90,.34))}
+.bd-sky,.bd-ground{position:absolute;display:block}
+.bd-sky{inset:0;width:100%;height:100%}
+.bd-ground{left:0;right:0;bottom:0;width:100%;height:46%;min-height:190px}
+@media (min-width:900px){.bd-ground{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%);mask-image:linear-gradient(90deg,transparent 0,transparent 30%,#000 52%)}}
+.bd-dawn{--h1:#6B4A55;--h2:#4A3342;--s1:#F3C9A0;--s2:#A98A86;--s3:#4A3342;--lit:.6;--bird:#3a2a33}
+.bd-day{--h1:#7C9C86;--h2:#5B7F6C;--s1:#E6D6B9;--s2:#B8AE98;--s3:#6C7F72;--lit:0;--bird:#2b1a12}
+.bd-dusk{--h1:#4A2F4E;--h2:#2E2038;--s1:#F1B98C;--s2:#9C7080;--s3:#2E2038;--lit:.85;--bird:#3a2a33}
+.bd-night{--h1:#1B2442;--h2:#0D1226;--s1:#55639F;--s2:#2F3B6E;--s3:#141B38;--lit:1;--bird:#fff}
+.bd-s1{stop-color:var(--s1)}.bd-s2{stop-color:var(--s2)}.bd-s3{stop-color:var(--s3)}
+.bd-hill.h1{fill:var(--h1)}.bd-hill.h2{fill:var(--h2)}
+.bd-shadow{fill:rgba(0,0,0,.25)}
+.bd-stone{stroke:rgba(0,0,0,.25);stroke-width:1}
+.bd-lines path{fill:none;stroke:rgba(0,0,0,.22);stroke-width:1.2}
+.bd-pillars rect{fill:rgba(0,0,0,.28)}
+.bd-door{fill:#FFC46B;opacity:var(--lit)}.bd-door.side{opacity:calc(var(--lit)*.7)}
+.bd-flag{fill:#E86A2C}
+.bd-toran{fill:none;stroke:#E8A33D;stroke-width:2.2}
+.bd-pool{fill:rgba(0,0,0,.25)}.bd-bowl{stroke:#6a2c10;stroke-width:1}
+.bd-rim{fill:#F2B27A;stroke:#8f3f1c;stroke-width:1}.bd-oil{fill:#4a2210}
+.bd-shine{fill:none;stroke:#FBD3A5;stroke-width:1.4;opacity:.55}
+.bd-wick{fill:none;stroke:#2b1a12;stroke-width:2;stroke-linecap:round}
+.bd-core{fill:#6aa8ff;opacity:.55}
+.bd-day .bd-glow{opacity:.25}.bd-dawn .bd-glow,.bd-dusk .bd-glow,.bd-night .bd-glow{opacity:.8}
+.bd-kites,.bd-birds,.bd-flies,.bd-clouds{opacity:0;transition:opacity .6s}
+.bd-day .bd-kites{opacity:.95}
+.bd-dawn .bd-birds,.bd-day .bd-birds,.bd-dusk .bd-birds{opacity:1}
+.bd-night .bd-flies{opacity:1}
+.bd-dawn .bd-clouds{opacity:.45}.bd-day .bd-clouds{opacity:.65}.bd-dusk .bd-clouds{opacity:.4}.bd-night .bd-clouds{opacity:.08}
+.bd-cloud{fill:#fff}
+.bd-kb{fill:#E8553D;stroke:#fff;stroke-width:1.2}.bd-kite.k1 .bd-kb{fill:#F2B134}.bd-kite.k2 .bd-kb{fill:#3FA7A0}.bd-kite.k3 .bd-kb{fill:#7B5EA7}
+.bd-kl{fill:none;stroke:#fff;stroke-width:1.2}
+.bd-birds{--bo:.6}.bd-bird path{fill:none;stroke:var(--bird);stroke-width:3;stroke-linecap:round}
+.bd-fly{fill:#FFE38A}
+.bd-kite{transform-box:fill-box;transform-origin:50% 0;animation:bd-sway 5s ease-in-out infinite alternate}
+.bd-kite.k1{animation-duration:6s}.bd-kite.k2{animation-duration:7s}.bd-kite.k3{animation-duration:8s}
+.bd-bird{animation:bd-fly 42s linear infinite}
+.bd-bird.b1{animation-duration:48s;animation-delay:-9s}.bd-bird.b2{animation-duration:54s;animation-delay:-18s}.bd-bird.b3{animation-duration:60s;animation-delay:-27s}.bd-bird.b4{animation-duration:66s;animation-delay:-36s}
+.bd-bird path{transform-box:fill-box;transform-origin:50% 100%;animation:bd-flap .8s ease-in-out infinite}
+.bd-cloud.c1{animation:bd-cloud 110s linear infinite;animation-delay:-45s}.bd-cloud.c2{animation:bd-cloud 160s linear infinite;animation-delay:-90s}
+.bd-fly{animation:bd-firefly 9s ease-in-out infinite}
+.bd-fly.f1{animation-duration:11s;animation-delay:-2s}.bd-fly.f2{animation-duration:8s;animation-delay:-4s}.bd-fly.f3{animation-duration:12s;animation-delay:-6s}.bd-fly.f4{animation-duration:10s;animation-delay:-3s}.bd-fly.f5{animation-duration:13s;animation-delay:-7s}
+.bd-flame{transform-box:fill-box;transform-origin:50% 100%;animation:bd-flick 1.8s ease-in-out infinite}
+.bd-flame.fl1{animation-duration:2.2s;animation-delay:-.4s}.bd-flame.fl2{animation-duration:1.6s;animation-delay:-.9s}.bd-flame.fl3{animation-duration:2.5s;animation-delay:-1.3s}
+.bd-glow{animation:bd-pulse 2.6s ease-in-out infinite alternate}.bd-glow.g1{animation-delay:-.8s}.bd-glow.g2{animation-delay:-1.6s}
+.bd-flag{transform-box:fill-box;transform-origin:0 50%;animation:bd-flag 2.6s ease-in-out infinite}
+@keyframes bd-sway{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-14px)}}
+@keyframes bd-fly{from{transform:translate(-100px,0)}to{transform:translate(1760px,-30px)}}
+@keyframes bd-flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+@keyframes bd-cloud{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}
+@keyframes bd-firefly{0%,100%{transform:translate(0,0);opacity:0}25%{opacity:1}50%{transform:translate(26px,-22px);opacity:.25}75%{opacity:1}}
+@keyframes bd-flick{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.9,1.16) skewX(2deg)}60%{transform:scale(1.05,.93) skewX(-2deg)}}
+@keyframes bd-pulse{from{opacity:.55}to{opacity:.9}}
+@keyframes bd-flag{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8)}}
+.bd.paused *{animation-play-state:paused!important}
+:root[data-text] .bd{display:none}
+@media (max-width:899px){.bd-ground{height:32%;min-height:150px}.bd-day .bd-kites{opacity:0}}

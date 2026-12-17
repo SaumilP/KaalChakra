@@ -107,3 +107,6 @@ festival chips on the day page (Festivals and vrat card), and from "Around the s
   tilt of the depth layers that follows the pointer (classes `rx0..4`/`ry0..4`, no inline styles, mouse and pen only). Off on phones, under `prefers-reduced-motion` and
   with Settings > Motion = reduce. No animation library or particle engine is shipped (the design preview used motion.dev and Phaser; both are MIT but add 90 KB and 1.5 MB).
 - Art is original (SVG diya and rangoli); no stock photos, no third-party origins.
+
+## Welcome band backdrop (scene.rs)
+Behind the headline and wheel: an upper layer (clouds, kites by day, birds at dawn/day/dusk, fireflies at night) and a foreground (hills, a Gujarati-style temple, nine clay diyas) drawn above the wheel. The phase (dawn, day, dusk, night) comes from the city's local time (`phase_at`) and sets colours through `.bd-<phase>` classes, so there are no inline styles. All art is original SVG; motion is CSS transform/opacity only, paused when the band is off screen, removed by reduced motion and Settings > Motion, and hidden in large-text mode. Kites are hidden on phones and the foreground is shorter there. The foreground fades out under the headline on desktop. A standalone sample with the same art (using the Motion library) was reviewed first; the app uses CSS only, so no new dependency.
