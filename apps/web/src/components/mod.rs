@@ -82,7 +82,7 @@ pub fn resource_view<K, T, V>(
 ) -> impl IntoView
 where
     K: Clone + PartialEq + Send + Sync + 'static,
-    T: Clone + 'static,
+    T: Clone + crate::state::DiscCentre + 'static,
     V: IntoView + 'static,
 {
     move || match res.get() {

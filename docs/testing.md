@@ -19,7 +19,7 @@
 
 ## e2e suite
 - Specs cover month navigation, tabs, day sheet, filters, city and language switching, the privacy guardrail (only
-  `kc_lang`/`kc_city` plus the optional `kc_theme`/`kc_motion`/`kc_text`/`kc_digits`, no cookies), keyboard operation, offline PWA reloads, security headers and CSP, and axe.
+  `kc_lang`/`kc_city` plus the optional `kc_theme`/`kc_motion`/`kc_text`/`kc_digits`/`kc_sun`, no cookies), keyboard operation, offline PWA reloads, security headers and CSP, and axe.
 - `tests/e2e/serve.mjs` serves `dist/` with the headers from `vercel.json`, so tests run under the production CSP.
 - Run locally: `trunk build --release` in `apps/web`, generate data into `dist` (see `CLAUDE.md`), then
   `cd tests/e2e && npm ci && npx playwright install chromium && npm test`. In a container with a preinstalled Chromium set

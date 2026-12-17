@@ -31,6 +31,8 @@ prevailing at sunrise: `index` is 1-based and `ends` is when the limb ends. `mon
 (1 Chaitra .. 12 Phalguna), `paksha` 0 = Shukla (Sud) and 1 = Krishna (Vad). Festival ids in a day refer to
 `festivals.json`. The Rust types live in `crates/calendar-data`.
 
+Disc-centre variants (additive): `sunrise_c`, `sunset_c`, `next_sunrise_c`, `moonrise_c` and `moonset_c` are the same events for the centre of the Sun's or Moon's disc (refraction included); the plain fields are the upper edge, which is the default everywhere. Centre sunrise is about 1 to 3 minutes later and sunset 1 to 3 minutes earlier, which is how many printed almanacs list them. `rashi` is the sidereal Moon sign at sunrise (`index` 1 Mesha .. 12 Meena) with `ends`, the minute the Moon enters the next sign. The columnar file adds `sunrise_c`.. `moonset_c`, `rashi` and `rashi_ends`.
+
 Additive day fields (omitted when empty): `polar` is `midnight_sun` or `polar_night` when the Sun neither rises nor
 sets (sunrise and sunset are then nominal 06:00 and 18:00 mean solar time). `eclipses` lists solar and lunar
 eclipses whose greatest phase is on that date: `kind` (`solar`, `lunar`), `type` (`total`, `annular`, `hybrid`,

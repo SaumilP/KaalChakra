@@ -256,6 +256,26 @@ fn limb(
     }
 }
 
+/// Janma rashi (Moon sign) row: the sign at sunrise with its name letters, and when the Moon moves into the next.
+pub fn rashi_row(l: Lang, r: &calendar_data::LimbRecord, wd: u8) -> impl IntoView {
+    let next = r.index % 12 + 1;
+    view! {
+        <li class="plimb rashi">
+            <span class="pico">{icon("moon")}</span>
+            <span class="k">{t(l, "rashi")}</span>
+            <span class="v">
+                {i18n::rashi(l, r.index)} " "
+                <span class="rl" lang="gu">"(" {i18n::rashi_letters(r.index)} ")"</span>
+            </span>
+            <span class="e">{i18n::until_day(l, r.ends, wd)}</span>
+            <span class="n">
+                {t(l, "rashi_then")} " " {i18n::rashi(l, next)} " "
+                <span lang="gu">"(" {i18n::rashi_letters(next)} ")"</span>
+            </span>
+        </li>
+    }
+}
+
 pub fn panchang_card(s: AppState, d: &DayRecord) -> impl IntoView {
     let l = s.lang.get();
     view! {
@@ -264,6 +284,7 @@ pub fn panchang_card(s: AppState, d: &DayRecord) -> impl IntoView {
             <ul class="plain">
                 {limb("tithi", "tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l, d.weekday)}
                 {limb("nakshatra", "nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l, d.weekday)}
+                {d.rashi.as_ref().map(|r| rashi_row(l, r, d.weekday))}
                 {limb("yoga", "yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l, d.weekday)}
                 {limb("karana", "karana", i18n::karana(l, d.karana.index), d.karana.ends, l, d.weekday)}
             </ul>

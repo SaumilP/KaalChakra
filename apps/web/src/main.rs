@@ -83,6 +83,7 @@ fn App() -> impl IntoView {
         ("kc_theme", s.theme, "data-theme"),
         ("kc_motion", s.motion, "data-motion"),
         ("kc_text", s.text, "data-text"),
+        ("kc_sun", s.sun, "data-sun"),
     ] {
         Effect::new(move |_| {
             let v = sig.get();
