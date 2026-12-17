@@ -165,12 +165,14 @@ pub fn wheel(l: Lang, tithi: Option<u8>, night: bool) -> impl IntoView {
 /// Welcome band. Headline in the reader's language, the other language as the subline.
 pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
     let tithi = day.as_ref().map(|d| d.tithi.index);
-    let night = day.as_ref().is_some_and(|d| {
+    let phase = day.as_ref().map(|d| {
         let tz = calendar_data::city(&s.city.get_untracked())
             .map(|c| c.tz)
             .unwrap_or("Asia/Kolkata");
-        phase_at(minutes_now_in(tz), d.sunrise, d.sunset, d.polar.as_deref()) == Phase::Night
+        phase_at(minutes_now_in(tz), d.sunrise, d.sunset, d.polar.as_deref())
     });
+    let night = phase == Some(Phase::Night);
+    let phase_slug = phase.map(Phase::slug).unwrap_or("day");
     let l = s.lang.get();
     let o = other(l);
     let today = s.today_iso.get();
@@ -193,6 +195,8 @@ pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
     window_event_listener_untyped("visibilitychange", move |_| check());
     view! {
         <section class="intro" class:night=night aria-labelledby="intro-h">
+            <div class=format!("bd bd-{phase_slug}") class:paused=move || !live.get() aria-hidden="true">{super::scene::sky()}</div>
+            <div class=format!("bd bd-fg bd-{phase_slug}") class:paused=move || !live.get() aria-hidden="true">{super::scene::ground()}</div>
             <div class="intro-text">
                 <p class="eyebrow">{t(l, "intro_eyebrow")}</p>
                 <h1 id="intro-h">{t(l, "intro_h")}</h1>
