@@ -116,6 +116,7 @@ a{color:var(--primary)}
 .skip:focus{top:8px}
 .muted{color:var(--muted);margin:0}
 .print-only{display:none}
+.print-head,.print-foot{display:none}
 .wrap{flex-wrap:wrap}
 .bad-text{color:var(--bad)}
 
@@ -778,19 +779,46 @@ h1,h2,h3{text-wrap:balance}
 .cn{display:flex;align-items:center;gap:10px;font-weight:700}
 .cd{width:14px;height:14px;border-radius:50%;flex:none}
 
-/* ---- print: one clean month page ----------------------------------------------------------------------- */
+/* ---- print: A5 portrait month sheet with brand header, tidy grid and a marketing footer ------------------ */
+@page{size:A5 portrait;margin:7mm}
 @media print{
-  :root{--bg:#fff;--bg-2:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#999}
-  body{background:#fff;padding:0;color:#000}
-  .top,.tabbar,.banner,.filters,.period,.sheet,.scrim,.picker,.foot,.skip,.print-btn,.hero-stage{display:none!important}
-  .layout{padding:0;max-width:none}
+  :root{--bg:#fff;--bg-2:#fff;--surface:#fff;--ink:#242D35;--muted:#4a5258;--line:#c9bfae}
+  html,body{background:#fff!important;padding:0;margin:0;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.tabbar,.banner,.filters,.period,.sheet,.scrim,.picker,.foot,.skip,.print-btn,.hero-stage,.sky,.toast{display:none!important}
+  .layout{padding:0;max-width:none;margin:0}
+  .view-month{display:flex;flex-direction:column;height:188mm}
+  body,.layout{min-height:0!important}
+  .view-month>div:not(.print-head){flex:none}
+  .view-month .grid{align-content:start;flex:none}
   .print-only{display:block}
-  .print-title{font-family:var(--f-display);font-size:1.6rem;font-weight:700;margin:0 0 8px;text-align:center}
-  .grid{gap:2px}
-  .cell{box-shadow:none;border:1px solid #666;border-radius:0;min-height:88px;animation:none;break-inside:avoid;background:#fff;color:#000}
-  .cell .num,.cell .tithi,.cell .lunar{color:#000}
-  .chip{background:#fff!important;color:#000!important;border:1px solid #444;font-size:.62rem}
-  .dots{display:none!important}.chips{display:flex!important}.pk{display:inline!important}
+  .print-head{display:flex!important;align-items:center;gap:3mm;padding-bottom:2mm;border-bottom:.6mm solid #A34428}
+  .print-mark{width:11mm;height:11mm;flex:none}
+  .print-title{font-family:var(--f-display);font-size:15pt;font-weight:700;margin:0;color:#A34428;line-height:1.2}
+  .print-lunar{margin:1.5mm 0 2mm;text-align:center;font-size:8pt;font-weight:600;color:#8A3F12;letter-spacing:.02em}
+  .grid{gap:0;border:.3mm solid #b9ac96;border-radius:1.5mm;overflow:hidden}
+  .dow{background:#A34428;color:#fff!important;font-size:7.5pt;padding:1.2mm 0;border-radius:0}
+  .dow.sun{background:#8A3820}
+  .cell{box-shadow:none;border:0;border-right:.2mm solid #d8cfbf;border-bottom:.2mm solid #d8cfbf;border-radius:0;min-height:21mm;padding:1mm 1.2mm;animation:none;break-inside:avoid;background:#fff;color:var(--ink);overflow:hidden;gap:.4mm}
+  .cell:nth-child(7n+1){border-right:0}
+  .cell.blank{background:#f6f1e7}
+  .cell.sun{background:#fbf3ef}
+  .cell.has-fest{background:#fdf4e6}
+  .cell.today{box-shadow:none;background:#fff}
+  .num{font-size:11pt;line-height:1}
+  .cell.sun .num{color:#963F36}
+  .moon{top:.8mm;right:1.2mm;font-size:8pt}
+  .cell .tithi{font-size:5.6pt;color:#4a5258;white-space:normal;line-height:1.2}
+  .cell .lunar{font-size:5.6pt;color:#A34428}
+  .chip{background:none!important;color:#8A3F12!important;border:0;border-left:.5mm solid #D9822B;border-radius:0;padding:0 0 0 1mm;font-size:5.8pt;line-height:1.2;white-space:normal;font-weight:700}
+  .chip.vrat{color:#7F4A0E!important}.chip.jain{color:#2A5440!important;border-left-color:#35664D}.chip.holiday{color:#7C322B!important;border-left-color:#963F36}
+  .dots{display:none!important}.chips{display:flex!important;gap:.5mm}.pk{display:inline!important}
+  .print-foot{display:flex!important;align-items:center;gap:4mm;margin-top:auto;padding-top:2mm;flex:none;border-top:.6mm solid #A34428;break-inside:avoid}
+  .print-qr{width:18mm;height:18mm;box-sizing:border-box;flex:none;padding:1mm;background:#fff;border:.3mm solid #b9ac96;border-radius:1mm}
+  .print-foot-text p{margin:0}
+  .pf-brand{font-family:var(--f-display);font-weight:700;font-size:11pt;color:#A34428}
+  .pf-tag{font-size:7.5pt;color:#242D35}
+  .pf-url{font-size:8pt;font-weight:700;color:#8A3F12;margin-top:.8mm!important}
+  .pf-scan{font-size:6.5pt;color:#4a5258;margin-top:.5mm!important}
 }
 .view-explore .tiles>li{display:grid;min-width:0}
 .view-explore .tile{height:100%;box-sizing:border-box}

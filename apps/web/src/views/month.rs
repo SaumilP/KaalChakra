@@ -15,6 +15,7 @@ fn grid(s: AppState, yd: YearData) -> impl IntoView {
         .into_iter()
         .filter(|d| month_of(&d.date) == month)
         .collect();
+    let days_for_lunar = days.clone();
     let lead = days.first().map(|d| d.weekday as usize).unwrap_or(0);
     let head = (0..7u8)
         .map(|w| view! { <div class="dow" class:sun=move || w == 0 aria-hidden="true">{i18n::weekday_short(l, w)}</div> })
@@ -63,7 +64,15 @@ fn grid(s: AppState, yd: YearData) -> impl IntoView {
             }
         })
         .collect_view();
-    view! { <div class="grid" role="group" aria-label=format!("{} {}", i18n::gregorian_month(l, month), i18n::number(l, s.year.get() as i64))>{head}{blanks}{cells}</div> }
+    let mut lunar: Vec<String> = Vec::new();
+    for d in &days_for_lunar {
+        let m = i18n::month(l, d.month, d.adhik);
+        if lunar.last() != Some(&m) {
+            lunar.push(m);
+        }
+    }
+    let lunar_line = lunar.join(" · ");
+    view! { <p class="print-only print-lunar">{lunar_line}</p><div class="grid" role="group" aria-label=format!("{} {}", i18n::gregorian_month(l, month), i18n::number(l, s.year.get() as i64))>{head}{blanks}{cells}</div> }
 }
 
 fn on_key(s: AppState, e: web_sys::KeyboardEvent) {
@@ -128,7 +137,10 @@ pub fn MonthView() -> impl IntoView {
     };
     view! {
         <section class="view view-month">
-            <p class="print-only print-title">{print_title}</p>
+            <header class="print-only print-head">
+                <img class="print-mark" src="/icons/icon.svg" alt=""/>
+                <p class="print-title">{print_title}</p>
+            </header>
             {period_nav(
                 s,
                 move || {
@@ -152,6 +164,15 @@ pub fn MonthView() -> impl IntoView {
                     let _ = w.print();
                 }
             }>{move || t(s.lang.get(), "print")}</button>
+            <footer class="print-only print-foot">
+                <img class="print-qr" src="/qr.svg" alt=""/>
+                <div class="print-foot-text">
+                    <p class="pf-brand">"KaalChakra · કાળચક્ર"</p>
+                    <p class="pf-tag">"Free, open-source Gujarati Panchang calendar. No ads, no tracking."</p>
+                    <p class="pf-url">"kaal-chakra-kappa.vercel.app"</p>
+                    <p class="pf-scan">"Scan for today's tithi, festivals and choghadiya"</p>
+                </div>
+            </footer>
         </section>
     }
 }
