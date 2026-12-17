@@ -1,6 +1,7 @@
 pub mod choghadiya;
 pub mod day;
 pub mod explore;
+pub mod festival;
 pub mod festivals;
 pub mod month;
 pub mod moon;

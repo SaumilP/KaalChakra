@@ -19,6 +19,7 @@ use util::*;
 use views::choghadiya::ChoghadiyaView;
 use views::day::DayView;
 use views::explore::ExploreView;
+use views::festival::FestivalView;
 use views::festivals::FestivalsView;
 use views::month::MonthView;
 use views::moon::MoonView;
@@ -151,6 +152,7 @@ fn App() -> impl IntoView {
         View::Week => view! { <WeekView/> }.into_any(),
         View::Year => view! { <YearView/> }.into_any(),
         View::Festivals => view! { <FestivalsView/> }.into_any(),
+        View::Festival => view! { <FestivalView/> }.into_any(),
         View::Day => view! { <DayView/> }.into_any(),
         View::Explore => view! { <ExploreView/> }.into_any(),
         View::Choghadiya => view! { <ChoghadiyaView/> }.into_any(),

@@ -69,3 +69,9 @@ A test fails if a rule lacks a name in any of them or a name contains characters
 2. Gujarati-specific observances (Randhan Chhath, Vagh Baras, Tarnetar, Bestu Varas, Jain parva tithis), which are
    transliterated, not translated.
 3. Ekadashi names, and the words used for Adhik and Vaishnava.
+
+## Festival page strings (`fd_*` keys)
+Fourteen keys for the festival page (`fd_next`, `fd_upcoming`, `fd_about`, `fd_how`, `fd_how_text`, `fd_names`, `fd_related`, `fd_days`, `fd_no_dates`, `fd_not_found`,
+`fd_review`, `fd_desc_en`, `fd_all`, `fd_open_day`) are in all nine tables. Gujarati and English are written to match the rest of the interface; Hindi and Marathi are
+reviewed-style drafts; Tamil, Telugu, Kannada, Malayalam and Bengali are machine drafts like the other strings of those languages. `fd_how_text` has the placeholders
+`{lunar}` and `{city}`, and `fd_days` has `{n}`. The page shows the English festival description in every language except Gujarati and English, and says so.
