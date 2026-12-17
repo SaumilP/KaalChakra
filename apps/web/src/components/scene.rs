@@ -1,12 +1,13 @@
-//! The welcome band's living backdrop: a Gujarati-style temple on hills with clay diyas along the edge, and an
-//! upper layer of kites, birds, clouds and fireflies that follows the city's time of day. All drawings are original
+//! The welcome band's living backdrop: a Gujarati-style temple on hills with clouds, birds and (at night) fireflies,
+//! following the city's time of day. Festival symbols are not part of an ordinary day: clay diyas appear only on the
+//! Diwali days and kites only on Uttarayan (see `festival_motifs` in intro.rs). All drawings are original
 //! SVG; the motion is CSS only (transform/opacity), paused off screen and removed by reduced motion. Colours come from
 //! the `.bd-<phase>` classes in style.css, so no inline styles are needed.
 
 use leptos::prelude::*;
 
 /// Layers that sit behind the headline and the wheel. `phase` is one of `dawn`, `day`, `dusk`, `night`.
-pub fn sky() -> impl IntoView {
+pub fn sky(kites_on: bool) -> impl IntoView {
     let kites = (0..4)
         .map(|i| {
             let x = 820 + i * 220;
@@ -46,7 +47,7 @@ pub fn sky() -> impl IntoView {
     view! {
         <svg class="bd-sky" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" focusable="false">
             <g class="bd-clouds">{clouds}</g>
-            <g class="bd-kites">{kites}</g>
+            {kites_on.then(|| view! { <g class="bd-kites">{kites}</g> })}
             <g class="bd-birds">{birds}</g>
             <g class="bd-flies">{flies}</g>
         </svg>
@@ -54,7 +55,7 @@ pub fn sky() -> impl IntoView {
 }
 
 /// Foreground: hills, temple and diyas. Drawn above the wheel so the temple stands in front of it.
-pub fn ground() -> impl IntoView {
+pub fn ground(diyas_on: bool) -> impl IntoView {
     let diyas = (0..9)
         .map(|i| {
             let x = 130 + i * 170;
@@ -107,7 +108,7 @@ pub fn ground() -> impl IntoView {
                 <path class="bd-toran" d="M-44 -50Q0 -34 44 -50"/>
             </g>
             <path class="bd-hill h2" d="M0 255C250 205 450 265 700 235S1150 195 1400 245 1560 255 1600 235V340H0z"/>
-            {diyas}
+            {diyas_on.then(|| view! { <g class="bd-diyas">{diyas}</g> })}
         </svg>
     }
 }
