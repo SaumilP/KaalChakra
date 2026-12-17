@@ -56,15 +56,15 @@ function layout({ slug, title, description, body, noindex = false, lang = "en", 
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${site}/share/brand.png">
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=2">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/${cssName}">
 </head>
 <body>
   <a class="skip" href="#main">${ui.skip}</a>
   <header class="top">
-    <a class="brand" href="/"><img src="/icons/icon.svg" width="36" height="36" alt=""><span><strong>KaalChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
+    <a class="brand" href="/"><img src="/icons/icon.svg?v=2" width="36" height="36" alt=""><span><strong>KaalChakra</strong> <span class="gu" lang="gu">કાળચક્ર</span></span></a>
     <nav aria-label="Primary"><a href="/">${ui.cal}</a><a href="${ui.learnHref}">${ui.learn}</a><a href="/help">${ui.help}</a><a href="/about">${ui.about}</a></nav>
   </header>
   <main id="main" class="page">

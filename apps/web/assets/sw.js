@@ -1,13 +1,13 @@
 // KaalChakra service worker: the app shell works offline; data files are cached as they are used.
 // Pages and data go to the network first (with a short wait) so a deploy shows up on the next open and a stalled
 // mobile connection falls back to the cache instead of hanging. Hashed js/wasm/css are immutable, so cache first.
-const SHELL = "kc-shell-v2";
-const DATA = "kc-data-v2";
+const SHELL = "kc-shell-v3";
+const DATA = "kc-data-v3";
 const WAIT_MS = 4000;
 const HASHED = /-[0-9a-f]{16}[\w.-]*\.(?:js|wasm|css)$/;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/manifest.webmanifest", "/icons/icon.svg"])));
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(["/", "/manifest.webmanifest", "/icons/icon.svg?v=2"])));
   self.skipWaiting();
 });
 

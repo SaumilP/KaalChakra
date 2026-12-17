@@ -138,7 +138,7 @@ pub fn MonthView() -> impl IntoView {
     view! {
         <section class="view view-month">
             <header class="print-only print-head">
-                <img class="print-mark" src="/icons/icon.svg" alt=""/>
+                <img class="print-mark" src="/icons/icon.svg?v=2" alt=""/>
                 <p class="print-title">{print_title}</p>
             </header>
             {period_nav(
