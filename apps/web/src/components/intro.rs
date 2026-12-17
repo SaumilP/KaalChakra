@@ -183,7 +183,8 @@ pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
             .map(|d| d.hidden())
             .unwrap_or(false);
         let on_screen = node
-            .get_untracked()
+            .try_get_untracked()
+            .flatten()
             .map(|el| el.get_bounding_client_rect().bottom() > 0.0)
             .unwrap_or(true);
         live.try_set(on_screen && !hidden);

@@ -187,6 +187,8 @@ pub struct AppState {
     /// Bumped to refetch after an error.
     pub reload: RwSignal<u32>,
     pub picker_open: RwSignal<bool>,
+    /// The share popup (opened from the footer and the day page).
+    pub share_open: RwSignal<bool>,
     pub announce: RwSignal<String>,
     pub online: RwSignal<bool>,
     pub wide: RwSignal<bool>,
@@ -230,6 +232,7 @@ impl AppState {
             catalogue,
             reload: RwSignal::new(0),
             picker_open: RwSignal::new(false),
+            share_open: RwSignal::new(false),
             announce: RwSignal::new(String::new()),
             online: RwSignal::new(true),
             wide: RwSignal::new(false),
@@ -306,11 +309,13 @@ pub fn use_year(
 /// A run of `n` days starting at `start`, for the city on screen.
 pub fn use_range(
     s: AppState,
-    start: impl Fn() -> String + 'static,
+    start: impl Fn() -> String + Send + Sync + 'static,
     n: i32,
 ) -> LocalResource<Result<Vec<DayRecord>, String>> {
+    // Key the fetch on a memo so that a change of city, start date or reload always refetches.
+    let key = Memo::new(move |_| (s.city.get(), start(), s.reload.get()));
     LocalResource::new(move || {
-        let (c, st, _) = (s.city.get(), start(), s.reload.get());
+        let (c, st, _) = key.get();
         async move { fetch_range(c, st, n).await }
     })
 }

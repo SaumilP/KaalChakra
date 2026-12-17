@@ -5,7 +5,8 @@
 
 use crate::components::intro::icon;
 use crate::components::visible;
-use crate::state::AppState;
+use crate::components::{focus_id, resource_view};
+use crate::state::{use_range, AppState, View};
 use crate::util::*;
 use calendar_data::DayRecord;
 use i18n::Lang;
@@ -145,7 +146,7 @@ fn can_native_share() -> bool {
 }
 
 /// The share card for one day: a preview of the image people will receive, and the buttons.
-pub fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
+fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
     let l = s.lang.get();
     let sl = if l == Lang::Gu { Lang::Gu } else { Lang::En };
     let url = share_url(s, &d.date, l);
@@ -222,5 +223,65 @@ pub fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
                 <p class="sh-live" role="status">{move || if copied.get() { t(l, "share_copied") } else { "" }}</p>
             </div>
         </section>
+    }
+}
+
+/// A compact "Share" button that opens the share popup.
+pub fn share_button(s: AppState, id: &'static str, class: &'static str) -> impl IntoView {
+    view! {
+        <button id=id class=class aria-haspopup="dialog" on:click=move |_| s.share_open.set(true)>
+            <span class="sh-ico">{icon("share")}</span>
+            <span>{move || t(s.lang.get(), "share")}</span>
+        </button>
+    }
+}
+
+/// Popup with the picture card and the share buttons for the day on screen (the selected day, the day page's date,
+/// otherwise today).
+#[component]
+pub fn ShareDialog() -> impl IntoView {
+    let s = expect_context::<AppState>();
+    let date = Memo::new(move |_| match s.selected.get() {
+        Some(d) => d,
+        None if s.view.get() == View::Day => s.focus.get(),
+        None => s.today_iso.get(),
+    });
+    let range = use_range(s, move || date.get(), 1);
+    let close = move || {
+        s.share_open.set(false);
+        focus_id("share-btn".into());
+    };
+    Effect::new(move |_| {
+        if s.share_open.get() {
+            focus_id("share-close".into());
+        }
+    });
+    view! {
+        <Show when=move || s.share_open.get()>
+            <div class="scrim" on:click=move |_| close()></div>
+            <div
+                class="share-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-label=move || t(s.lang.get(), "share")
+                on:keydown=move |e: web_sys::KeyboardEvent| {
+                    if e.key() == "Escape" {
+                        e.prevent_default();
+                        close();
+                    }
+                }
+            >
+                <div class="picker-head">
+                    <h2>{move || t(s.lang.get(), "share")}</h2>
+                    <button id="share-close" class="icon-btn" aria-label=move || t(s.lang.get(), "close") on:click=move |_| close()>
+                        "×"
+                    </button>
+                </div>
+                {resource_view(s, range, 3, move |days| {
+                    let _ = s.lang.get();
+                    days.first().cloned().map(|d| share_bar(s, &d))
+                })}
+            </div>
+        </Show>
     }
 }
