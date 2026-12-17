@@ -961,7 +961,7 @@ h1,h2,h3{text-wrap:balance}
 :root[data-text] .view-today .today-main{order:1;min-height:0;display:flex;flex-direction:column}
 :root[data-text] .view-today .why-time{order:2}
 :root[data-text] .view-today .upcoming{order:3;min-height:0}
-:root[data-text] .view-today .intro{order:4}
+:root[data-text] .view-today .intro{order:0}
 :root[data-text] .lt-city{display:block;order:-1;margin:var(--s-2) 0;font-family:var(--f-display);font-weight:var(--fw-d);font-size:var(--t-lg);color:var(--primary)}
 :root[data-text] .today-main .bento{display:contents}
 :root[data-text] .today-main .bento>*,:root[data-text] .today-main .bento .quad>*{grid-column:auto;grid-row:auto;margin-top:var(--s-3)}
@@ -972,9 +972,11 @@ h1,h2,h3{text-wrap:balance}
 :root[data-text] .ns-t{display:flex}
 :root[data-text] .quick{grid-template-columns:minmax(0,1fr)}
 :root[data-text] .up-grid{grid-template-columns:minmax(0,1fr)}
-:root[data-text] .intro{min-height:0}
-:root[data-text] .intro-text{max-width:none}
-:root[data-text] .intro-art{position:static;width:min(100%,320px)}
+:root[data-text] .intro{min-height:0;padding:var(--s-4);margin-top:var(--s-2)}
+:root[data-text] .intro-text{max-width:none;gap:var(--s-2)}
+/* the welcome band stays first but short: its art, intro text and buttons would push the timings off the screen */
+:root[data-text] .intro h1{font-size:var(--t-xl)}
+:root[data-text] .intro-art,:root[data-text] .intro-sub,:root[data-text] .intro-alt,:root[data-text] .intro-cta{display:none}
 :root[data-text] .win{flex-wrap:wrap}
 :root[data-text] .win .time{white-space:normal}
 :root[data-text] .limb{grid-template-columns:minmax(0,1fr);gap:2px}

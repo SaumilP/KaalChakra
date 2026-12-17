@@ -59,10 +59,13 @@ test("large text: single column, city and date first, no clipped timings, 200% o
   await a.click();
   await expect(page.locator("html")).toHaveAttribute("data-text", "xl");
   expect(await page.evaluate(() => localStorage.getItem("kc_text"))).toBe("xl");
-  // City and date lead; the welcome band is below the timings.
-  const y = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y;
+  // The welcome band stays at the top but short (no art), then city and date, then the timings, all within a
+  // couple of screens even at extra-large text.
+  const y = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y + (await page.evaluate(() => scrollY));
+  expect(await y(".intro")).toBeLessThan(await y(".lt-city"));
   expect(await y(".lt-city")).toBeLessThan(await y(".bento .hero"));
-  expect(await y(".bento .hero")).toBeLessThan(await y(".intro"));
+  await expect(page.locator(".intro-art")).toBeHidden();
+  expect(await y(".nowstrip")).toBeLessThan(2400);
   // No horizontal scrolling at 360 px (reflow) and no ellipsised time.
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
