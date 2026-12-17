@@ -17,6 +17,7 @@ fn view_links(
                 let cur = s.view.get();
                 cur == v
                     || (v == View::Month && cur == View::Day)
+                    || (v == View::Festivals && cur == View::Festival)
                     || (v == View::Explore && cur.under_explore() && !tabs.contains(&cur))
             };
             view! {

@@ -39,6 +39,15 @@ pub fn chips(list: &[FestivalInfo], l: i18n::Lang) -> impl IntoView {
         .collect_view()
 }
 
+/// Festival chips that open the festival's own page (for places that are not already inside a link).
+pub fn chip_links(list: &[FestivalInfo], l: i18n::Lang) -> impl IntoView {
+    list.iter()
+        .map(|x| {
+            view! { <a class=chip_class(x) href=format!("#/festival/{}", x.id)>{fest_name(x, l)}</a> }
+        })
+        .collect_view()
+}
+
 /// Round dots standing in for chips on small screens.
 pub fn dots(list: &[FestivalInfo]) -> impl IntoView {
     list.iter()

@@ -93,3 +93,17 @@ The Today page is one 12-column CSS grid (`.bento`, 2 columns on tablets, 1 on p
 
 ## Right now strip
 Today shows a strip above the bento grid with the running choghadiya, Rahu kaal (running or next window) and the next auspicious interval (Amrit, Shubh or Labh). It is computed once per render from the city's local time (`intro::now_strip`) and is hidden on other days. On phones the tiles are compact and stacked. Before sunrise the running tile is omitted, because the previous night's intervals are not in today's record.
+
+## Festival page (Dec 2026)
+`#/festival/<id>` (`apps/web/src/views/festival.rs`, CSS block "Festival page" at the end of `style.css`) is one festival on its own page. Reached from the
+festival chips on the day page (Festivals and vrat card), and from "Around the same time" tiles on other festival pages.
+- **Colour follows the tradition**, with the same precedence as `chip_class` (Jain, Vrat, Holiday, Gujarati, else Hindu) and the filter palette tokens
+  `--c-hindu/--c-guj/--c-jain/--c-vrat/--c-hol`. The tradition is also written out as a tag, so colour is never the only cue. The hero stays dark in both themes.
+- **Content is data already served**: the catalogue (names in all 9 languages, `desc_gu`/`desc_en`, tags) and the next two years of day records. Next date, weekday,
+  Amanta month + paksha + tithi, sunrise, upcoming runs of days (a multi-day festival is one run), related festivals within 10 days. No new fields, no storage.
+  Other languages show the English description and say so (descriptions exist only in gu and en).
+- **The "how the date is decided" text is generic on purpose.** The catalogue does not carry each rule's `at` (udaya, madhyahna, ...), so the page does not claim one.
+- **Motion** is CSS only and transform-only: a flame flicker, halo breathing, rising embers, a very slow turning rangoli, an entrance for the title, and a 5 x 5 class-based
+  tilt of the depth layers that follows the pointer (classes `rx0..4`/`ry0..4`, no inline styles, mouse and pen only). Off on phones, under `prefers-reduced-motion` and
+  with Settings > Motion = reduce. No animation library or particle engine is shipped (the design preview used motion.dev and Phaser; both are MIT but add 90 KB and 1.5 MB).
+- Art is original (SVG diya and rangoli); no stock photos, no third-party origins.

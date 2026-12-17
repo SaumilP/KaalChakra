@@ -237,6 +237,20 @@ pub const KEYS: &[&str] = &[
     "rashi_letters",
     "rashi_then",
     "rashi_info",
+    "fd_next",
+    "fd_upcoming",
+    "fd_about",
+    "fd_how",
+    "fd_how_text",
+    "fd_names",
+    "fd_related",
+    "fd_days",
+    "fd_no_dates",
+    "fd_not_found",
+    "fd_review",
+    "fd_desc_en",
+    "fd_all",
+    "fd_open_day",
 ];
 
 /// Keys that non-Gujarati, non-English languages deliberately show in English until a native reviewer supplies text.

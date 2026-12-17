@@ -55,6 +55,8 @@ pub enum View {
     Week,
     Year,
     Festivals,
+    /// One festival's own page (`#/festival/<id>`).
+    Festival,
     Day,
     Explore,
     Choghadiya,
@@ -105,6 +107,7 @@ impl View {
             View::Week => "week",
             View::Year => "year",
             View::Festivals => "festivals",
+            View::Festival => "festival",
             View::Day => "day",
             View::Explore => "explore",
             View::Choghadiya => "choghadiya",
@@ -122,6 +125,7 @@ impl View {
             "week" => View::Week,
             "year" => View::Year,
             "festivals" => View::Festivals,
+            "festival" => View::Festival,
             "day" => View::Day,
             "explore" => View::Explore,
             "choghadiya" => View::Choghadiya,
@@ -139,7 +143,7 @@ impl View {
             View::Month => "month_view",
             View::Week => "week_view",
             View::Year => "year_view",
-            View::Festivals => "festival_view",
+            View::Festivals | View::Festival => "festival_view",
             View::Day => "day_view",
             View::Explore => "view_explore",
             View::Choghadiya => "view_chogh",
@@ -156,7 +160,7 @@ impl View {
             View::Month => "▦",
             View::Week => "☰",
             View::Year => "❖",
-            View::Festivals => "✦",
+            View::Festivals | View::Festival => "✦",
             View::Day => "◐",
             View::Explore => "⋯",
             View::Choghadiya => "◔",
@@ -195,6 +199,8 @@ pub struct AppState {
     pub can_install: RwSignal<bool>,
     /// Festival search text shared between the Festivals view and the Search page.
     pub fest_q: RwSignal<String>,
+    /// Id of the festival shown on its own page.
+    pub fest: RwSignal<String>,
     /// Nakshatra shown in the nakshatra page (1..=27).
     pub nak: RwSignal<u8>,
     /// Appearance choices kept on this device: `auto`, `light`, `dark` and `auto`, `reduce`.
@@ -248,6 +254,7 @@ impl AppState {
             wide: RwSignal::new(false),
             can_install: RwSignal::new(false),
             fest_q: RwSignal::new(String::new()),
+            fest: RwSignal::new(String::new()),
             nak: RwSignal::new(1),
             theme: RwSignal::new(pref_of("kc_theme", &["light", "dark"])),
             motion: RwSignal::new(pref_of("kc_motion", &["reduce"])),
@@ -415,6 +422,7 @@ pub fn route_string(s: &AppState) -> String {
     let v = s.view.get();
     match v {
         View::Day => format!("#/day/{}", s.focus.get()),
+        View::Festival => format!("#/festival/{}", s.fest.get()),
         View::Month => format!("#/month/{:04}-{:02}", s.year.get(), s.month.get()),
         View::Week => format!("#/week/{}", s.focus.get()),
         View::Moon => format!("#/moon/{}", s.focus.get()),
@@ -450,6 +458,17 @@ pub fn apply_route(s: &AppState, hash: &str) {
         }
         View::Week | View::Day if arg.len() == 10 && in_supported_range(arg) => {
             s.focus.set(arg.to_string());
+        }
+        View::Festival => {
+            // Ids are lowercase letters, digits and underscores; anything else is ignored.
+            if !arg.is_empty()
+                && arg.len() <= 64
+                && arg
+                    .bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+            {
+                s.fest.set(arg.to_string());
+            }
         }
         View::Nakshatra => {
             if let Ok(n) = arg.parse::<u8>() {

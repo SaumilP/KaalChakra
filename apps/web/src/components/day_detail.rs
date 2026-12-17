@@ -1,7 +1,7 @@
 //! Everything about one day: festivals, the five limbs, sun and moon, inauspicious and auspicious
 //! periods and both choghadiya tables. Shared by the side panel, the sheet and the day page.
 
-use crate::components::{chips, visible};
+use crate::components::{chip_links, visible};
 use crate::state::AppState;
 use crate::util::*;
 use calendar_data::muhurat::{self, Window};
@@ -113,7 +113,7 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                 {if fests.is_empty() {
                     view! { <p class="muted">{t(l, "none")}</p> }.into_any()
                 } else {
-                    view! { <p class="chips wrap">{chips(&fests, l)}</p> }.into_any()
+                    view! { <p class="chips wrap">{chip_links(&fests, l)}</p> }.into_any()
                 }}
             </section>
             <section class="card">
