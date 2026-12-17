@@ -55,11 +55,9 @@ pub fn cho_card(l: Lang, slots: Vec<(Choghadiya, Window)>, night: bool) -> impl 
             let (tx, ty) = arc(cx, cy, (ro + ri) / 2.0, (a0 + a1) / 2.0);
             view! {
                 <path class=format!("cs {}", kind_class(*k)) d=d/>
-                <a href=crate::util::cho_learn_href(l, Some(*k as u8)) class="cl-link" aria-label=i18n::choghadiya(l, *k as u8)>
-                    <text class="cl" x=format!("{tx:.1}") y=format!("{ty:.1}") text-anchor="middle" dominant-baseline="central">
-                        {i18n::choghadiya(l, *k as u8)}
-                    </text>
-                </a>
+                <text class="cl" x=format!("{tx:.1}") y=format!("{ty:.1}") text-anchor="middle" dominant-baseline="central">
+                    {i18n::choghadiya(l, *k as u8)}
+                </text>
             }
         })
         .collect_view();
