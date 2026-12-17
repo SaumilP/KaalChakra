@@ -54,6 +54,7 @@
   --ink:#242D35;--muted:#5E666B;--line:rgba(94,74,40,.17);--line-strong:rgba(36,45,53,.30);
   --primary:#A34428;--primary-solid:#A34428;--on-primary:#FFFFFF;
   --accent:#DCA45B;--saffron:#D9822B;--saffron-ink:#8A3F12;--teal:#35664D;--bad:#963F36;--good:#35664D;--celestial:#24364D;--neutral:#526579;
+  --c-hindu:#A34428;--c-guj:#2B5C9E;--c-jain:#1B6B58;--c-vrat:#8A5A00;--c-hol:#8E3A78;
   --ring:#235A96;--topbar:rgba(250,247,240,.88);--tabbar:rgba(255,255,255,.94);
   --good-bg:rgba(53,102,77,.12);--bad-bg:rgba(150,63,54,.10);
   --shadow-1:0 1px 2px rgba(60,40,20,.06),0 2px 8px rgba(60,40,20,.06);
@@ -70,6 +71,7 @@
   --bg:#141A22;--bg-2:#1A222D;--surface:#1F2833;--surface-2:#27323F;
   --ink:#F2EDE3;--muted:#B4B9BC;--line:rgba(255,255,255,.12);--line-strong:rgba(255,255,255,.28);
   --primary:#EBA588;--primary-solid:#B5502F;--accent:#E7B877;--saffron:#E39A4C;--saffron-ink:#F0B27A;--teal:#7FC4A0;--bad:#F0948A;--good:#7FC4A0;--celestial:#9DB3CF;--neutral:#9DB3CF;
+  --c-hindu:#EBA588;--c-guj:#8FB4EB;--c-jain:#6FCFB0;--c-vrat:#E7B84A;--c-hol:#D69BCB;
   --ring:#7FB2E6;--topbar:rgba(20,26,34,.86);--tabbar:rgba(26,34,45,.95);
   --good-bg:rgba(127,196,160,.14);--bad-bg:rgba(240,148,138,.14);
   --shadow-1:0 1px 2px rgba(0,0,0,.4);--shadow-2:0 8px 28px rgba(0,0,0,.5);--shadow-3:0 18px 50px rgba(0,0,0,.6);
@@ -78,6 +80,7 @@
   --bg:#141A22;--bg-2:#1A222D;--surface:#1F2833;--surface-2:#27323F;
   --ink:#F2EDE3;--muted:#B4B9BC;--line:rgba(255,255,255,.12);--line-strong:rgba(255,255,255,.28);
   --primary:#EBA588;--primary-solid:#B5502F;--accent:#E7B877;--saffron:#E39A4C;--saffron-ink:#F0B27A;--teal:#7FC4A0;--bad:#F0948A;--good:#7FC4A0;--celestial:#9DB3CF;--neutral:#9DB3CF;
+  --c-hindu:#EBA588;--c-guj:#8FB4EB;--c-jain:#6FCFB0;--c-vrat:#E7B84A;--c-hol:#D69BCB;
   --ring:#7FB2E6;--topbar:rgba(20,26,34,.86);--tabbar:rgba(26,34,45,.95);
   --good-bg:rgba(127,196,160,.14);--bad-bg:rgba(240,148,138,.14);
   --shadow-1:0 1px 2px rgba(0,0,0,.4);--shadow-2:0 8px 28px rgba(0,0,0,.5);--shadow-3:0 18px 50px rgba(0,0,0,.6);
@@ -176,10 +179,9 @@ main{min-width:0;outline:none}
 .toggle{flex:none;padding:0 14px;font-size:var(--t-sm);font-weight:700;color:var(--muted)}
 .toggle .tick{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;transition:background var(--dur)}
 .toggle.on{color:var(--ink);border-color:var(--line-strong);background:var(--surface)}
-.toggle.on .tick{background:var(--primary-solid);border-color:var(--primary-solid)}
-.toggle.k-vrat.on .tick{background:var(--saffron);border-color:var(--saffron)}
-.toggle.k-jain.on .tick{background:var(--teal);border-color:var(--teal)}
-.toggle.k-hol.on .tick{background:var(--bad);border-color:var(--bad)}
+.toggle .tick{border-color:var(--tc,currentColor)}
+.toggle.k-hindu{--tc:var(--c-hindu)}.toggle.k-guj{--tc:var(--c-guj)}.toggle.k-jain{--tc:var(--c-jain)}.toggle.k-vrat{--tc:var(--c-vrat)}.toggle.k-hol{--tc:var(--c-hol)}
+.toggle.on .tick{background:var(--tc,var(--primary-solid));border-color:var(--tc,var(--primary-solid))}
 
 /* ---- hero: time-of-day sky with the date panel over it ------------------------------------------------------ */
 .hero-stage{position:relative;animation:rise .6s var(--ease) both}
@@ -241,12 +243,15 @@ main{min-width:0;outline:none}
 .chip{display:inline-block;font-size:.75rem;font-weight:700;line-height:1.35;padding:1px 7px;border-radius:7px;background:var(--grad-chip);color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cell .chip{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 .chips.wrap .chip,.row .chip,.detail .chip{font-size:var(--t-sm);padding:3px 11px;border-radius:var(--r-pill);white-space:normal}
-.chip.vrat{background:linear-gradient(135deg,#9A5B13,#7F4A0E)}
-.chip.jain{background:linear-gradient(135deg,#35664D,#2A5440)}
-.chip.holiday{background:linear-gradient(135deg,#963F36,#7C322B)}
+.chip.vrat{background:linear-gradient(135deg,#8A5A00,#704900)}
+.chip.jain{background:linear-gradient(135deg,#1B6B58,#14544A)}
+.chip.holiday{background:linear-gradient(135deg,#8E3A78,#742F62)}
+.chip.gujarati{background:linear-gradient(135deg,#2B5C9E,#214A83)}
 .dots{display:none;gap:3px;justify-content:center;margin-top:2px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--primary-solid)}
-.dot.vrat{background:var(--saffron)}.dot.jain{background:var(--teal)}.dot.holiday{background:var(--bad)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c-hindu)}
+/* shape as well as colour, so the traditions stay apart without colour vision */
+.dot.gujarati{background:var(--c-guj);border-radius:2px}.dot.jain{background:var(--c-jain);border-radius:1px;transform:rotate(45deg)}
+.dot.vrat{background:var(--c-vrat);border-radius:50% 50% 0 50%}.dot.holiday{background:var(--c-hol);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 
 /* ---- month grid ----------------------------------------------------------------------------- */
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -811,7 +816,7 @@ h1,h2,h3{text-wrap:balance}
   .cell .tithi{font-size:5.6pt;color:#4a5258;white-space:normal;line-height:1.2}
   .cell .lunar{font-size:5.6pt;color:#A34428}
   .chip{background:none!important;color:#8A3F12!important;border:0;border-left:.5mm solid #D9822B;border-radius:0;padding:0 0 0 1mm;font-size:5.8pt;line-height:1.2;white-space:normal;font-weight:700}
-  .chip.vrat{color:#7F4A0E!important}.chip.jain{color:#2A5440!important;border-left-color:#35664D}.chip.holiday{color:#7C322B!important;border-left-color:#963F36}
+  .chip.vrat{color:#704900!important;border-left-color:#8A5A00}.chip.jain{color:#14544A!important;border-left-color:#1B6B58}.chip.holiday{color:#742F62!important;border-left-color:#8E3A78}.chip.gujarati{color:#214A83!important;border-left-color:#2B5C9E}
   .dots{display:none!important}.chips{display:flex!important;gap:.5mm}.pk{display:inline!important}
   .print-foot{display:flex!important;align-items:center;gap:4mm;margin-top:auto;padding-top:2mm;flex:none;border-top:.6mm solid #A34428;break-inside:avoid}
   .print-qr{width:18mm;height:18mm;box-sizing:border-box;flex:none;padding:1mm;background:#fff;border:.3mm solid #b9ac96;border-radius:1mm}
