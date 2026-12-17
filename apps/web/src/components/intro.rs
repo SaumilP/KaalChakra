@@ -494,7 +494,7 @@ pub fn quicklinks(s: AppState) -> impl IntoView {
     let o = other(l);
     let item = move |href: &'static str, ico: &'static str, key: &'static str| {
         view! {
-            <a class="ql" href=href>
+            <a class="ql" href=move || if href == "/learn" { crate::util::learn_href(l, "") } else { href.to_string() }>
                 <span class="ql-i">{icon(ico)}</span>
                 <span class="ql-t"><b>{t(l, key)}</b><span lang=o.code()>{t(o, key)}</span></span>
             </a>

@@ -9,7 +9,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const root = process.argv[2] ?? "dist";
 const cfg = JSON.parse(readFileSync(new URL("./pages.json", import.meta.url), "utf8"));
-const slugs = ["about", "help", "privacy", "cookies", "terms", "accessibility", "licences", "contact", "learn", ...cfg.learn.articles.map((a) => `learn/${a.slug}`)];
+const slugs = ["about", "help", "privacy", "cookies", "terms", "accessibility", "licences", "contact", "learn", ...cfg.learn.articles.map((a) => `learn/${a.slug}`), "gu/learn", ...cfg.learn.articles.map((a) => `gu/learn/${a.slug}`)];
 const types = { ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".xml": "application/xml", ".txt": "text/plain", ".webmanifest": "application/manifest+json" };
 const server = createServer(async (req, res) => {
   let p = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");

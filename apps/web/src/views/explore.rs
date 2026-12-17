@@ -28,7 +28,7 @@ pub fn ExploreView() -> impl IntoView {
                     .map(|(href, icon, title, desc)| {
                         view! {
                             <li>
-                                <a class="tile" href=href>
+                                <a class="tile" href=move || if href == "/learn" { learn_href(s.lang.get(), "") } else { href.to_string() }>
                                     <span class="tile-ico" aria-hidden="true">{crate::components::intro::icon(icon)}</span>
                                     <span class="tile-t">{move || t(s.lang.get(), title)}</span>
                                     <span class="tile-d muted">{move || t(s.lang.get(), desc)}</span>

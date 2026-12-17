@@ -128,4 +128,4 @@ after 2026.
 - **Nakshatra deity and symbol** (`i18n::nakshatra_lore`) follow the common Vedic tradition but sources differ for some (for example Ardra, Swati, Ashadha
   pairs); confirm against your family almanac before relying on them.
 - **Learn guides** (eight English articles in `apps/web/pages/content/learn/`): facts are standard conventions (12 degree tithi, 13 degrees 20 minutes
-  nakshatras, 60 karanas, Rahu kaal parts, Amanta months). Please have them read by someone who knows the Gujarati tradition; Gujarati translations are not written.
+  nakshatras, 60 karanas, Rahu kaal parts, Amanta months). Please have them read by someone who knows the Gujarati tradition; Gujarati drafts now live in `apps/web/pages/content/learn/gu/` and the Gujarati titles, summaries and descriptions in `pages.json` (`learn.gu`, `articles[].gu`); they are served at `/gu/learn` and are **machine-drafted, not yet read by a native speaker**. Please check the terms (ચોઘડિયાં, રાહુકાળ, અમાંત/પૂર્ણિમાંત, અધિક માસ, ક્ષય/વૃદ્ધિ), the tone, and the Gujarati numerals in the reading time and date line. Other languages still read the English guides.
