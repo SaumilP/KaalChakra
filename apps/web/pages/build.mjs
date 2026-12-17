@@ -60,6 +60,7 @@ function layout({ slug, title, description, body, noindex = false, lang = "en", 
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/${cssName}">
+  <script src="/theme-init.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">${ui.skip}</a>
@@ -165,7 +166,7 @@ for (const f of files) {
   const html = readFileSync(join(out, f), "utf8");
   const bad = (m) => problems.push(`${f}: ${m}`);
   if (/\sstyle\s*=/i.test(html)) bad("inline style attribute (CSP forbids it)");
-  if (/<script[\s>]/i.test(html)) bad("script tag (pages are script-free)");
+  if ([...html.matchAll(/<script\b[^>]*>/gi)].some(([t]) => t !== '<script src="/theme-init.js">')) bad("script tag other than the shared /theme-init.js");
   for (const [tag] of html.matchAll(/<(link|img|iframe|source)\b[^>]*>/gi)) {
     if (/(src|href)="https?:/i.test(tag) && !/rel="canonical"/.test(tag) && !(/rel="alternate" hreflang=/.test(tag) && tag.includes(`href="${site}/`))) bad(`third-party resource: ${tag}`);
   }
