@@ -88,7 +88,7 @@ pub fn NakshatraView() -> impl IntoView {
                             <section class="card">
                                 {today_hit.map(|d| view! {
                                     <p class="cho-live">
-                                        {format!("{}: {} {}", t(l, "nak_now"), t(l, "until"), i18n::clock(l, d.nakshatra.ends))}
+                                        {format!("{}: {}", t(l, "nak_now"), i18n::until(l, d.nakshatra.ends))}
                                     </p>
                                 })}
                                 <h4>{t(l, "nak_days")}</h4>

@@ -229,12 +229,17 @@ pub fn ChoghadiyaView() -> impl IntoView {
                     let i = sel_idx().unwrap_or(0).min(slots_for_detail.len().saturating_sub(1));
                     let sl = slots_for_detail[i];
                     view! {
-                        <p class="cho-big">{i18n::choghadiya(l, sl.kind as u8)}</p>
+                        <p class="cho-big">
+                            <a class="learn-link" href=cho_learn_href(l, Some(sl.kind as u8))>{i18n::choghadiya(l, sl.kind as u8)}</a>
+                        </p>
                         <p class="cho-sub">{range_text(l, &sl)}</p>
                         <p class="cho-sub">
                             {if sl.night { ui_t(l, "choghadiya_night") } else { ui_t(l, "choghadiya_day") }}
                             " · "
                             {if sl.kind.is_auspicious() { t(l, "cho_good") } else { t(l, "cho_other") }}
+                        </p>
+                        <p class="cho-sub">
+                            <a class="learn-link" href=cho_learn_href(l, Some(sl.kind as u8))>{t(l, "cho_learn")}</a>
                         </p>
                     }
                 };
@@ -266,7 +271,10 @@ pub fn ChoghadiyaView() -> impl IntoView {
                                 <text class="dial-c" x=C y="174" text-anchor="middle">{move || t(s.lang.get(), "sunrise")}</text>
                                 <text class="dial-c big" x=C y="196" text-anchor="middle">{i18n::clock(l, d.sunrise)}</text>
                             </svg>
-                            <p class="muted dial-note">{move || t(s.lang.get(), "cho_note")}</p>
+                            <p class="muted dial-note">
+                                {move || t(s.lang.get(), "cho_note")}" "
+                                <a class="learn-link" href=move || cho_learn_href(s.lang.get(), None)>{move || t(s.lang.get(), "cho_learn")}</a>
+                            </p>
                         </div>
                         <div class="cho-side">
                             <div class="seg-toggle" role="group" aria-label=move || t(s.lang.get(), "choghadiya_day")>

@@ -31,7 +31,7 @@ fn limb_row(key: &'static str, name: &'static str, ends: i32, l: Lang) -> impl I
         <li class="limb">
             <span class="k">{t(l, key)}</span>
             <span class="v">{name}</span>
-            <span class="e">{format!("{} {}", t(l, "until"), i18n::clock(l, ends))}</span>
+            <span class="e">{i18n::until(l, ends)}</span>
         </li>
     }
 }

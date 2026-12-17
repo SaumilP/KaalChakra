@@ -24,6 +24,7 @@ pub const KEYS: &[&str] = &[
     "yoga",
     "karana",
     "until",
+    "cho_learn",
     "samvat",
     "shaka",
     "panchang",
