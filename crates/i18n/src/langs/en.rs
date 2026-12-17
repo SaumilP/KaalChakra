@@ -105,6 +105,7 @@ pub static DATA: Data = Data {
         ("open_day", "Open full page"),
         ("pick_day", "Pick a day to see its details."),
         ("upcoming", "Coming up"),
+        ("crashed", "Something went wrong. Tap to reload."),
         ("offline", "You are offline. Years you have already viewed still work."),
         ("retry", "Try again"),
         ("install", "Install app"),

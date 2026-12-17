@@ -92,6 +92,13 @@ pub fn ChoghadiyaView() -> impl IntoView {
     ) {
         on_cleanup(move || h.clear());
     }
+    // Catch up when the page returns from the background (timers are frozen there).
+    window_event_listener_untyped("visibilitychange", move |_| {
+        now.set(minutes_now_in(tz.get_untracked()))
+    });
+    window_event_listener_untyped("pageshow", move |_| {
+        now.set(minutes_now_in(tz.get_untracked()))
+    });
     let shift = move |n: i32| {
         let t = add_days(&s.focus.get_untracked(), n);
         if in_supported_range(&t) {

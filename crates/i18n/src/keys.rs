@@ -85,6 +85,7 @@ pub const KEYS: &[&str] = &[
     "pick_day",
     "upcoming",
     "offline",
+    "crashed",
     "retry",
     "install",
     "install_hint",
@@ -216,6 +217,7 @@ pub const KEYS: &[&str] = &[
 /// The footer and the long explanatory paragraphs are English-only by decision (see docs/i18n-review.md).
 pub const FALLBACK_TO_EN: &[&str] = &[
     "share_lead",
+    "crashed",
     "next_good",
     "wheel_alt",
     "cho_wheel",

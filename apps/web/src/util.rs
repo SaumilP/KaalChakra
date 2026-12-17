@@ -5,12 +5,31 @@ use gloo_net::http::Request;
 use i18n::Lang;
 use serde::de::DeserializeOwned;
 
+/// A request that has not answered in this long is abandoned, so a stalled mobile connection shows the retry
+/// state instead of a skeleton that never ends.
+const FETCH_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
+
 pub async fn fetch<T: DeserializeOwned>(url: String) -> Result<T, String> {
-    let resp = Request::get(&url).send().await.map_err(|e| e.to_string())?;
-    if !resp.ok() {
-        return Err(format!("{} {}", resp.status(), url));
+    let ctrl = web_sys::AbortController::new().ok();
+    let timer = ctrl.clone().and_then(|c| {
+        leptos::prelude::set_timeout_with_handle(move || c.abort(), FETCH_TIMEOUT).ok()
+    });
+    let mut req = Request::get(&url);
+    if let Some(c) = &ctrl {
+        req = req.abort_signal(Some(&c.signal()));
     }
-    resp.json::<T>().await.map_err(|e| e.to_string())
+    let out = async {
+        let resp = req.send().await.map_err(|e| e.to_string())?;
+        if !resp.ok() {
+            return Err(format!("{} {}", resp.status(), url));
+        }
+        resp.json::<T>().await.map_err(|e| e.to_string())
+    }
+    .await;
+    if let Some(h) = timer {
+        h.clear();
+    }
+    out
 }
 
 thread_local! {
