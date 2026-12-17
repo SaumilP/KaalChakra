@@ -255,6 +255,21 @@ pub fn t(lang: Lang, key: &'static str) -> &'static str {
     }
 }
 
+/// Learn guides exist as static pages; Gujarati has its own copy under `/gu/learn`, every other language reads the
+/// English pages (the i18n fallback). `slug` is empty for the index.
+pub fn learn_href(lang: Lang, slug: &str) -> String {
+    let base = if lang == Lang::Gu {
+        "/gu/learn"
+    } else {
+        "/learn"
+    };
+    if slug.is_empty() {
+        base.to_string()
+    } else {
+        format!("{base}/{slug}")
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -276,5 +291,13 @@ mod tests {
         assert_eq!(days_in_month(2024, 2), 29);
         assert_eq!(add_months("2026-01-31", 1), "2026-02-28");
         assert_eq!(week_start("2026-12-16"), "2026-12-13");
+    }
+
+    #[test]
+    fn learn_links_follow_language() {
+        assert_eq!(learn_href(Lang::Gu, ""), "/gu/learn");
+        assert_eq!(learn_href(Lang::Gu, "choghadiya"), "/gu/learn/choghadiya");
+        assert_eq!(learn_href(Lang::En, "choghadiya"), "/learn/choghadiya");
+        assert_eq!(learn_href(Lang::Hi, ""), "/learn");
     }
 }

@@ -15,6 +15,10 @@ struct Guide {
     title: String,
     summary: String,
     topic: String,
+    #[serde(default)]
+    title_gu: String,
+    #[serde(default)]
+    summary_gu: String,
 }
 
 /// Case-insensitive match of `q` against any of `hay`.
@@ -93,7 +97,7 @@ pub fn SearchView() -> impl IntoView {
                     let learn: Vec<Guide> = match guides.get() {
                         Some(Ok(v)) => v
                             .into_iter()
-                            .filter(|g| hit(&query, &[&g.title, &g.summary, &g.topic]))
+                            .filter(|g| hit(&query, &[&g.title, &g.summary, &g.topic, &g.title_gu, &g.summary_gu]))
                             .take(8)
                             .collect(),
                         _ => vec![],
@@ -145,12 +149,15 @@ pub fn SearchView() -> impl IntoView {
                         {(!learn.is_empty()).then(|| view! {
                             <section class="card"><h3>{t(l, "grp_learn")}</h3>
                                 <ul class="plain results">
-                                    {learn.into_iter().map(|g| view! {
-                                        <li><a class="result" href=format!("/learn/{}", g.slug)>
-                                            <strong>{g.title}</strong>
-                                            <span class="muted">{g.summary}</span>
+                                    {learn.into_iter().map(|g| {
+                                        let gu = l == Lang::Gu && !g.title_gu.is_empty();
+                                        let (title, summary) = if gu { (g.title_gu.clone(), g.summary_gu.clone()) } else { (g.title.clone(), g.summary.clone()) };
+                                        view! {
+                                        <li><a class="result" href=learn_href(l, &g.slug)>
+                                            <strong>{title}</strong>
+                                            <span class="muted">{summary}</span>
                                         </a></li>
-                                    }).collect_view()}
+                                    }}).collect_view()}
                                 </ul>
                             </section>
                         })}

@@ -66,57 +66,108 @@
         "title": "What is a Panchang?",
         "topic": "Basics",
         "summary": "The five parts of the Indian almanac and how KaalChakra reads a day.",
-        "description": "A Panchang is the Indian almanac. Learn its five parts, tithi, vara, nakshatra, yoga and karana, and how a day is read."
+        "description": "A Panchang is the Indian almanac. Learn its five parts, tithi, vara, nakshatra, yoga and karana, and how a day is read.",
+        "gu": {
+          "title": "પંચાંગ એટલે શું?",
+          "summary": "ભારતીય પંચાંગનાં પાંચ અંગ અને કાળચક્ર દિવસને કેવી રીતે વાંચે છે.",
+          "description": "પંચાંગ ભારતીય કેલેન્ડર છે. તેનાં પાંચ અંગ, તિથિ, વાર, નક્ષત્ર, યોગ અને કરણ, અને દિવસ કેવી રીતે વંચાય છે તે જાણો."
+        }
       },
       {
         "slug": "tithi-and-paksha",
         "title": "Tithi and paksha",
         "topic": "Basics",
         "summary": "How the Moon's angle from the Sun makes 30 tithis and two pakshas.",
-        "description": "A tithi is a lunar day: the Moon gains 12 degrees on the Sun. Learn the 30 tithis, Shukla and Krishna paksha, and skipped or repeated tithis."
+        "description": "A tithi is a lunar day: the Moon gains 12 degrees on the Sun. Learn the 30 tithis, Shukla and Krishna paksha, and skipped or repeated tithis.",
+        "gu": {
+          "title": "તિથિ અને પક્ષ",
+          "summary": "સૂર્યથી ચંદ્રના ખૂણા પરથી ૩૦ તિથિ અને બે પક્ષ કેવી રીતે બને છે.",
+          "description": "તિથિ એટલે ચંદ્રનો દિવસ: ચંદ્ર સૂર્યથી ૧૨ અંશ આગળ વધે છે. ૩૦ તિથિ, સુદ અને વદ પક્ષ, અને છૂટી કે બે વાર આવતી તિથિ જાણો."
+        }
       },
       {
         "slug": "nakshatras",
         "title": "The 27 nakshatras",
         "topic": "Basics",
         "summary": "The lunar mansions: what they are, how wide they are and who rules them.",
-        "description": "The 27 nakshatras are equal divisions of the Moon's path. Learn how wide each is, the Vimshottari ruling planets and how the Moon moves through them."
+        "description": "The 27 nakshatras are equal divisions of the Moon's path. Learn how wide each is, the Vimshottari ruling planets and how the Moon moves through them.",
+        "gu": {
+          "title": "૨૭ નક્ષત્ર",
+          "summary": "ચંદ્રનાં ઘર: તે શું છે, કેટલાં પહોળાં છે અને તેમના સ્વામી કોણ છે.",
+          "description": "૨૭ નક્ષત્ર ચંદ્રના માર્ગના સરખા ભાગ છે. દરેક કેટલું પહોળું છે, વિંશોત્તરી સ્વામી ગ્રહ અને ચંદ્ર તેમાંથી કેવી રીતે પસાર થાય છે તે જાણો."
+        }
       },
       {
         "slug": "yoga-and-karana",
         "title": "Yoga and karana",
         "topic": "Basics",
         "summary": "How yoga and karana are worked out, and the eleven karana names.",
-        "description": "Yoga comes from the sum of the Sun and Moon's positions, karana is half a tithi. See the 27 yogas, the 60 karanas and the 11 karana names."
+        "description": "Yoga comes from the sum of the Sun and Moon's positions, karana is half a tithi. See the 27 yogas, the 60 karanas and the 11 karana names.",
+        "gu": {
+          "title": "યોગ અને કરણ",
+          "summary": "યોગ અને કરણ કેવી રીતે ગણાય છે, અને અગિયાર કરણનાં નામ.",
+          "description": "યોગ સૂર્ય અને ચંદ્રની સ્થિતિના સરવાળા પરથી મળે છે, કરણ અડધી તિથિ છે. ૨૭ યોગ, ૬૦ કરણ અને ૧૧ કરણનાં નામ જુઓ."
+        }
       },
       {
         "slug": "choghadiya",
         "title": "Choghadiya explained",
         "topic": "Timings",
         "summary": "How the day and night are cut into eight parts, and which are favourable.",
-        "description": "Choghadiya splits daylight and night into eight parts each. Learn the seven names, which are favourable and why the lengths change through the year."
+        "description": "Choghadiya splits daylight and night into eight parts each. Learn the seven names, which are favourable and why the lengths change through the year.",
+        "gu": {
+          "title": "ચોઘડિયાં સમજો",
+          "summary": "દિવસ અને રાતના આઠ ભાગ કેવી રીતે પડે છે અને કયા શુભ છે.",
+          "description": "ચોઘડિયાં દિવસ અને રાતને આઠ આઠ ભાગમાં વહેંચે છે. સાત નામ, કયાં શુભ છે અને વર્ષ દરમિયાન લંબાઈ કેમ બદલાય છે તે જાણો."
+        }
       },
       {
         "slug": "rahu-kaal-and-abhijit",
         "title": "Rahu kaal and Abhijit muhurat",
         "topic": "Timings",
         "summary": "The inauspicious Rahu kaal and the favourable midday Abhijit muhurat.",
-        "description": "Rahu kaal is an eighth of the day avoided for new work; Abhijit muhurat is the favourable midday window. Learn how each is found from sunrise and sunset."
+        "description": "Rahu kaal is an eighth of the day avoided for new work; Abhijit muhurat is the favourable midday window. Learn how each is found from sunrise and sunset.",
+        "gu": {
+          "title": "રાહુકાળ અને અભિજિત મુહૂર્ત",
+          "summary": "અશુભ ગણાતો રાહુકાળ અને બપોરનું શુભ અભિજિત મુહૂર્ત.",
+          "description": "રાહુકાળ નવા કામ માટે ટાળાતો દિવસનો આઠમો ભાગ છે; અભિજિત મુહૂર્ત બપોરનો શુભ સમય છે. બંને સૂર્યોદય અને સૂર્યાસ્ત પરથી કેવી રીતે મળે છે તે જાણો."
+        }
       },
       {
         "slug": "ekadashi-purnima-amavasya",
         "title": "Ekadashi, Purnima and Amavasya",
         "topic": "Festivals and vrat",
         "summary": "Three tithis that set the rhythm of fasting and observance.",
-        "description": "Ekadashi, Purnima and Amavasya are tithis that many families mark with vrat or prayer. Learn what each is and why dates can differ by a day."
+        "description": "Ekadashi, Purnima and Amavasya are tithis that many families mark with vrat or prayer. Learn what each is and why dates can differ by a day.",
+        "gu": {
+          "title": "એકાદશી, પૂનમ અને અમાસ",
+          "summary": "ઉપવાસ અને પૂજાની લય નક્કી કરતી ત્રણ તિથિ.",
+          "description": "એકાદશી, પૂનમ અને અમાસ એવી તિથિ છે જે ઘણાં કુટુંબો વ્રત કે પ્રાર્થનાથી ઉજવે છે. દરેક શું છે અને તારીખ એક દિવસ કેમ જુદી હોઈ શકે તે જાણો."
+        }
       },
       {
         "slug": "gujarati-months-and-samvat",
         "title": "Gujarati months and Vikram Samvat",
         "topic": "Calendars",
         "summary": "Amanta months, Sud and Vad, Vikram Samvat and the extra month.",
-        "description": "How the Gujarati calendar names its months, why the year begins after Diwali, what Amanta means and how an extra month keeps the calendar in step."
+        "description": "How the Gujarati calendar names its months, why the year begins after Diwali, what Amanta means and how an extra month keeps the calendar in step.",
+        "gu": {
+          "title": "ગુજરાતી મહિના અને વિક્રમ સંવત",
+          "summary": "અમાંત માસ, સુદ અને વદ, વિક્રમ સંવત અને અધિક માસ.",
+          "description": "ગુજરાતી કેલેન્ડર મહિનાઓનાં નામ કેવી રીતે આપે છે, નવું વર્ષ દિવાળી પછી કેમ બેસે છે, અમાંત એટલે શું અને અધિક માસ શા માટે ઉમેરાય છે તે જાણો."
+        }
       }
-    ]
+    ],
+    "gu": {
+      "title": "પંચાંગ શીખો",
+      "description": "પંચાંગની સરળ ભાષામાં માર્ગદર્શિકાઓ: તિથિ, નક્ષત્ર, યોગ, કરણ, ચોઘડિયાં, રાહુકાળ, એકાદશી અને ગુજરાતી મહિનાઓ તથા વિક્રમ સંવત.",
+      "intro": "કેલેન્ડર પાછળના વિચારો વિશે ટૂંકી, સરળ ભાષાની માર્ગદર્શિકાઓ. તે સામાન્ય પરંપરાઓ વર્ણવે છે; ધાર્મિક ઉપયોગ માટે તમારા કુટુંબના ગોર મહારાજ કે પંચાંગમાં ખાતરી કરો.",
+      "topics": {
+        "Basics": "પાયાની વાતો",
+        "Timings": "સમય",
+        "Festivals and vrat": "તહેવારો અને વ્રત",
+        "Calendars": "કેલેન્ડર"
+      }
+    }
   }
 }
