@@ -126,6 +126,9 @@ pub fn Sky(day: DayRecord) -> impl IntoView {
     ) {
         on_cleanup(move || h.clear());
     }
+    // Timers are throttled or frozen while the page is in the background, so catch up the moment it returns.
+    window_event_listener_untyped("visibilitychange", move |_| now.set(minutes_now_in(tz)));
+    window_event_listener_untyped("pageshow", move |_| now.set(minutes_now_in(tz)));
 
     // Pause the animations while the scene is off screen or the tab is hidden.
     let node = NodeRef::<leptos::html::Div>::new();

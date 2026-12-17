@@ -11,6 +11,7 @@ use components::city_picker::CityPicker;
 use components::footer::Footer;
 use components::panel::{view_has_panel, DayPanel};
 use components::topbar::{TabBar, TopBar};
+use i18n::Lang;
 use leptos::prelude::*;
 use state::{apply_route, route_string, AppState, View};
 use util::*;
@@ -158,7 +159,29 @@ fn App() -> impl IntoView {
     }
 }
 
+/// After a panic the reactive graph is dead and the page just sits there. Log it, then offer a one-tap reload.
+fn install_panic_hook() {
+    std::panic::set_hook(Box::new(|info| {
+        console_error_panic_hook::hook(info);
+        let Some(doc) = web_sys::window().and_then(|w| w.document()) else {
+            return;
+        };
+        if doc.get_element_by_id("crash").is_some() {
+            return;
+        }
+        let lang = Lang::from_code(&load_pref("kc_lang").unwrap_or_default());
+        if let (Some(body), Ok(a)) = (doc.body(), doc.create_element("a")) {
+            let _ = a.set_attribute("id", "crash");
+            let _ = a.set_attribute("class", "crash");
+            let _ = a.set_attribute("role", "alert");
+            let _ = a.set_attribute("href", "");
+            a.set_text_content(Some(i18n::ui(lang, "crashed")));
+            let _ = body.append_child(&a);
+        }
+    }));
+}
+
 fn main() {
-    console_error_panic_hook::set_once();
+    install_panic_hook();
     leptos::mount::mount_to_body(App);
 }
