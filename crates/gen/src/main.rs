@@ -172,6 +172,17 @@ fn main() {
     }
 
     let renderer = share::Renderer::new();
+    // Absolute origin for Open Graph URLs (crawlers need absolute image links). Same variable as the info pages.
+    let site = std::env::var("SITE_URL")
+        .unwrap_or_else(|_| "https://kaal-chakra-kappa.vercel.app".to_string())
+        .trim_end_matches('/')
+        .to_string();
+    if args.emit_dynamic {
+        let brand = share::brand_svg();
+        write(args.out.join("share/brand.png"), renderer.png(&brand));
+        write(args.out.join("share/brand.svg"), brand);
+        write(args.out.join("s/share.css"), share::SHARE_PAGE_CSS);
+    }
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| d.as_secs() as i64);
@@ -229,6 +240,12 @@ fn main() {
                                 .join(format!("share/{}/{}{}", c.id, day.date, suffix));
                             write(base.with_extension_str("png"), renderer.png(&svg));
                             write(base.with_extension_str("svg"), svg);
+                            // Landing page with Open Graph tags: the link people actually share.
+                            let dir = if lang == Lang::En { "s/en" } else { "s" };
+                            write(
+                                args.out.join(format!("{dir}/{}/{}.html", c.id, day.date)),
+                                share::share_page_html(&site, c, day, &info, lang),
+                            );
                         }
                     }
                 }

@@ -47,11 +47,15 @@ function layout({ slug, title, description, body, noindex = false, lang = "en", 
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${site}/icons/icon-512.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="${site}/share/brand.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="કાળચક્ર · KaalChakra: Gujarati Panchang">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${site}/icons/icon-512.png">
+  <meta name="twitter:image" content="${site}/share/brand.png">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -139,6 +143,11 @@ write("learn/index.json", JSON.stringify(learn.articles.map(({ slug, title, summ
 
 const learnUrls = ["/learn", "/gu/learn"].flatMap((b) => [b, ...learn.articles.map((a) => `${b}/${a.slug}`)]);
 const urls = ["", ...learnUrls, ...cfg.pages.map((p) => `/${p.slug}`)];
+// The app shell's link-preview tags carry absolute URLs (crawlers do not resolve relative ones): fill the origin in.
+if (existsSync(join(out, "index.html"))) {
+  const f = join(out, "index.html");
+  writeFileSync(f, readFileSync(f, "utf8").replaceAll("__SITE__", site));
+}
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site}${u || "/"}</loc><lastmod>${updated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /ics/\n\nSitemap: ${site}/sitemap.xml\n`);
 write(cssName, cssText.toString());

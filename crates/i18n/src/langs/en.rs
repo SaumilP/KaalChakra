@@ -227,5 +227,9 @@ pub static DATA: Data = Data {
         ("set_stored", "Saved on this device only: language, city, theme and motion. Nothing is sent anywhere."),
         ("set_reset", "Reset to defaults"),
         ("set_reset_done", "Back to the defaults."),
+        ("share", "Share"),
+        ("share_lead", "Send this day's panchang as a picture card. Friends see it right in the chat."),
+        ("share_copy", "Copy link"),
+        ("share_copied", "Link copied"),
     ],
 };

@@ -18,6 +18,8 @@ any CDN (Vercel free tier included) and from WhatsApp bots, mobile apps and widg
 | `/api/v1/{city}/today.json` | the build day and six more days (`TodayData`), for widgets and bots |
 | `/api/v1/{city}/next-festivals.json` | the next 30 festival entries from the build day |
 | `/api/v1/{city}/regional/{year}.json` | regional calendar metadata (`RegionalYear`): new-year dates, Tamil/Malayalam/Bengali month starts, era years and Samvatsara ids; see `docs/regional-calendars.md` |
+| `/s/{city}/{date}`, `/s/en/{city}/{date}` | Link-preview landing page (Open Graph + Twitter large card, redirects into the app). This is the URL the in-app Share buttons send |
+| `/share/brand.png` | Evergreen bilingual 1200x630 preview used by the home and info pages |
 | `/share/{city}/{date}.png` | 1200x630 share card (Gujarati); `{date}.en.png` is English; `.svg` variants exist |
 | `/api/v1/openapi.yaml`, `/api/v1/schema/*.json` | the contract |
 | `/ics/{city}/{tradition}-alarm.ics` | the same feed with a 07:00 reminder (`VALARM`) on every event day; many calendar apps ignore alarms on subscribed feeds, so import the file if you need them |

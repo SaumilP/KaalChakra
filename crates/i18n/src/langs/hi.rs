@@ -324,5 +324,8 @@ pub static DATA: Data = Data {
         ("motion_reduce", "गति कम करें"),
         ("set_reset", "डिफ़ॉल्ट पर लौटें"),
         ("set_reset_done", "डिफ़ॉल्ट सेटिंग लौट आई।"),
+        ("share", "साझा करें"),
+        ("share_copy", "लिंक कॉपी करें"),
+        ("share_copied", "लिंक कॉपी हुई"),
     ],
 };
