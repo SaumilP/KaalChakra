@@ -118,8 +118,9 @@ pub fn FestivalsView() -> impl IntoView {
                         Scope::Year => true,
                         Scope::Range => (a.is_empty() || d.date >= a) && (b.is_empty() || d.date <= b),
                     })
-                    .flat_map(|d| {
-                        visible(d, &cat, f)
+                    .filter_map(|d| {
+                        // One row per day: every matching festival of that day becomes a pill in the row.
+                        let xs: Vec<_> = visible(d, &cat, f)
                             .into_iter()
                             .filter(|x| {
                                 q.is_empty()
@@ -127,10 +128,10 @@ pub fn FestivalsView() -> impl IntoView {
                                     || x.name_gu.contains(&q)
                                     || x.names.values().any(|n| n.to_lowercase().contains(&q))
                             })
-                            .map(move |x| (d, x))
-                            .collect::<Vec<_>>()
+                            .collect();
+                        (!xs.is_empty()).then_some((d, xs))
                     })
-                    .map(|(d, x)| {
+                    .map(|(d, xs)| {
                         let date = d.date.clone();
                         let header = (month_of(&date) != last_month).then(|| {
                             last_month = month_of(&date);
@@ -153,7 +154,7 @@ pub fn FestivalsView() -> impl IntoView {
                                 >
                                     <span class="rd">{i18n::number(l, day_of(&date) as i64)}</span>
                                     <span class="rw">{i18n::weekday_short(l, d.weekday)}</span>
-                                    <span class="rn">{chips(&[x], l)}</span>
+                                    <span class="rn chips wrap">{chips(&xs, l)}</span>
                                     <span class="rt">
                                         {i18n::month(l, d.month, d.adhik)} " " {i18n::paksha(l, d.paksha == 0)} " "
                                         {i18n::number(l, d.tithi_in_paksha as i64)}

@@ -259,6 +259,8 @@ pub fn chip_class(f: &FestivalInfo) -> &'static str {
         "chip vrat"
     } else if has("holiday") && !has("hindu") && !has("gujarati") {
         "chip holiday"
+    } else if has("gujarati") && !has("hindu") {
+        "chip gujarati"
     } else {
         "chip"
     }
