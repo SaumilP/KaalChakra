@@ -22,6 +22,7 @@
     <link data-trunk rel="copy-file" href="assets/manifest.webmanifest" />
     <link data-trunk rel="copy-file" href="assets/sw.js" />
     <link data-trunk rel="copy-file" href="assets/theme-init.js" />
+    <link data-trunk rel="copy-file" href="assets/kc-boot.js" />
     <link data-trunk rel="copy-file" href="assets/robots.txt" />
     <link data-trunk rel="copy-file" href="assets/qr.svg" />
     <link data-trunk rel="css" href="assets/style.css" />
@@ -29,10 +30,6 @@
   </head>
   <body>
     <noscript>કાળચક્ર ચલાવવા માટે JavaScript જરૂરી છે. / KaalChakra needs JavaScript.</noscript>
-    <script>
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
-      }
-    </script>
+    <script src="/kc-boot.js" defer></script>
   </body>
 </html>

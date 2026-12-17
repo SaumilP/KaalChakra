@@ -85,6 +85,7 @@ pub const KEYS: &[&str] = &[
     "pick_day",
     "upcoming",
     "offline",
+    "crashed",
     "retry",
     "install",
     "install_hint",
@@ -211,6 +212,7 @@ pub const KEYS: &[&str] = &[
 /// Keys that non-Gujarati, non-English languages deliberately show in English until a native reviewer supplies text.
 /// The footer and the long explanatory paragraphs are English-only by decision (see docs/i18n-review.md).
 pub const FALLBACK_TO_EN: &[&str] = &[
+    "crashed",
     "next_good",
     "wheel_alt",
     "cho_wheel",
