@@ -193,6 +193,170 @@ pub fn nakshatra(lang: Lang, index: u8) -> &'static str {
     lang.data().nakshatra[(index.clamp(1, 27) - 1) as usize]
 }
 
+const RASHI_EN: [&str; 12] = [
+    "Mesha",
+    "Vrishabha",
+    "Mithuna",
+    "Karka",
+    "Simha",
+    "Kanya",
+    "Tula",
+    "Vrishchika",
+    "Dhanu",
+    "Makara",
+    "Kumbha",
+    "Meena",
+];
+const RASHI_GU: [&str; 12] = [
+    "મેષ",
+    "વૃષભ",
+    "મિથુન",
+    "કર્ક",
+    "સિંહ",
+    "કન્યા",
+    "તુલા",
+    "વૃશ્ચિક",
+    "ધન",
+    "મકર",
+    "કુંભ",
+    "મીન",
+];
+const RASHI_HI: [&str; 12] = [
+    "मेष",
+    "वृषभ",
+    "मिथुन",
+    "कर्क",
+    "सिंह",
+    "कन्या",
+    "तुला",
+    "वृश्चिक",
+    "धनु",
+    "मकर",
+    "कुंभ",
+    "मीन",
+];
+const RASHI_MR: [&str; 12] = [
+    "मेष",
+    "वृषभ",
+    "मिथुन",
+    "कर्क",
+    "सिंह",
+    "कन्या",
+    "तूळ",
+    "वृश्चिक",
+    "धनू",
+    "मकर",
+    "कुंभ",
+    "मीन",
+];
+const RASHI_BN: [&str; 12] = [
+    "মেষ",
+    "বৃষ",
+    "মিথুন",
+    "কর্কট",
+    "সিংহ",
+    "কন্যা",
+    "তুলা",
+    "বৃশ্চিক",
+    "ধনু",
+    "মকর",
+    "কুম্ভ",
+    "মীন",
+];
+const RASHI_TA: [&str; 12] = [
+    "மேஷம்",
+    "ரிஷபம்",
+    "மிதுனம்",
+    "கடகம்",
+    "சிம்மம்",
+    "கன்னி",
+    "துலாம்",
+    "விருச்சிகம்",
+    "தனுசு",
+    "மகரம்",
+    "கும்பம்",
+    "மீனம்",
+];
+const RASHI_TE: [&str; 12] = [
+    "మేషం",
+    "వృషభం",
+    "మిథునం",
+    "కర్కాటకం",
+    "సింహం",
+    "కన్య",
+    "తుల",
+    "వృశ్చికం",
+    "ధనుస్సు",
+    "మకరం",
+    "కుంభం",
+    "మీనం",
+];
+const RASHI_KN: [&str; 12] = [
+    "ಮೇಷ",
+    "ವೃಷಭ",
+    "ಮಿಥುನ",
+    "ಕರ್ಕಾಟಕ",
+    "ಸಿಂಹ",
+    "ಕನ್ಯಾ",
+    "ತುಲಾ",
+    "ವೃಶ್ಚಿಕ",
+    "ಧನು",
+    "ಮಕರ",
+    "ಕುಂಭ",
+    "ಮೀನ",
+];
+const RASHI_ML: [&str; 12] = [
+    "മേടം",
+    "ഇടവം",
+    "മിഥുനം",
+    "കർക്കടകം",
+    "ചിങ്ങം",
+    "കന്നി",
+    "തുലാം",
+    "വൃശ്ചികം",
+    "ധനു",
+    "മകരം",
+    "കുംഭം",
+    "മീനം",
+];
+/// Traditional first letters of a baby's name for each rashi, as Gujarati almanacs print them.
+const RASHI_LETTERS: [&str; 12] = [
+    "અ.લ.ઈ.",
+    "બ.વ.ઉ.",
+    "ક.છ.ઘ.",
+    "ડ.હ.",
+    "મ.ટ.",
+    "પ.ઠ.ણ.",
+    "ર.ત.",
+    "ન.ય.",
+    "ભ.ધ.ફ.ઢ.",
+    "ખ.જ.",
+    "ગ.શ.સ.ષ.",
+    "દ.ચ.ઝ.થ.",
+];
+
+/// Name of the Moon sign (rashi) `index` (1 = Mesha .. 12 = Meena).
+pub fn rashi(lang: Lang, index: u8) -> &'static str {
+    let i = (index.clamp(1, 12) - 1) as usize;
+    match lang {
+        Lang::Gu => RASHI_GU[i],
+        Lang::En => RASHI_EN[i],
+        Lang::Hi => RASHI_HI[i],
+        Lang::Mr => RASHI_MR[i],
+        Lang::Bn => RASHI_BN[i],
+        Lang::Ta => RASHI_TA[i],
+        Lang::Te => RASHI_TE[i],
+        Lang::Kn => RASHI_KN[i],
+        Lang::Ml => RASHI_ML[i],
+    }
+}
+
+/// Traditional name-start letters of rashi `index` (1..=12), in Gujarati script in every language because the
+/// custom is Gujarati; reviewed by the owner family (see docs/REVIEW.md).
+pub fn rashi_letters(index: u8) -> &'static str {
+    RASHI_LETTERS[(index.clamp(1, 12) - 1) as usize]
+}
+
 /// Name of yoga `index` (1..=27).
 pub fn yoga(lang: Lang, index: u8) -> &'static str {
     lang.data().yoga[(index.clamp(1, 27) - 1) as usize]
@@ -476,6 +640,11 @@ mod tests {
     #[test]
     fn counts_and_karana() {
         assert_eq!(nakshatra(Lang::En, 27), "Revati");
+        // Kumbh and Meen with the letters printed in the Gujarat Samachar panchang of 17 Dec 2026.
+        assert_eq!(rashi(Lang::Gu, 11), "કુંભ");
+        assert_eq!(rashi_letters(11), "ગ.શ.સ.ષ.");
+        assert_eq!(rashi(Lang::Gu, 12), "મીન");
+        assert_eq!(rashi_letters(12), "દ.ચ.ઝ.થ.");
         assert_eq!(yoga(Lang::En, 27), "Vaidhriti");
         assert_eq!(karana(Lang::En, 1), "Kimstughna");
         assert_eq!(karana(Lang::En, 2), "Bava");

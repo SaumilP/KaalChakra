@@ -42,6 +42,7 @@ pub fn SettingsView() -> impl IntoView {
             "kc_motion",
             "kc_text",
             "kc_digits",
+            "kc_sun",
         ] {
             remove_pref(key);
         }
@@ -51,6 +52,7 @@ pub fn SettingsView() -> impl IntoView {
         s.motion.set("auto".to_string());
         s.text.set("auto".to_string());
         s.digits.set("auto".to_string());
+        s.sun.set("auto".to_string());
         s.filters.set(Filters::default());
         done.set(true);
         s.announce.set(t(Lang::Gu, "set_reset_done").to_string());
@@ -105,6 +107,13 @@ pub fn SettingsView() -> impl IntoView {
                 {choice(s, s.text, &[("auto", "text_std"), ("large", "text_large"), ("xl", "text_xl")], "set_text")}
                 <h3>{move || t(s.lang.get(), "set_digits")}</h3>
                 {choice(s, s.digits, &[("auto", "digits_native"), ("ascii", "digits_ascii")], "set_digits")}
+            </section>
+            <section class="card sun-set">
+                <h3>{move || t(s.lang.get(), "set_sun")}</h3>
+                {choice(s, s.sun, &[("auto", "sun_edge"), ("centre", "sun_centre")], "set_sun")}
+                <p class="muted"><strong>{move || t(s.lang.get(), "sun_edge")}</strong>": " {move || t(s.lang.get(), "sun_info_edge")}</p>
+                <p class="muted"><strong>{move || t(s.lang.get(), "sun_centre")}</strong>": " {move || t(s.lang.get(), "sun_info_centre")}</p>
+                <p class="muted">{move || t(s.lang.get(), "sun_info_scope")}</p>
             </section>
             <section class="card">
                 <p class="muted">{move || t(s.lang.get(), "set_stored")}</p>

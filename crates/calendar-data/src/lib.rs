@@ -33,10 +33,30 @@ pub struct DayRecord {
     pub moonrise: Option<i32>,
     /// Moonset after that moonrise.
     pub moonset: Option<i32>,
+    /// Sunrise of the Sun's disc centre, minutes since local midnight (the "centre" convention; `sunrise` is the
+    /// upper edge). Absent in files written before this field existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sunrise_c: Option<i32>,
+    /// Sunset of the Sun's disc centre, minutes since local midnight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sunset_c: Option<i32>,
+    /// Next day's sunrise of the Sun's disc centre, minutes since this date's local midnight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub next_sunrise_c: Option<i32>,
+    /// Moonrise of the Moon's disc centre, minutes since local midnight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moonrise_c: Option<i32>,
+    /// Moonset of the Moon's disc centre, minutes since local midnight.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moonset_c: Option<i32>,
     /// Tithi at sunrise.
     pub tithi: LimbRecord,
     /// Nakshatra at sunrise.
     pub nakshatra: LimbRecord,
+    /// Moon sign (janma rashi) at sunrise, 1 = Mesha .. 12 = Meena; `ends` is when the Moon enters the next sign.
+    /// Absent in files written before this field existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rashi: Option<LimbRecord>,
     /// Yoga at sunrise.
     pub yoga: LimbRecord,
     /// Karana at sunrise.
@@ -98,6 +118,33 @@ pub struct EclipseRecord {
     /// Start of Sutak (12 hours before a solar and 9 before a lunar eclipse); it ends at `end`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sutak_start: Option<i32>,
+}
+
+impl DayRecord {
+    /// This day with the disc-centre times (`sunrise_c` and friends) in place of the upper-edge ones, where the file
+    /// carries them. Used by the "centre of the Sun's disc" display option; limbs and dates are untouched.
+    pub fn with_disc_centre(mut self) -> DayRecord {
+        if self.polar.is_none() {
+            self.sunrise = self.sunrise_c.unwrap_or(self.sunrise);
+            self.sunset = self.sunset_c.unwrap_or(self.sunset);
+            self.next_sunrise = self.next_sunrise_c.unwrap_or(self.next_sunrise);
+        }
+        self.moonrise = self.moonrise_c.or(self.moonrise);
+        self.moonset = self.moonset_c.or(self.moonset);
+        self
+    }
+}
+
+impl YearData {
+    /// Every day with the disc-centre times in place of the upper-edge ones (see [`DayRecord::with_disc_centre`]).
+    pub fn with_disc_centre(mut self) -> YearData {
+        self.days = self
+            .days
+            .into_iter()
+            .map(DayRecord::with_disc_centre)
+            .collect();
+        self
+    }
 }
 
 /// One calendar year of data for one city.

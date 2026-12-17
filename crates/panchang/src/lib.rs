@@ -10,6 +10,7 @@ pub use calendar_data::muhurat;
 use astro::{julian_day, Ephemeris, Error, GeoLocation};
 
 const NAKSHATRA_SPAN: f64 = 360.0 / 27.0; // 13 deg 20 min
+const RASHI_SPAN: f64 = 30.0;
 const TITHI_SPAN: f64 = 12.0;
 const KARANA_SPAN: f64 = 6.0;
 
@@ -106,10 +107,23 @@ pub struct DayPanchang {
     pub moonrise: Option<f64>,
     /// Moonset following the moonrise (JD, UT).
     pub moonset: Option<f64>,
+    /// Sunrise of the Sun's disc centre (JD, UT); the "centre" convention some almanacs print. Equals `sunrise`
+    /// when the Sun neither rises nor sets.
+    pub sunrise_centre: f64,
+    /// Sunset of the Sun's disc centre (JD, UT).
+    pub sunset_centre: f64,
+    /// Next day's sunrise of the Sun's disc centre (JD, UT).
+    pub next_sunrise_centre: f64,
+    /// Moonrise of the Moon's disc centre (JD, UT).
+    pub moonrise_centre: Option<f64>,
+    /// Moonset of the Moon's disc centre (JD, UT).
+    pub moonset_centre: Option<f64>,
     /// Tithi at sunrise (udaya tithi).
     pub tithi: Limb,
     /// Nakshatra at sunrise.
     pub nakshatra: Limb,
+    /// Moon sign (janma rashi) at sunrise, with the time the Moon enters the next sign.
+    pub rashi: Limb,
     /// Yoga at sunrise.
     pub yoga: Limb,
     /// Karana at sunrise.
@@ -179,6 +193,16 @@ pub fn nakshatra_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
     let ends = next_boundary(eph, jd, NAKSHATRA_SPAN, MOON_RATE, |_, moon| norm(moon))?;
     Ok(Limb {
         index: nakshatra(m),
+        ends,
+    })
+}
+
+/// Moon sign (rashi, sidereal, 1 = Mesha .. 12 = Meena) at `jd` with the time the Moon enters the next sign.
+pub fn rashi_at<E: Ephemeris>(eph: &E, jd: f64) -> Result<Limb, Error> {
+    let (_, m) = eph.sun_moon(jd)?;
+    let ends = next_boundary(eph, jd, RASHI_SPAN, MOON_RATE, |_, moon| norm(moon))?;
+    Ok(Limb {
+        index: (norm(m) / RASHI_SPAN).floor() as u8 + 1,
         ends,
     })
 }
@@ -301,6 +325,29 @@ pub fn day_panchang<E: Ephemeris>(
         .ok()
         .filter(|&t| t < local_midnight + 1.0);
     let moonset = moonrise.and_then(|r| eph.moonset(r, loc).ok());
+    // Disc-centre variants (display option). They fall back to the edge values where the centre has no event.
+    let sunrise_centre = if polar.is_some() {
+        sunrise
+    } else {
+        eph.sunrise_centre(local_midnight, loc).unwrap_or(sunrise)
+    };
+    let sunset_centre = if polar.is_some() {
+        sunset
+    } else {
+        eph.sunset_centre(sunrise_centre, loc).unwrap_or(sunset)
+    };
+    let next_sunrise_centre = if polar.is_some() {
+        next_sunrise
+    } else {
+        eph.sunrise_centre(sunrise_centre + 0.5, loc)
+            .unwrap_or(next_sunrise)
+    };
+    let moonrise_centre = eph
+        .moonrise_centre(local_midnight, loc)
+        .ok()
+        .filter(|&t| t < local_midnight + 1.0)
+        .or(moonrise);
+    let moonset_centre = moonrise_centre.and_then(|r| eph.moonset_centre(r, loc).ok().or(moonset));
     Ok(DayPanchang {
         polar,
         weekday: weekday(local_midnight + 0.5),
@@ -309,8 +356,14 @@ pub fn day_panchang<E: Ephemeris>(
         next_sunrise,
         moonrise,
         moonset,
+        sunrise_centre,
+        sunset_centre,
+        next_sunrise_centre,
+        moonrise_centre,
+        moonset_centre,
         tithi: tithi_at(eph, sunrise)?,
         nakshatra: nakshatra_at(eph, sunrise)?,
+        rashi: rashi_at(eph, sunrise)?,
         yoga: yoga_at(eph, sunrise)?,
         karana: karana_at(eph, sunrise)?,
         sun_moon_at_sunrise,

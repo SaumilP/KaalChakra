@@ -36,6 +36,25 @@ fn limb_row(key: &'static str, name: &'static str, ends: i32, l: Lang, wd: u8) -
     }
 }
 
+/// Janma rashi in the day sheet: same text as the Today card, in this list's row style.
+fn rashi_li(l: Lang, r: &calendar_data::LimbRecord, wd: u8) -> impl IntoView {
+    let next = r.index % 12 + 1;
+    view! {
+        <li class="limb rashi">
+            <span class="k">{t(l, "rashi")}</span>
+            <span class="v">
+                {i18n::rashi(l, r.index)} " "
+                <span class="rl" lang="gu">"(" {i18n::rashi_letters(r.index)} ")"</span>
+            </span>
+            <span class="e">{i18n::until_day(l, r.ends, wd)}</span>
+            <span class="n">
+                {t(l, "rashi_then")} " " {i18n::rashi(l, next)} " "
+                <span lang="gu">"(" {i18n::rashi_letters(next)} ")"</span>
+            </span>
+        </li>
+    }
+}
+
 pub fn title_of(d: &DayRecord, l: Lang) -> String {
     format!(
         "{}, {} {} {}",
@@ -102,6 +121,7 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                 <ul class="plain">
                     {limb_row("tithi", i18n::tithi(l, d.tithi.index), d.tithi.ends, l, d.weekday)}
                     {limb_row("nakshatra", i18n::nakshatra(l, d.nakshatra.index), d.nakshatra.ends, l, d.weekday)}
+                    {d.rashi.as_ref().map(|r| rashi_li(l, r, d.weekday))}
                     {limb_row("yoga", i18n::yoga(l, d.yoga.index), d.yoga.ends, l, d.weekday)}
                     {limb_row("karana", i18n::karana(l, d.karana.index), d.karana.ends, l, d.weekday)}
                 </ul>

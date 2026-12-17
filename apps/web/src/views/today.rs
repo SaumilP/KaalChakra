@@ -26,6 +26,21 @@ pub fn TodayView() -> impl IntoView {
                         calendar_data::city(&s.city.get()).map(|c| city_name(c, l)).unwrap_or("")
                     }}
                 </p>
+                <p class="sun-quick">
+                    <button class="pill" title=move || t(s.lang.get(), "sun_quick_hint")
+                        on:click=move |_| {
+                            s.sun.update(|v| *v = if v == "centre" { "auto".into() } else { "centre".into() })
+                        }>
+                        <span aria-hidden="true">"☀"</span>
+                        <span>
+                            {move || t(s.lang.get(), "sun_quick")} ": "
+                            <strong>
+                                {move || t(s.lang.get(), if s.sun.get() == "centre" { "sun_short_centre" } else { "sun_short_edge" })}
+                            </strong>
+                        </span>
+                        <span aria-hidden="true">"⇄"</span>
+                    </button>
+                </p>
                 {resource_view(s, ahead, 6, move |days| {
                     let _ = (s.lang.get(), s.filters.get());
                     days.first().cloned().map(|d| {

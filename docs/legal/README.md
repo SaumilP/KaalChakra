@@ -12,5 +12,5 @@ This folder records what the owner must confirm before launch; none of it is leg
 - **Accessibility statement**: says WCAG 2.2 AA is the aim and lists a known gap (no full screen-reader review yet).
 
 ## Storage inventory (must match the code)
-`kc_lang`, `kc_city` and, only when chosen in Settings, `kc_theme`, `kc_motion`, `kc_text` and `kc_digits` (localStorage); `kc-shell-v1`, `kc-data-v1` (Cache Storage, `apps/web/assets/sw.js`). No cookies. Any new storage,
+`kc_lang`, `kc_city` and, only when chosen in Settings, `kc_theme`, `kc_motion`, `kc_text`, `kc_digits` and `kc_sun` (localStorage); `kc-shell-v1`, `kc-data-v1` (Cache Storage, `apps/web/assets/sw.js`). No cookies. Any new storage,
 analytics, cookie or third-party origin needs a privacy and cookies page update in the same PR.

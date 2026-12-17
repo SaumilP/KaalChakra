@@ -352,6 +352,8 @@ main{min-width:0;outline:none}
 .limb{display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .limb:last-child{border-bottom:0}
 .limb .k{color:var(--muted)}.limb .v{font-weight:700}.limb .e{font-size:var(--t-sm);color:var(--muted)}
+.limb.rashi .n,.plimb.rashi .n{font-size:var(--t-sm);color:var(--muted);overflow-wrap:anywhere}.limb.rashi .n{grid-column:2/-1}.plimb.rashi{grid-template-areas:"i k e" "i v v" "i n n"}.plimb.rashi .n{grid-area:n}.rl{font-weight:400;color:var(--muted);white-space:nowrap}
+.sun-quick{margin:var(--s-2) 0}.sun-quick .pill{max-width:100%;flex-wrap:wrap}.sun-set p{margin:var(--s-2) 0}
 .win{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;border-radius:10px;margin:4px 0}
 .win .time{font-variant-numeric:tabular-nums;white-space:nowrap}
 .win.good{background:var(--good-bg)}.win.bad{background:var(--bad-bg)}
@@ -983,6 +985,7 @@ h1,h2,h3{text-wrap:balance}
 :root[data-text] .limb .e{font-size:var(--t-md)}
 :root[data-text] .plimb{grid-template-columns:28px minmax(0,1fr);grid-template-areas:"i k" "i v" "i e"}
 :root[data-text] .plimb .e{text-align:left;font-size:var(--t-md)}
+:root[data-text] .plimb.rashi{grid-template-areas:"i k" "i v" "i e" "i n"}:root[data-text] .limb.rashi{grid-template-columns:1fr}:root[data-text] .limb.rashi .n{grid-column:auto}
 :root[data-text] .card,:root[data-text] .detail{min-width:0;max-width:100%}
 :root[data-text] .cr{grid-template-columns:minmax(0,1fr);gap:2px}
 :root[data-text] .ct{white-space:normal}

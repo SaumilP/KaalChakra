@@ -204,6 +204,9 @@ pub struct AppState {
     pub text: RwSignal<String>,
     /// Digits: `auto` (the language's own) or `ascii` (0-9); stored as `kc_digits` when not auto.
     pub digits: RwSignal<String>,
+    /// Sunrise and sunset method: `auto` (upper edge of the Sun, the default) or `centre` (centre of the disc, also
+    /// moves moonrise and moonset); stored as `kc_sun` when not the default.
+    pub sun: RwSignal<String>,
 }
 
 impl AppState {
@@ -250,6 +253,7 @@ impl AppState {
             motion: RwSignal::new(pref_of("kc_motion", &["reduce"])),
             text: RwSignal::new(pref_of("kc_text", &["large", "xl"])),
             digits: digits_sig,
+            sun: RwSignal::new(pref_of("kc_sun", &["centre"])),
         }
     }
 
@@ -310,6 +314,23 @@ impl AppState {
 pub struct Fresh<K: Send + Sync + 'static, T: 'static> {
     res: LocalResource<(K, Result<T, String>)>,
     key: Memo<K>,
+    /// The sunrise method (`kc_sun`): applied on read, so changing it needs no refetch.
+    sun: RwSignal<String>,
+}
+
+/// Data that can show disc-centre rise and set times instead of the upper-edge ones.
+pub trait DiscCentre {
+    fn disc_centre(self) -> Self;
+}
+impl DiscCentre for YearData {
+    fn disc_centre(self) -> Self {
+        self.with_disc_centre()
+    }
+}
+impl DiscCentre for Vec<DayRecord> {
+    fn disc_centre(self) -> Self {
+        self.into_iter().map(DayRecord::with_disc_centre).collect()
+    }
 }
 
 impl<K: Send + Sync, T> Clone for Fresh<K, T> {
@@ -322,18 +343,26 @@ impl<K: Send + Sync, T> Copy for Fresh<K, T> {}
 impl<K, T> Fresh<K, T>
 where
     K: Clone + PartialEq + Send + Sync + 'static,
-    T: Clone + 'static,
+    T: Clone + DiscCentre + 'static,
 {
-    fn pick(&self, got: Option<(K, Result<T, String>)>, want: K) -> Option<Result<T, String>> {
-        got.filter(|(k, _)| *k == want).map(|(_, r)| r)
+    fn pick(
+        &self,
+        got: Option<(K, Result<T, String>)>,
+        want: K,
+        centre: bool,
+    ) -> Option<Result<T, String>> {
+        got.filter(|(k, _)| *k == want)
+            .map(|(_, r)| r.map(|v| if centre { v.disc_centre() } else { v }))
     }
     pub fn get(&self) -> Option<Result<T, String>> {
         let want = self.key.get();
-        self.pick(self.res.get(), want)
+        let centre = self.sun.get() == "centre";
+        self.pick(self.res.get(), want, centre)
     }
     pub fn get_untracked(&self) -> Option<Result<T, String>> {
         let want = self.key.get_untracked();
-        self.pick(self.res.get_untracked(), want)
+        let centre = self.sun.get_untracked() == "centre";
+        self.pick(self.res.get_untracked(), want, centre)
     }
 }
 
@@ -351,7 +380,11 @@ pub fn use_year(
             ((c, y), out)
         }
     });
-    Fresh { res, key }
+    Fresh {
+        res,
+        key,
+        sun: s.sun,
+    }
 }
 
 /// A run of `n` days starting at `start`, for the city on screen.
@@ -370,7 +403,11 @@ pub fn use_range(
             ((c, st), out)
         }
     });
-    Fresh { res, key }
+    Fresh {
+        res,
+        key,
+        sun: s.sun,
+    }
 }
 
 /// Hash route: `#/<view>[/<date>]`.

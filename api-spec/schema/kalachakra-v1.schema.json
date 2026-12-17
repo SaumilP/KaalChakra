@@ -134,6 +134,26 @@
             "null"
           ]
         },
+        "sunrise_c": {
+          "type": "integer",
+          "description": "Sunrise of the Sun's disc centre (the upper-edge time is `sunrise`)."
+        },
+        "sunset_c": {
+          "type": "integer",
+          "description": "Sunset of the Sun's disc centre."
+        },
+        "next_sunrise_c": {
+          "type": "integer",
+          "description": "Next day's sunrise of the Sun's disc centre."
+        },
+        "moonrise_c": {
+          "type": "integer",
+          "description": "Moonrise of the Moon's disc centre."
+        },
+        "moonset_c": {
+          "type": "integer",
+          "description": "Moonset of the Moon's disc centre."
+        },
         "tithi": {
           "$ref": "#/$defs/Tithi"
         },
@@ -145,6 +165,9 @@
         },
         "karana": {
           "$ref": "#/$defs/Karana"
+        },
+        "rashi": {
+          "$ref": "#/$defs/Rashi"
         },
         "month": {
           "type": "integer",
@@ -371,6 +394,51 @@
                 ]
               }
             },
+            "sunrise_c": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "sunset_c": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "next_sunrise_c": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "moonrise_c": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "moonset_c": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
             "tithi": {
               "type": "array",
               "items": {
@@ -417,6 +485,24 @@
               "type": "array",
               "items": {
                 "type": "integer"
+              }
+            },
+            "rashi": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "rashi_ends": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
               }
             },
             "month": {
@@ -916,6 +1002,26 @@
               }
             }
           }
+        }
+      }
+    },
+    "Rashi": {
+      "type": "object",
+      "required": [
+        "index",
+        "ends"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Sidereal Moon sign at sunrise, 1 = Mesha .. 12 = Meena."
+        },
+        "ends": {
+          "type": "integer",
+          "description": "Minutes since local midnight when the Moon enters the next sign."
         }
       }
     }

@@ -91,6 +91,15 @@ pub trait Ephemeris {
     fn moonrise(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
     /// First moonset after `jd_ut` at `loc`, as a Julian Day (UT).
     fn moonset(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
+    /// Like [`Ephemeris::sunrise`] but for the centre of the Sun's disc instead of its upper edge (refraction
+    /// still applies). Newspaper almanacs often print this convention; it is 1 to 3 minutes later at sunrise.
+    fn sunrise_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
+    /// Sunset of the centre of the Sun's disc (see [`Ephemeris::sunrise_centre`]); earlier than the edge sunset.
+    fn sunset_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
+    /// Moonrise of the centre of the Moon's disc (see [`Ephemeris::sunrise_centre`]).
+    fn moonrise_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
+    /// Moonset of the centre of the Moon's disc (see [`Ephemeris::sunrise_centre`]).
+    fn moonset_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error>;
 }
 
 /// Sidereal zodiac offset (ayanamsa) used for all longitudes.
@@ -222,6 +231,42 @@ impl Ephemeris for SwissBackend {
 
     fn moonset(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error> {
         self.rise_set(jd_ut, Body::Moon, RiseSetFlags::SET, loc)
+    }
+
+    fn sunrise_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error> {
+        self.rise_set(
+            jd_ut,
+            Body::Sun,
+            RiseSetFlags::RISE | RiseSetFlags::DISC_CENTER,
+            loc,
+        )
+    }
+
+    fn sunset_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error> {
+        self.rise_set(
+            jd_ut,
+            Body::Sun,
+            RiseSetFlags::SET | RiseSetFlags::DISC_CENTER,
+            loc,
+        )
+    }
+
+    fn moonrise_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error> {
+        self.rise_set(
+            jd_ut,
+            Body::Moon,
+            RiseSetFlags::RISE | RiseSetFlags::DISC_CENTER,
+            loc,
+        )
+    }
+
+    fn moonset_centre(&self, jd_ut: f64, loc: &GeoLocation) -> Result<f64, Error> {
+        self.rise_set(
+            jd_ut,
+            Body::Moon,
+            RiseSetFlags::SET | RiseSetFlags::DISC_CENTER,
+            loc,
+        )
     }
 }
 
