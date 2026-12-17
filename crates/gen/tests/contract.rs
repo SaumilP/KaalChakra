@@ -168,7 +168,24 @@ fn share_cards_render_in_both_languages() {
         );
         assert!(png.len() < 60_000, "card is {} bytes", png.len());
         assert!(png.len() > 5_000, "card looks empty");
+        // The landing page crawlers read: absolute image URL, large-card Twitter tag, redirect into the app.
+        let page = share::share_page_html("https://example.test", c, day, &info, lang);
+        let suffix = if lang == i18n::Lang::En { ".en" } else { "" };
+        for needle in [
+            format!(
+                "og:image\" content=\"https://example.test/share/ahmedabad/{}{suffix}.png",
+                day.date
+            ),
+            "twitter:card\" content=\"summary_large_image".to_string(),
+            "og:image:width\" content=\"1200".to_string(),
+            format!("url=/#/day/{}", day.date),
+        ] {
+            assert!(page.contains(&needle), "{lang:?} page lacks {needle}");
+        }
+        assert!(!page.contains("<script") && !page.contains("style="));
     }
+    let brand = r.png(&share::brand_svg());
+    assert!(brand.len() > 5_000 && brand.len() < 100_000);
     // Markup in names must be escaped.
     assert_eq!(
         share::card_svg(c, day, &info, i18n::Lang::En)

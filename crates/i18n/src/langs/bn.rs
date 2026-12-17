@@ -321,5 +321,8 @@ pub static DATA: Data = Data {
         ("motion_reduce", "গতি কমান"),
         ("set_reset", "ডিফল্টে ফিরুন"),
         ("set_reset_done", "ডিফল্টে ফিরে এসেছে।"),
+        ("share", "শেয়ার করুন"),
+        ("share_copy", "লিঙ্ক কপি করুন"),
+        ("share_copied", "লিঙ্ক কপি হয়েছে"),
     ],
 };

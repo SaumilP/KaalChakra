@@ -207,11 +207,16 @@ pub const KEYS: &[&str] = &[
     "set_stored",
     "set_reset",
     "set_reset_done",
+    "share",
+    "share_lead",
+    "share_copy",
+    "share_copied",
 ];
 
 /// Keys that non-Gujarati, non-English languages deliberately show in English until a native reviewer supplies text.
 /// The footer and the long explanatory paragraphs are English-only by decision (see docs/i18n-review.md).
 pub const FALLBACK_TO_EN: &[&str] = &[
+    "share_lead",
     "crashed",
     "next_good",
     "wheel_alt",

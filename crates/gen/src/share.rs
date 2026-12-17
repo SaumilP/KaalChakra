@@ -61,80 +61,341 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
         n(day.vikram_samvat as i64)
     );
 
-    let mut fest = String::new();
+    // Headline ribbon: the day's festivals, or a plain "Panchang" label when there are none.
     let names: Vec<String> = day
         .festivals
         .iter()
         .filter_map(|id| info.iter().find(|f| &f.id == id))
         .map(|f| {
-            clip(
-                if gu { &f.name_gu } else { &f.name_en },
-                if gu { 30 } else { 34 },
-            )
+            if gu {
+                f.name_gu.clone()
+            } else {
+                f.name_en.clone()
+            }
         })
         .collect();
-    for (i, name) in names.iter().take(2).enumerate() {
-        let yy = 392 + i as i32 * 64;
-        fest += &format!(
-            "<rect x=\"500\" y=\"{}\" width=\"640\" height=\"52\" rx=\"26\" fill=\"#D9822B\"/><text x=\"530\" y=\"{}\" font-size=\"28\" fill=\"#141F2E\">{}</text>",
-            yy,
-            yy + 37,
-            esc(name)
-        );
-    }
-    if names.len() > 2 {
-        fest += &format!(
-            "<text x=\"1140\" y=\"528\" font-size=\"26\" fill=\"#E5DDD0\" text-anchor=\"end\">+{}</text>",
-            names.len() - 2
-        );
-    }
-    if names.is_empty() {
-        fest += &format!(
-            "<text x=\"500\" y=\"428\" font-size=\"30\" fill=\"#E5DDD0\">{}</text>",
-            pick("આજે કોઈ ખાસ તહેવાર નથી", "No festival today")
+    let (ribbon, ribbon_fill) = if names.is_empty() {
+        (pick("આજનું પંચાંગ", "Today's Panchang").to_string(), "#FFD36B")
+    } else {
+        let mut t = clip(&names[0], if gu { 26 } else { 30 });
+        if names.len() > 1 {
+            t += &format!(" +{}", n(names.len() as i64 - 1));
+        }
+        (t, "#F29A2E")
+    };
+    // The four limbs as panchang boxes: label, name, and when it ends.
+    let until = i18n::ui(lang, "until");
+    let limbs: [(&str, String, i32); 4] = [
+        (
+            "tithi",
+            i18n::tithi(lang, day.tithi.index).to_string(),
+            day.tithi.ends,
+        ),
+        (
+            "nakshatra",
+            i18n::nakshatra(lang, day.nakshatra.index).to_string(),
+            day.nakshatra.ends,
+        ),
+        (
+            "yoga",
+            i18n::yoga(lang, day.yoga.index).to_string(),
+            day.yoga.ends,
+        ),
+        (
+            "karana",
+            i18n::karana(lang, day.karana.index).to_string(),
+            day.karana.ends,
+        ),
+    ];
+    let mut boxes = String::new();
+    for (i, (key, value, ends)) in limbs.iter().enumerate() {
+        let x = 480 + (i % 2) as i32 * 336;
+        let y = 250 + (i / 2) as i32 * 140;
+        boxes += &format!(
+            "<rect x=\"{x}\" y=\"{y}\" width=\"324\" height=\"124\" rx=\"20\" fill=\"#FFF4DC\"/>\
+<rect x=\"{x}\" y=\"{y}\" width=\"10\" height=\"124\" rx=\"5\" fill=\"#E0457B\"/>\
+<text x=\"{}\" y=\"{}\" font-size=\"24\" fill=\"#A34428\">{}</text>\
+<text x=\"{}\" y=\"{}\" font-size=\"{}\" fill=\"#2A1020\">{}</text>\
+<text x=\"{}\" y=\"{}\" font-size=\"24\" fill=\"#6B5E4F\">{} {}</text>",
+            x + 28,
+            y + 36,
+            i18n::ui(lang, key),
+            x + 28,
+            y + 80,
+            if value.split(" (").next().unwrap_or(value).chars().count() > 11 {
+                32
+            } else {
+                38
+            },
+            esc(&clip(value.split(" (").next().unwrap_or(value), 22)),
+            x + 28,
+            y + 110,
+            until,
+            clock(lang, *ends),
         );
     }
 
     format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" font-family=\"{ff}, sans-serif\" font-weight=\"700\" role=\"img\" aria-label=\"{aria}\">\
-<rect width=\"{w}\" height=\"{h}\" fill=\"#24364D\"/>\
-<circle cx=\"1090\" cy=\"90\" r=\"220\" fill=\"#2D4562\"/><circle cx=\"110\" cy=\"600\" r=\"170\" fill=\"#1C2B3F\"/>\
-<rect x=\"0\" y=\"0\" width=\"12\" height=\"{h}\" fill=\"#DCA45B\"/>\
-<text x=\"60\" y=\"92\" font-size=\"40\" fill=\"#DCA45B\">{brand}</text>\
-<text x=\"1140\" y=\"92\" font-size=\"32\" fill=\"#E5DDD0\" text-anchor=\"end\">{city}</text>\
-<text x=\"60\" y=\"360\" font-size=\"220\" fill=\"#FFFFFF\">{day}</text>\
-<text x=\"64\" y=\"430\" font-size=\"40\" fill=\"#DCA45B\">{mg} {year}</text>\
-<text x=\"64\" y=\"482\" font-size=\"34\" fill=\"#E5DDD0\">{wd}</text>\
-<text x=\"500\" y=\"230\" font-size=\"84\" fill=\"#FFFFFF\">{tithi}</text>\
-<text x=\"500\" y=\"290\" font-size=\"38\" fill=\"#DCA45B\">{paksha} · {lunar}</text>\
-<text x=\"500\" y=\"338\" font-size=\"30\" fill=\"#E5DDD0\">{samvat}</text>\
-{fest}\
-<rect x=\"0\" y=\"560\" width=\"{w}\" height=\"70\" fill=\"#141F2E\"/>\
-<circle cx=\"72\" cy=\"595\" r=\"11\" fill=\"#DCA45B\"/><text x=\"96\" y=\"606\" font-size=\"28\" fill=\"#FFFFFF\">{sr} {srt}</text>\
-<circle cx=\"492\" cy=\"595\" r=\"11\" fill=\"#D9822B\"/><text x=\"516\" y=\"606\" font-size=\"28\" fill=\"#FFFFFF\">{ss} {sst}</text>\
-<text x=\"1140\" y=\"606\" font-size=\"24\" fill=\"#E5DDD0\" text-anchor=\"end\">kalachakra</text>\
+<defs><clipPath id=\"tile\"><rect x=\"52\" y=\"122\" width=\"376\" height=\"400\" rx=\"30\"/></clipPath></defs>\
+{back}\
+<text x=\"112\" y=\"96\" font-size=\"40\" fill=\"#FFD36B\">{brand}</text>\
+<text x=\"1136\" y=\"96\" font-size=\"32\" fill=\"#FFF4DC\" text-anchor=\"end\">{city}</text>\
+<rect x=\"52\" y=\"132\" width=\"376\" height=\"400\" rx=\"30\" fill=\"#2A0A18\" opacity=\"0.5\"/>\
+<rect x=\"52\" y=\"122\" width=\"376\" height=\"400\" rx=\"30\" fill=\"#FFF4DC\"/>\
+<g clip-path=\"url(#tile)\"><rect x=\"52\" y=\"122\" width=\"376\" height=\"70\" fill=\"#E0457B\"/></g>\
+<text x=\"240\" y=\"172\" font-size=\"38\" fill=\"#FFFFFF\" text-anchor=\"middle\">{wd}</text>\
+<text x=\"240\" y=\"396\" font-size=\"220\" fill=\"#7A1530\" text-anchor=\"middle\">{day}</text>\
+<text x=\"240\" y=\"462\" font-size=\"42\" fill=\"#A34428\" text-anchor=\"middle\">{mg} {year}</text>\
+<text x=\"240\" y=\"506\" font-size=\"28\" fill=\"#6B5E4F\" text-anchor=\"middle\">{samvat}</text>\
+<text x=\"480\" y=\"170\" font-size=\"36\" fill=\"#FFD36B\">{paksha} · {lunar}</text>\
+<rect x=\"480\" y=\"188\" width=\"660\" height=\"48\" rx=\"24\" fill=\"{rf}\"/>\
+<text x=\"810\" y=\"224\" font-size=\"30\" fill=\"#2A1020\" text-anchor=\"middle\">{ribbon}</text>\
+{boxes}\
+<rect x=\"0\" y=\"560\" width=\"{w}\" height=\"70\" fill=\"#2A0A18\"/>\
+<circle cx=\"80\" cy=\"589\" r=\"11\" fill=\"#FFD36B\"/><text x=\"104\" y=\"598\" font-size=\"28\" fill=\"#FFFFFF\">{sr} {srt}</text>\
+<circle cx=\"500\" cy=\"589\" r=\"11\" fill=\"#F29A2E\"/><text x=\"524\" y=\"598\" font-size=\"28\" fill=\"#FFFFFF\">{ss} {sst}</text>\
+<text x=\"1136\" y=\"598\" font-size=\"24\" fill=\"#FFD36B\" text-anchor=\"end\">{tag}</text>\
+{front}\
 </svg>",
         w = WIDTH,
         h = HEIGHT,
         ff = FONT_FAMILY,
+        back = backdrop(),
+        front = frame_and_toran(),
         aria = esc(&format!("{city_name} {weekday} {d} {month_greg} {y}: {paksha} {tithi}")),
         brand = pick("કાળચક્ર", "KaalChakra"),
+        tag = pick("ગુજરાતી પંચાંગ", "Gujarati Panchang"),
         city = esc(city_name),
         day = n(d),
         mg = month_greg,
         year = n(y),
         wd = weekday,
-        tithi = tithi,
         paksha = paksha,
         lunar = esc(&lunar),
         samvat = samvat,
-        fest = fest,
+        rf = ribbon_fill,
+        ribbon = esc(&ribbon),
+        boxes = boxes,
         sr = pick("સૂર્યોદય", "Sunrise"),
         srt = clock(lang, day.sunrise),
         ss = pick("સૂર્યાસ્ત", "Sunset"),
         sst = clock(lang, day.sunset),
     )
 }
+
+/// Kumkum-maroon backdrop in flat colours (so the 256-colour PNG stays crisp): a bandhani dot pattern, stepped
+/// glow rings and a rangoli mandala at the right.
+fn backdrop() -> String {
+    let (cx, cy) = (990.0, 300.0);
+    let rings: String = [(560.0, "#8A1F3E"), (440.0, "#9A2547"), (330.0, "#A82B4F")]
+        .iter()
+        .map(|(r, c)| format!("<circle cx=\"{cx}\" cy=\"{cy}\" r=\"{r}\" fill=\"{c}\"/>"))
+        .collect();
+    let petals: String = (0..16)
+        .map(|k| {
+            format!(
+                "<ellipse cx=\"{cx}\" cy=\"{}\" rx=\"34\" ry=\"96\" transform=\"rotate({} {cx} {cy})\"/>",
+                cy - 96.0,
+                k as f64 * 22.5
+            )
+        })
+        .collect();
+    format!(
+        "<defs><pattern id=\"bd\" width=\"36\" height=\"36\" patternUnits=\"userSpaceOnUse\"><circle cx=\"18\" cy=\"18\" r=\"3.2\" fill=\"#8A1F3E\"/></pattern></defs>\
+<rect width=\"{w}\" height=\"{h}\" fill=\"#6E1230\"/><rect width=\"{w}\" height=\"{h}\" fill=\"url(#bd)\"/>\
+{rings}\
+<g fill=\"none\" stroke=\"#FFD36B\" stroke-width=\"2.5\" opacity=\"0.55\">{petals}\
+<circle cx=\"{cx}\" cy=\"{cy}\" r=\"200\"/><circle cx=\"{cx}\" cy=\"{cy}\" r=\"250\" stroke-dasharray=\"2 14\" stroke-linecap=\"round\" stroke-width=\"6\"/></g>\
+<circle cx=\"{cx}\" cy=\"{cy}\" r=\"22\" fill=\"#FFD36B\" opacity=\"0.6\"/>",
+        w = WIDTH,
+        h = HEIGHT,
+    )
+}
+
+/// Gold double frame and a colourful toran (a hanging string of pennants) along the top edge.
+fn frame_and_toran() -> String {
+    let colours = ["#F29A2E", "#1FA29B", "#E0457B", "#FFD36B"];
+    let mut t = String::new();
+    for i in 0..20 {
+        let x = i * 60;
+        t += &format!(
+            "<path d=\"M{x} 0H{} L{} 40Z\" fill=\"{}\"/>",
+            x + 60,
+            x + 30,
+            colours[i as usize % 4]
+        );
+    }
+    format!(
+        "<rect x=\"14\" y=\"14\" width=\"{fw}\" height=\"{fh}\" rx=\"22\" fill=\"none\" stroke=\"#FFD36B\" stroke-width=\"4\"/>\
+<rect x=\"24\" y=\"24\" width=\"{iw}\" height=\"{ih}\" rx=\"14\" fill=\"none\" stroke=\"#F29A2E\" stroke-width=\"1.5\"/>\
+{t}",
+        fw = WIDTH - 28,
+        fh = HEIGHT - 28,
+        iw = WIDTH - 48,
+        ih = HEIGHT - 48,
+    )
+}
+
+/// The evergreen link-preview card used for the home page and every info page: bilingual, no date, so it never
+/// goes stale. Same size and style as the daily cards.
+pub fn brand_svg() -> String {
+    let chips = ["તિથિ", "નક્ષત્ર", "ચોઘડિયાં", "તહેવાર", "વ્રત"];
+    let fills = ["#F29A2E", "#1FA29B", "#E0457B", "#FFD36B", "#F29A2E"];
+    let mut pills = String::new();
+    let mut x = 72;
+    for (c, fill) in chips.iter().zip(fills) {
+        let w = 40 + c.chars().count() as i32 * 26;
+        pills += &format!(
+            "<rect x=\"{x}\" y=\"440\" width=\"{w}\" height=\"58\" rx=\"29\" fill=\"{fill}\"/><text x=\"{}\" y=\"480\" font-size=\"30\" fill=\"#2A1020\" text-anchor=\"middle\">{c}</text>",
+            x + w / 2
+        );
+        x += w + 16;
+    }
+    format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" font-family=\"{ff}, sans-serif\" font-weight=\"700\" role=\"img\" aria-label=\"કાળચક્ર · KaalChakra: ગુજરાતી પંચાંગ, Gujarati Panchang\">\
+{back}\
+<text x=\"72\" y=\"250\" font-size=\"150\" fill=\"#FFFFFF\">કાળચક્ર</text>\
+<text x=\"76\" y=\"322\" font-size=\"60\" fill=\"#FFD36B\">KaalChakra</text>\
+<text x=\"76\" y=\"384\" font-size=\"36\" fill=\"#FFF4DC\">ગુજરાતી પંચાંગ · Free Gujarati Panchang</text>\
+{pills}\
+<rect x=\"0\" y=\"560\" width=\"{w}\" height=\"70\" fill=\"#2A0A18\"/>\
+<text x=\"72\" y=\"598\" font-size=\"28\" fill=\"#FFFFFF\">Tithi · Choghadiya · Festivals · Vrat</text>\
+<text x=\"1136\" y=\"598\" font-size=\"26\" fill=\"#FFD36B\" text-anchor=\"end\">Free · Open source · No ads</text>\
+{front}\
+</svg>",
+        w = WIDTH,
+        h = HEIGHT,
+        ff = FONT_FAMILY,
+        back = backdrop(),
+        front = frame_and_toran(),
+        pills = pills,
+    )
+}
+
+/// A tiny landing page for one shared day: link previews read its Open Graph tags (they do not run scripts),
+/// people who click are sent straight into the app on that day. `site` is the absolute origin without a slash.
+pub fn share_page_html(
+    site: &str,
+    city: &City,
+    day: &DayRecord,
+    info: &[FestivalInfo],
+    lang: Lang,
+) -> String {
+    let gu = lang == Lang::Gu;
+    let n = |v: i64| i18n::number(lang, v);
+    let ymd: Vec<i64> = day
+        .date
+        .split('-')
+        .map(|p| p.parse().expect("ISO date"))
+        .collect();
+    let when = format!(
+        "{}, {} {} {}",
+        i18n::weekday(lang, day.weekday),
+        n(ymd[2]),
+        i18n::gregorian_month(lang, ymd[1] as u32),
+        n(ymd[0])
+    );
+    let city_name = if gu { city.name_gu } else { city.name_en };
+    let tithi = format!(
+        "{} {}",
+        i18n::paksha(lang, day.paksha == 0),
+        i18n::tithi(lang, day.tithi.index)
+    );
+    let fests: Vec<&str> = day
+        .festivals
+        .iter()
+        .filter_map(|id| info.iter().find(|f| &f.id == id))
+        .map(|f| {
+            if gu {
+                f.name_gu.as_str()
+            } else {
+                f.name_en.as_str()
+            }
+        })
+        .collect();
+    let title = if fests.is_empty() {
+        format!(
+            "{when} · {tithi} · {}",
+            if gu {
+                "કાળચક્ર"
+            } else {
+                "KaalChakra"
+            }
+        )
+    } else {
+        format!(
+            "{} · {when} · {}",
+            fests[..fests.len().min(2)].join(", "),
+            if gu {
+                "કાળચક્ર"
+            } else {
+                "KaalChakra"
+            }
+        )
+    };
+    let desc = format!(
+        "{tithi} · {} · {city_name} · {} {} · {} {}",
+        i18n::month(lang, day.month, day.adhik),
+        if gu {
+            "સૂર્યોદય"
+        } else {
+            "Sunrise"
+        },
+        clock(lang, day.sunrise),
+        if gu {
+            "સૂર્યાસ્ત"
+        } else {
+            "Sunset"
+        },
+        clock(lang, day.sunset),
+    );
+    let suffix = if gu { "" } else { ".en" };
+    let img = format!("{site}/share/{}/{}{suffix}.png", city.id, day.date);
+    // English pages live under /s/en/ (a dot in the last path segment would defeat clean URLs).
+    let url = format!(
+        "{site}/s/{}{}/{}",
+        if gu { "" } else { "en/" },
+        city.id,
+        day.date
+    );
+    let app = format!("/#/day/{}", day.date);
+    let (title, desc) = (esc(&title), esc(&desc));
+    let alt = esc(&format!("{city_name} {when}: {tithi}"));
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"{lang}\"><head><meta charset=\"utf-8\">\n\
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
+<title>{title}</title>\n<meta name=\"description\" content=\"{desc}\">\n\
+<meta name=\"robots\" content=\"noindex\">\n\
+<meta http-equiv=\"refresh\" content=\"0;url={app}\">\n\
+<link rel=\"canonical\" href=\"{url}\">\n\
+<meta property=\"og:type\" content=\"article\">\n\
+<meta property=\"og:site_name\" content=\"KaalChakra\">\n\
+<meta property=\"og:locale\" content=\"{loc}\">\n\
+<meta property=\"og:title\" content=\"{title}\">\n\
+<meta property=\"og:description\" content=\"{desc}\">\n\
+<meta property=\"og:url\" content=\"{url}\">\n\
+<meta property=\"og:image\" content=\"{img}\">\n\
+<meta property=\"og:image:type\" content=\"image/png\">\n\
+<meta property=\"og:image:width\" content=\"{w}\">\n<meta property=\"og:image:height\" content=\"{h}\">\n\
+<meta property=\"og:image:alt\" content=\"{alt}\">\n\
+<meta name=\"twitter:card\" content=\"summary_large_image\">\n\
+<meta name=\"twitter:title\" content=\"{title}\">\n<meta name=\"twitter:description\" content=\"{desc}\">\n\
+<meta name=\"twitter:image\" content=\"{img}\">\n<meta name=\"twitter:image:alt\" content=\"{alt}\">\n\
+<meta name=\"theme-color\" content=\"#141A22\">\n\
+<link rel=\"icon\" type=\"image/svg+xml\" href=\"/icons/icon.svg\">\n\
+<link rel=\"stylesheet\" href=\"/s/share.css\">\n</head>\n\
+<body><main><img src=\"{img}\" width=\"{w}\" height=\"{h}\" alt=\"{alt}\"><a class=\"go\" href=\"{app}\">{go}</a></main></body></html>\n",
+        lang = if gu { "gu" } else { "en" },
+        loc = if gu { "gu_IN" } else { "en_IN" },
+        w = WIDTH,
+        h = HEIGHT,
+        go = if gu { "કાળચક્ર ખોલો" } else { "Open KaalChakra" },
+    )
+}
+
+/// Stylesheet for [`share_page_html`] (served at `/s/share.css`; the CSP forbids inline styles).
+pub const SHARE_PAGE_CSS: &str = "html{background:#121c2b;color:#fff;font-family:system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center}main{display:grid;gap:20px;justify-items:center;padding:20px;max-width:960px}img{width:100%;height:auto;border-radius:16px}.go{background:#e8913a;color:#141f2e;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px}\n";
 
 /// Resolves every font request to the one bundled face, so output never depends on the machine.
 struct BundledFont;
