@@ -1114,7 +1114,7 @@ h1,h2,h3{text-wrap:balance}
 .bd-core{fill:#6aa8ff;opacity:.55}
 .bd-day .bd-glow{opacity:.25}.bd-dawn .bd-glow,.bd-dusk .bd-glow,.bd-night .bd-glow{opacity:.8}
 .bd-kites,.bd-birds,.bd-flies,.bd-clouds{opacity:0;transition:opacity .6s}
-.bd-day .bd-kites{opacity:.95}
+.bd-dawn .bd-kites,.bd-day .bd-kites,.bd-dusk .bd-kites{opacity:.95}
 .bd-dawn .bd-birds,.bd-day .bd-birds,.bd-dusk .bd-birds{opacity:1}
 .bd-night .bd-flies{opacity:1}
 .bd-dawn .bd-clouds{opacity:.45}.bd-day .bd-clouds{opacity:.65}.bd-dusk .bd-clouds{opacity:.4}.bd-night .bd-clouds{opacity:.08}
@@ -1228,3 +1228,5 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:620px){.dh-art .fa{width:130px;height:96px;left:50%;right:auto;transform:translateX(-50%)}.dh-art{height:100px}}
 @media (prefers-reduced-motion:reduce){.fa *{animation:none!important}}
 :root[data-motion=reduce] .fa *{animation:none!important}
+
+@media (max-width:899px){.bd-ground{height:32%;min-height:150px}.bd-kites{display:none}}
