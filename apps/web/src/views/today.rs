@@ -89,12 +89,10 @@ pub fn TodayView() -> impl IntoView {
                         .take(8)
                         .map(|(date, wd, x)| {
                             let motif = intro::motif(&x.id);
+                            let fest_href = format!("#/festival/{}", x.id);
                             view! {
                                 <li>
-                                    <a class="up-card" href=format!("#/day/{date}") on:click={
-                                        let date = date.clone();
-                                        move |_| s.focus.set(date.clone())
-                                    }>
+                                    <a class="up-card" href=fest_href>
                                         <span class="up-date">
                                             <b>{i18n::number(l, day_of(&date) as i64)}</b>
                                             <span>{i18n::gregorian_month(l, month_of(&date))}</span>

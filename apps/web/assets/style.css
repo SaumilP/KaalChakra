@@ -553,7 +553,7 @@ a.result:hover{background:var(--surface-2)}
   .grid{gap:3px}
   .cell{min-height:70px;padding:4px 3px;border-radius:10px;align-items:center;text-align:center}
   .chips{display:none}.dots{display:flex}
-  .detail .chips{display:flex}
+  .detail .chips,.row .chips{display:flex}
   .pk,.lunar{display:none}
   .moon{right:3px;top:2px;font-size:.8rem}
   .num{font-size:1.05rem}
@@ -1145,4 +1145,88 @@ h1,h2,h3{text-wrap:balance}
 @keyframes bd-flag{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8)}}
 .bd.paused *{animation-play-state:paused!important}
 :root[data-text] .bd{display:none}
+@media (max-width:899px){.bd-ground{height:32%;min-height:150px}.bd-day .bd-kites{opacity:0}}
+/* Festivals list: the row is no longer one link (its chips open the festival page), so the links inside it stay unstyled. */
+.row a{text-decoration:none;color:inherit}.row a.rd{color:var(--saffron-ink)}.row a.rt{color:var(--muted)}
+.row a.chip{color:#fff}.row a:hover{text-decoration:none}
+.row a:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
+/* Festivals list: the row is no longer one link (its chips open the festival page), so the links inside it stay unstyled. */
+.row a{text-decoration:none;color:inherit}.row a.rd{color:var(--saffron-ink)}.row a.rt{color:var(--muted)}
+.row a.chip{color:#fff}.row a:hover{text-decoration:none}
+.row a:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
+
+/* Festival accents on the day page and the Festivals list (tradition colour via --tc) */
+.fest-banners{display:flex;flex-direction:column;gap:10px;margin:0 0 var(--s-4)}
+.fest-banner{--tc:var(--c-hindu);position:relative;overflow:hidden;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 18px;border-radius:var(--r-lg);text-decoration:none;color:#FAF8F5;background:linear-gradient(120deg,#1E1B4B,#120D0A 70%);border-left:6px solid var(--tc);box-shadow:var(--shadow-2)}
+.fest-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 50%,color-mix(in srgb,var(--tc) 55%,transparent),transparent 55%)}
+.fest-banner>*{position:relative}
+.fest-banner.fd-hindu{--tc:var(--c-hindu)}.fest-banner.fd-guj{--tc:var(--c-guj)}.fest-banner.fd-jain{--tc:var(--c-jain)}.fest-banner.fd-vrat{--tc:var(--c-vrat)}.fest-banner.fd-hol{--tc:var(--c-hol)}
+.fb-diya{width:52px;height:52px}
+.fb-name{font-size:var(--t-lg);font-weight:700}
+.fb-go{font-size:var(--t-sm);color:#FFD27A;white-space:nowrap}
+.fest-banner:hover .fb-go{text-decoration:underline}
+.fest-banner:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.fb-flame{transform-origin:50% 100%;animation:fd-flick 3.2s ease-in-out infinite}
+.fb-halo{transform-origin:50% 40%;animation:fd-halo 3.4s ease-in-out infinite}
+.fl-hero{position:relative;overflow:hidden;height:84px;margin:0 0 var(--s-3);border-radius:var(--r-lg);background:radial-gradient(circle at 18% 60%,rgba(245,158,11,.45),transparent 45%),radial-gradient(circle at 85% 30%,rgba(142,58,120,.4),transparent 45%),linear-gradient(120deg,#1E1B4B,#120D0A)}
+.fl-hero .fa{position:absolute;left:4%;bottom:-18px;width:150px;height:110px}
+.fl-hero i{position:absolute;bottom:-8px;width:6px;height:6px;border-radius:50%;background:#FFB02E;opacity:0;animation:fd-rise 6s ease-in infinite;--dx:14px}
+.fl-hero i:nth-of-type(1){left:30%}.fl-hero i:nth-of-type(2){left:46%;animation-delay:1.2s;--dx:-18px}.fl-hero i:nth-of-type(3){left:62%;animation-delay:2.4s}.fl-hero i:nth-of-type(4){left:76%;animation-delay:3.6s;--dx:-10px}.fl-hero i:nth-of-type(5){left:90%;animation-delay:4.4s}
+.fl{--tc:var(--c-hindu)}
+.fl.fd-hindu{--tc:var(--c-hindu)}.fl.fd-guj{--tc:var(--c-guj)}.fl.fd-jain{--tc:var(--c-jain)}.fl.fd-vrat{--tc:var(--c-vrat)}.fl.fd-hol{--tc:var(--c-hol)}
+.fl .row{border-left:5px solid var(--tc);background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 12%,var(--surface)),var(--surface) 55%)}
+@media (max-width:620px){.fest-banner{grid-template-columns:44px minmax(0,1fr);padding:10px 12px}.fb-diya{width:42px;height:42px}.fb-go{grid-column:2}.fl-hero{height:64px}.fl-hero .fa{width:100px;height:74px}}
+@media (prefers-reduced-motion:reduce){.fb-flame,.fb-halo,.fl-hero i{animation:none}}
+:root[data-motion=reduce] .fb-flame,:root[data-motion=reduce] .fb-halo,:root[data-motion=reduce] .fl-hero i{animation:none}
+
+/* Celebration layout for major festival days */
+.day-hero{--tc:var(--c-hindu);position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:end;gap:var(--s-4);min-height:220px;padding:var(--s-5);margin:0 0 var(--s-3);border-radius:var(--r-lg);color:#FAF8F5;background:radial-gradient(circle at 80% 45%,color-mix(in srgb,var(--tc) 60%,transparent),transparent 45%),radial-gradient(circle at 10% 90%,rgba(190,18,60,.3),transparent 45%),linear-gradient(160deg,#1E1B4B,#120D0A 65%);border-bottom:6px solid var(--tc)}
+.day-hero.fd-hindu{--tc:var(--c-hindu)}.day-hero.fd-guj{--tc:var(--c-guj)}.day-hero.fd-jain{--tc:var(--c-jain)}.day-hero.fd-vrat{--tc:var(--c-vrat)}.day-hero.fd-hol{--tc:var(--c-hol)}
+.day-hero .day-title,.day-hero .lunar-line{color:#FAF8F5;margin:0 0 6px}
+.day-hero .lunar-line{opacity:.9}
+.dh-copy{order:1}.dh-art{order:2;position:relative;height:190px}
+.dh-art .fb-diya{width:190px;height:190px}
+.dh-art i{position:absolute;bottom:20px;width:7px;height:7px;border-radius:50%;background:#FFB02E;opacity:0;animation:fd-rise 5.5s ease-in infinite;--dx:16px}
+.dh-art i:nth-of-type(1){left:20%}.dh-art i:nth-of-type(2){left:36%;animation-delay:.9s;--dx:-18px}.dh-art i:nth-of-type(3){left:50%;animation-delay:1.8s}.dh-art i:nth-of-type(4){left:62%;animation-delay:2.7s;--dx:-12px}.dh-art i:nth-of-type(5){left:74%;animation-delay:3.5s}.dh-art i:nth-of-type(6){left:44%;animation-delay:4.3s;--dx:-8px}
+.day-hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.day-hero a.dh-main{display:inline-block;padding:6px 16px;border-radius:var(--r-pill);background:#FFD27A;color:#1B1208;font-weight:700;text-decoration:none}
+.day-hero a.chip{color:#fff;text-decoration:none}
+.day-hero a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:620px){.day-hero{grid-template-columns:1fr;min-height:0;padding:var(--s-4)}.dh-art{order:0;height:96px}.dh-art .fb-diya{width:96px;height:96px}.dh-copy{order:1}}
+@media (prefers-reduced-motion:reduce){.dh-art i{animation:none}}
+:root[data-motion=reduce] .dh-art i{animation:none}
+
+/* Festival scenes (components/festive_art.rs): transform-only motion, one scene per kind of festival */
+.fa{display:block;overflow:visible}
+.fd-front .fa{position:absolute;right:6%;bottom:8%;width:min(46%,380px);height:auto}
+.fest-banner .fa{width:64px;height:48px}
+.dh-art .fa{width:230px;height:168px;position:absolute;right:0;bottom:0}
+.fa [class^=fa-],.fa [class*=" fa-"]{transform-box:fill-box;transform-origin:center}
+.fa-flame{transform-origin:50% 100%;animation:fd-flick 3.2s ease-in-out infinite}
+.fa-flame.fa-big{animation-duration:2.2s}
+.fa-halo{animation:fd-halo 3.4s ease-in-out infinite}
+.fa-kite{animation:fa-sway 5s ease-in-out infinite;transform-origin:50% 30%}
+.fa-k2{animation-duration:6.2s;animation-delay:-1.5s}.fa-k3{animation-duration:4.4s;animation-delay:-2.5s}
+.fa-snow circle{animation:fa-fall 6s linear infinite}
+.fa-snow circle:nth-child(2n){animation-duration:8s;animation-delay:-3s}
+.fa-star{animation:fa-twinkle 2.4s ease-in-out infinite}
+.fa-bauble{animation:fa-twinkle 3s ease-in-out infinite}.fa-b2{animation-delay:-1s}.fa-b3{animation-delay:-2s}
+.fa-puff{animation:fa-puff 5s ease-in-out infinite}.fa-p2{animation-delay:-1s}.fa-p3{animation-delay:-2s}.fa-p4{animation-delay:-3s}.fa-p5{animation-delay:-4s}
+.fa-cloth{animation:fa-wave 3.2s ease-in-out infinite;transform-origin:0 50%}
+.fa-wheel{animation:fd-turn 14s linear infinite}
+.fa-ring{animation:fd-turn 20s linear infinite}
+.fa-stick{animation:fa-swing 2.6s ease-in-out infinite}.fa-s2{animation-direction:reverse}
+.fa-tw{animation:fa-twinkle 2.8s ease-in-out infinite}.fa-t2{animation-delay:-.9s}.fa-t3{animation-delay:-1.8s}
+.fa-feather{animation:fa-sway 4.2s ease-in-out infinite;transform-origin:50% 100%}
+.fa-lotus{animation:fd-turn 60s linear infinite}
+@keyframes fa-sway{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes fa-fall{from{transform:translateY(0)}to{transform:translateY(190px)}}
+@keyframes fa-twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.55}}
+@keyframes fa-puff{0%,100%{transform:scale(.92)}50%{transform:scale(1.08)}}
+@keyframes fa-wave{0%,100%{transform:skewY(-2deg) scaleX(1)}50%{transform:skewY(2.5deg) scaleX(.96)}}
+@keyframes fa-swing{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@media (max-width:620px){.dh-art .fa{width:130px;height:96px;left:50%;right:auto;transform:translateX(-50%)}.dh-art{height:100px}}
+@media (prefers-reduced-motion:reduce){.fa *{animation:none!important}}
+:root[data-motion=reduce] .fa *{animation:none!important}
+
 @media (max-width:899px){.bd-ground{height:32%;min-height:150px}.bd-kites{display:none}}

@@ -251,6 +251,50 @@ pub fn fest_name(f: &FestivalInfo, lang: Lang) -> String {
     f.name(lang.code()).to_string()
 }
 
+/// Festivals that get the celebration layout on their day page: every public holiday (except the bank
+/// closing) plus a curated list of the big Hindu, Gujarati and Jain days. The catalogue has no "major" flag.
+pub fn is_major(f: &FestivalInfo) -> bool {
+    const BIG: &[&str] = &[
+        "ram_navami",
+        "janmashtami",
+        "raksha_bandhan",
+        "ganesh_chaturthi",
+        "dussehra",
+        "navratri",
+        "chaitra_navratri",
+        "diwali",
+        "dhanteras",
+        "bestu_varas",
+        "bhai_bij",
+        "holika_dahan",
+        "dhuleti",
+        "maha_shivratri",
+        "makar_sankranti",
+        "hanuman_jayanti",
+        "rath_yatra",
+        "guru_purnima",
+        "sharad_purnima",
+        "akshaya_tritiya",
+        "buddha_purnima",
+        "mahavir_jayanti",
+        "jain_diwali",
+        "samvatsari",
+    ];
+    (f.tags.iter().any(|t| t == "holiday") && f.id != "bank_annual_closing")
+        || BIG.contains(&f.id.as_str())
+}
+
+/// Tradition colour class (`fd-hindu|guj|jain|vrat|hol`) that sets `--tc`; follows `chip_class`.
+pub fn kind_class(f: &FestivalInfo) -> &'static str {
+    match chip_class(f) {
+        "chip jain" => "fd-jain",
+        "chip vrat" => "fd-vrat",
+        "chip holiday" => "fd-hol",
+        "chip gujarati" => "fd-guj",
+        _ => "fd-hindu",
+    }
+}
+
 pub fn chip_class(f: &FestivalInfo) -> &'static str {
     let has = |t: &str| f.tags.iter().any(|x| x == t);
     if has("jain") && !has("hindu") {

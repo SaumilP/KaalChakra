@@ -109,4 +109,18 @@ festival chips on the day page (Festivals and vrat card), and from "Around the s
 - Art is original (SVG diya and rangoli); no stock photos, no third-party origins.
 
 ## Welcome band backdrop (scene.rs)
+Behind the headline and wheel: an upper layer (clouds, kites by day, birds at dawn/day/dusk, fireflies at night) and a foreground (hills, a Gujarati-style temple, nine clay diyas) drawn above the wheel. The phase (dawn, day, dusk, night) comes from the city's local time (`phase_at`) and sets colours through `.bd-<phase>` classes, so there are no inline styles. All art is original SVG; motion is CSS transform/opacity only, paused when the band is off screen, removed by reduced motion and Settings > Motion, and hidden in large-text mode. Kites are hidden on phones and the foreground is shorter there. The foreground fades out under the headline on desktop. A standalone sample with the same art (using the Motion library) was reviewed first; the app uses CSS only, so no new dependency.
+
+## Festival scenes and celebration days (Dec 2026)
+- `components/festive_art.rs` draws one original animated SVG per kind of festival: `diya` (Diwali days only), `kite`
+  (Uttarayan, Makar Sankranti), `tree` (Christmas), `colours` (Dhuleti), `flag` (national days), `dandiya` (Navratri,
+  Dussehra), `moon` (purnima, amavasya, ekadashi), `fire` (Holika), `flute` (Janmashtami) and a neutral `flower` lotus
+  for everything else. `kind(id)` reuses `intro::motif`; `scene(id)` / `scene_of(kind)` are public for reuse
+  (e.g. a welcome band on festival days). Motion is CSS and transform-only (`.fa-*`) and stops with reduced motion.
+- The rangoli and embers on the festival page appear only for `diya` and `fire`.
+- Day page: a major festival (`util::is_major`: every public holiday except the bank closing, plus a curated list of big
+  Hindu, Gujarati and Jain days; the catalogue has no "major" flag) gets a dark celebration hero in the tradition
+  colour with its scene; other festival days get a slim banner; ordinary days stay plain.
+- Festivals list: rows carry the tradition colour (`li.fl.fd-*`), a calm lotus hero, chips open the festival page.
+
 Behind the headline and wheel: an upper layer (clouds, birds at dawn/day/dusk, fireflies at night) and a foreground (hills and a Gujarati-style temple) drawn above the wheel. Festival symbols are not part of an ordinary day: nine clay diyas appear only on the Diwali days (`dhanteras`, `kali_chaudas`, `diwali`, `jain_diwali`, `bestu_varas`, `labh_pancham`) and four kites only on Uttarayan (`uttarayan`, `vasi_uttarayan`, `makar_sankranti`), chosen in `festival_motifs` by explicit ids because the generic `motif()` icon also marks other observances. More festival sets can be added there. The phase (dawn, day, dusk, night) comes from the city's local time (`phase_at`) and sets colours through `.bd-<phase>` classes, so there are no inline styles. All art is original SVG; motion is CSS transform/opacity only, paused when the band is off screen, removed by reduced motion and Settings > Motion, and hidden in large-text mode. Kites are hidden on phones and the foreground is shorter there. The foreground fades out under the headline on desktop. A standalone sample with the same art (using the Motion library) was reviewed first; the app uses CSS only, so no new dependency.
