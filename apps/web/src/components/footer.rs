@@ -53,7 +53,7 @@ pub fn Footer() -> impl IntoView {
             <div class="foot-in">
                 <div class="foot-brand">
                     <a class="foot-logo" href="/">
-                        <img src="/icons/icon.svg" alt="" width="40" height="40"/>
+                        <img src="/icons/icon.svg?v=2" alt="" width="40" height="40"/>
                         <span>"KaalChakra "<span lang="gu">"કાળચક્ર"</span></span>
                     </a>
                     <p>"A free, open-source Panchang calendar for the Gujarati community and everyone who follows the Indian calendar."</p>
