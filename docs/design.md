@@ -24,7 +24,7 @@ Source of truth: the `:root` tokens at the top of `apps/web/assets/style.css`. T
 | `--ring` | `#235A96` | `#7FB2E6` | focus ring |
 Festival chips: default terracotta, vrat ochre, Jain green, holiday brick; all carry white text at >= 5:1. Palette from the independent design kit
 (Dec 2026); fonts stay Anek Gujarati, Hind Vadodara and Plus Jakarta Sans (the kit's serif headings were not adopted: Saumil asked for calm, legible
-Gujarati). The logo is the kit's orbital mark on porcelain (`scripts/gen_icons.py`); its trademark and identity still need an independent check.
+Gujarati). The logo is the "Udaya" mark (sunrise with five rays, one per Panchang limb) in gold and porcelain on maroon (`scripts/gen_icons.py`, which also writes the desktop icons); its trademark and identity still need an independent check.
 
 ## Type
 Scale: 12, 14, 16, 20, 25.6, 35, 67 px (`--t-xs` to `--t-hero`). Display font only for headings and big numerals. English pairs Plus Jakarta Sans.
