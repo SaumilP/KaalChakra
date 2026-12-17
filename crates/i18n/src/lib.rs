@@ -143,8 +143,21 @@ pub fn to_gujarati_digits(s: &str) -> String {
     to_digits(Lang::Gu, s)
 }
 
-/// Replace ASCII digits in `s` with the digits of `lang`.
+thread_local! {
+    // Per thread (the web app is single threaded), so parallel tests never see each other's choice.
+    static ASCII_DIGITS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Show 0-9 whatever the language (a reader's choice, kept independent of the language).
+pub fn set_ascii_digits(on: bool) {
+    ASCII_DIGITS.with(|c| c.set(on));
+}
+
+/// Replace ASCII digits in `s` with the digits of `lang` (unless [`set_ascii_digits`] is on).
 pub fn to_digits(lang: Lang, s: &str) -> String {
+    if ASCII_DIGITS.with(|c| c.get()) {
+        return s.to_string();
+    }
     let d = &lang.data().digits;
     s.chars()
         .map(|c| c.to_digit(10).map_or(c, |n| d[n as usize]))
@@ -246,6 +259,26 @@ pub fn clock(lang: Lang, minutes: i32) -> String {
         _ => d.day_parts[3],
     };
     format!("{part} {t}")
+}
+
+/// Like [`clock`], but a time that falls on another civil day than `weekday` (0 = Sunday, the day the minutes are
+/// counted from) is prefixed with that day's short name, so "Fri 1:05 am" is never shown as a bare "1:05 am".
+pub fn clock_day(lang: Lang, minutes: i32, weekday: u8) -> String {
+    if (0..1440).contains(&minutes) {
+        return clock(lang, minutes);
+    }
+    let wd = (weekday as i32 + minutes.div_euclid(1440)).rem_euclid(7) as u8;
+    format!("{} {}", weekday_short(lang, wd), clock(lang, minutes))
+}
+
+/// "until <time>" with the day shown when the time is not on the day `weekday`; see [`clock_day`].
+pub fn until_day(lang: Lang, minutes: i32, weekday: u8) -> String {
+    let (word, time) = (ui(lang, "until"), clock_day(lang, minutes, weekday));
+    if lang == Lang::En {
+        format!("{word} {time}")
+    } else {
+        format!("{time} {word}")
+    }
 }
 
 /// "until <time>" in the language's own word order: English puts the word first ("until 10:21 AM"); every other
@@ -390,6 +423,25 @@ mod tests {
         ] {
             assert!(until(l, m).ends_with(ui(l, "until")), "{l:?}");
         }
+    }
+
+    #[test]
+    fn times_after_midnight_name_their_day() {
+        // Thursday (4) night choghadiya ending at 1:05 am Friday.
+        assert_eq!(clock_day(Lang::En, 1440 + 65, 4), "Fri 1:05 AM");
+        assert_eq!(clock_day(Lang::En, 20 * 60, 4), clock(Lang::En, 20 * 60));
+        assert_eq!(clock_day(Lang::En, 1440 + 65, 6), "Sun 1:05 AM");
+        assert_eq!(clock_day(Lang::En, -30, 0), "Sat 11:30 PM");
+        assert_eq!(until_day(Lang::En, 1440 + 65, 4), "until Fri 1:05 AM");
+    }
+
+    #[test]
+    fn ascii_digits_switch() {
+        set_ascii_digits(true);
+        let on = number(Lang::Gu, 2027);
+        set_ascii_digits(false);
+        assert_eq!(on, "2027");
+        assert_eq!(number(Lang::Gu, 2027), "૨૦૨૭");
     }
 
     #[test]

@@ -19,6 +19,13 @@ pub fn TodayView() -> impl IntoView {
                 intro::intro(s, day)
             }}
             <div class="today-main">
+                <p class="lt-city">
+                    <span aria-hidden="true">"⌖ "</span>
+                    {move || {
+                        let l = s.lang.get();
+                        calendar_data::city(&s.city.get()).map(|c| city_name(c, l)).unwrap_or("")
+                    }}
+                </p>
                 {resource_view(s, ahead, 6, move |days| {
                     let _ = (s.lang.get(), s.filters.get());
                     days.first().cloned().map(|d| {
@@ -39,6 +46,17 @@ pub fn TodayView() -> impl IntoView {
                     })
                 })}
             </div>
+            <details class="why-time card">
+                <summary>{move || t(s.lang.get(), "why_time")}</summary>
+                <p>
+                    {move || {
+                        let l = s.lang.get();
+                        let id = s.city.get();
+                        let name = calendar_data::city(&id).map(|c| city_name(c, l)).unwrap_or("");
+                        t(l, "why_time_body").replace("{city}", name).replace("{tz}", tz_of(&id))
+                    }}
+                </p>
+            </details>
             <section class="upcoming">
                 <h3>{move || t(s.lang.get(), "upcoming")}</h3>
                 {move || match ahead.get() {

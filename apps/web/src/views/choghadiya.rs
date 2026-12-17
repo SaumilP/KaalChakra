@@ -21,6 +21,8 @@ struct Slot {
     start: i32,
     end: i32,
     night: bool,
+    /// Weekday (0 = Sunday) of the date the minutes are counted from.
+    wd: u8,
 }
 
 fn slots_of(d: &DayRecord) -> Vec<Slot> {
@@ -35,6 +37,7 @@ fn slots_of(d: &DayRecord) -> Vec<Slot> {
             start: (w.start * 1440.0).round() as i32,
             end: (w.end * 1440.0).round() as i32,
             night,
+            wd: d.weekday,
         }
     };
     muhurat::day_choghadiya(d.weekday, rise, set)
@@ -69,7 +72,11 @@ fn arc_path(a0: f64, a1: f64) -> String {
 }
 
 fn range_text(l: Lang, s: &Slot) -> String {
-    format!("{} – {}", i18n::clock(l, s.start), i18n::clock(l, s.end))
+    format!(
+        "{} – {}",
+        i18n::clock_day(l, s.start, s.wd),
+        i18n::clock_day(l, s.end, s.wd)
+    )
 }
 
 /// Index of the slot running at `now` (minutes since midnight of this date), if any.

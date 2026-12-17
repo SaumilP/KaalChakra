@@ -1,5 +1,5 @@
 //! Settings page: language, city, festival traditions, theme and motion. Everything chosen here is kept on this
-//! device only (`kc_lang`, `kc_city`, and `kc_theme` / `kc_motion` when they differ from "match my device").
+//! device only (`kc_lang`, `kc_city`, and `kc_theme`, `kc_motion`, `kc_text` and `kc_digits` when they differ from "match my device").
 
 use crate::components::filters::FilterBar;
 use crate::state::{AppState, Filters};
@@ -35,13 +35,22 @@ pub fn SettingsView() -> impl IntoView {
     let s = expect_context::<AppState>();
     let done = RwSignal::new(false);
     let reset = move |_| {
-        for key in ["kc_lang", "kc_city", "kc_theme", "kc_motion"] {
+        for key in [
+            "kc_lang",
+            "kc_city",
+            "kc_theme",
+            "kc_motion",
+            "kc_text",
+            "kc_digits",
+        ] {
             remove_pref(key);
         }
         s.lang.set(Lang::Gu);
         s.city.set("ahmedabad".to_string());
         s.theme.set("auto".to_string());
         s.motion.set("auto".to_string());
+        s.text.set("auto".to_string());
+        s.digits.set("auto".to_string());
         s.filters.set(Filters::default());
         done.set(true);
         s.announce.set(t(Lang::Gu, "set_reset_done").to_string());
@@ -92,6 +101,10 @@ pub fn SettingsView() -> impl IntoView {
                 {choice(s, s.theme, &[("auto", "theme_auto"), ("light", "theme_light"), ("dark", "theme_dark")], "set_theme")}
                 <h3>{move || t(s.lang.get(), "set_motion")}</h3>
                 {choice(s, s.motion, &[("auto", "motion_auto"), ("reduce", "motion_reduce")], "set_motion")}
+                <h3>{move || t(s.lang.get(), "set_text")}</h3>
+                {choice(s, s.text, &[("auto", "text_std"), ("large", "text_large"), ("xl", "text_xl")], "set_text")}
+                <h3>{move || t(s.lang.get(), "set_digits")}</h3>
+                {choice(s, s.digits, &[("auto", "digits_native"), ("ascii", "digits_ascii")], "set_digits")}
             </section>
             <section class="card">
                 <p class="muted">{move || t(s.lang.get(), "set_stored")}</p>
