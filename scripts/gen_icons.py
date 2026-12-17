@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the KaalChakra "Udaya" icon: a sunrise with five rays (one per Panchang limb) in a ring,
-gold and porcelain on a maroon tile. Writes the web icons and the desktop app icons.
+gold and porcelain on a maroon tile. Writes the web icons, the README mark and the desktop app icons.
 Needs node with `playwright` on NODE_PATH and Pillow. Run from the repo root."""
 import math
 import os
@@ -40,6 +40,7 @@ def svg(kind="tile"):
 
 os.makedirs(WEB, exist_ok=True)
 open(f"{WEB}/icon.svg", "w").write(svg())
+open("docs/assets/mark.svg", "w").write(svg())  # README header
 jobs = [
     (f"{WEB}/icon-192.png", 192, "tile"),
     (f"{WEB}/icon-512.png", 512, "tile"),
