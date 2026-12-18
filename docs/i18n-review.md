@@ -17,8 +17,9 @@ languages natively has checked them yet, and nothing here is presented as verifi
 - Keys in `FALLBACK_TO_EN`: `verify`, `subscribe`, `source` (footer, English-only by decision), `install_hint`, and the four
   "what is this?" paragraphs `why_*` (long explanations need a native writer, not a draft).
 - Festival *descriptions*, city names and region group labels exist in Gujarati and English only; every other language shows
-  the English text. Festival *names* are translated (see below). Share cards and `.ics` files stay Gujarati/English (their
-  font and calendar format only cover those).
+  the English text. Festival *names* are translated (see below). `.ics` files stay Gujarati/English. Share *cards* exist in Gujarati, English, Hindi and Marathi (the Hindi and Marathi
+  ones are drafts like the rest); link-preview pages exist in all nine languages and show the English card for the others.
+  The share invitation line (`share_invite`) and the share button labels are drafts in the seven unreviewed languages.
 - The footer and info pages stay English-only.
 
 ## Decisions for the owner
