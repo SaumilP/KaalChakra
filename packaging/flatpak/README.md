@@ -44,20 +44,32 @@ Nothing here can be done by a thread: it needs your GitHub account.
    `kaalchakra-desktop-dist-<tag>.tar.gz`, and that the `Flatpak` workflow passed on `main`. Install the `kaalchakra.flatpak`
    artifact on your Ubuntu PC and check the window renders.
 2. **Check names.** `io.github.saumilp.kaalchakra` is valid because the repository owner is `SaumilP`. Do not rename later.
-3. **Prepare the submission files** on a machine with the repo checked out at the tag:
-   `packaging/flatpak/gen-cargo-sources.sh`, then `packaging/flatpak/release-manifest.sh <tag> > io.github.saumilp.kaalchakra.yml`.
-4. **Fork** `github.com/flathub/flathub`, check out a branch from `new-pr` (not `master`), and add a folder named
-   `io.github.saumilp.kaalchakra` containing the manifest from step 3 and `cargo-sources.json`.
-5. **Open a pull request** against the `new-pr` branch titled `Add io.github.saumilp.kaalchakra`. Fill the checklist honestly
-   (open source AGPL-3.0-or-later, no ads or tracking, you are the author).
-6. Reviewers comment on the PR; answer there and push fixes. A bot test-builds it; comment `bot, build` to rebuild.
+3. **Prepare the files** from a checkout of `main` that includes the tag (replace `v0.2.1` with your tag):
+   ```bash
+   cd KaalChakra && git pull
+   packaging/flatpak/gen-cargo-sources.sh
+   packaging/flatpak/release-manifest.sh v0.2.1 > /tmp/io.github.saumilp.kaalchakra.yml
+   grep -nE "tag:|commit:|sha256: " /tmp/io.github.saumilp.kaalchakra.yml     # no TAG/COMMIT/SHA256 placeholders left
+   ```
+4. **Clone your fork on the `new-pr` branch** and put the files in the repository root (no sub-folder):
+   ```bash
+   git clone --branch=new-pr git@github.com:SaumilP/flathub.git && cd flathub
+   git config user.name "finder_16-s4m" && git config user.email "email2saumil2024@gmail.com"
+   git checkout -b add-kaalchakra new-pr
+   cp /tmp/io.github.saumilp.kaalchakra.yml . && cp ../KaalChakra/packaging/flatpak/cargo-sources.json .
+   git add io.github.saumilp.kaalchakra.yml cargo-sources.json
+   git commit -m "Add io.github.saumilp.kaalchakra" && git push -u origin add-kaalchakra
+   ```
+5. **Open a pull request** from `add-kaalchakra` to `flathub/flathub`, base branch `new-pr`, titled `Add io.github.saumilp.kaalchakra`. Fill the
+   checklist honestly (open source AGPL-3.0-or-later, no ads or tracking, you are the author).
+6. Reviewers comment on the PR; answer there and push fixes to the same branch. A bot test-builds it; comment `bot, build` to rebuild.
    Typical requests: runtime version, screenshots, metainfo wording, permissions.
 7. When merged, Flathub creates `github.com/flathub/io.github.saumilp.kaalchakra` and invites you. Accept it, and turn on
    two-factor authentication on GitHub (required). The first build then publishes within an hour or so.
 8. **Each later release:** run steps 3 again for the new tag and open a PR on that Flathub repository (or let the Flathub
    `flatpak-external-data-checker` bot propose it).
 
-Metadata checks before step 5: `flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.saumilp.kaalchakra.yml`
+Metadata checks before step 5 (from the `flathub` clone): `flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.saumilp.kaalchakra.yml`
 and `... lint repo repo` (the `org.flatpak.Builder` app from Flathub). Expect to fix a few findings.
 
 ## Contact details in the listing
