@@ -70,3 +70,18 @@
 :root:not([data-theme=light]){--edge:inset 0 1px 0 rgba(255,255,255,.06);--glow:0 8px 20px -8px rgba(0,0,0,.7)}
 :root:not([data-theme=light]){--hero-ink:#F7E3D2}
 :root[data-text]:not([data-theme=light]){--muted:#D3D7D9}
+
+/* ---- slice 2: shared polish for the other pages (dark default). Transform and shadow only; no colour changes that touch text contrast ---- */
+:root:not([data-theme=light]) .view{position:relative}
+:root:not([data-theme=light]) .cell{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border-color:var(--line);box-shadow:none;transition:translate .35s var(--ease),border-color .25s,box-shadow .25s}
+:root:not([data-theme=light]) .cell:not(.blank):hover{translate:0 -3px;border-color:var(--line-strong);box-shadow:0 14px 30px -18px rgba(242,163,58,.45)}
+:root:not([data-theme=light]) .cell.today{border-color:#FFD58A;box-shadow:0 0 0 1px #FFD58A,0 0 36px -8px rgba(242,163,58,.55)}
+:root:not([data-theme=light]) .cell.today::after{border-color:#FFD58A}
+:root:not([data-theme=light]) .fest-row{border-bottom-color:var(--line);transition:translate .3s var(--ease)}
+:root:not([data-theme=light]) .fest-row:hover{translate:4px 0}
+:root:not([data-theme=light]) .card,:root:not([data-theme=light]) .panel,:root:not([data-theme=light]) .day-panel{border-radius:20px}
+:root:not([data-theme=light]) .btn,:root:not([data-theme=light]) .pill,:root:not([data-theme=light]) .seg{transition:translate .3s var(--ease),box-shadow .3s,background .3s}
+:root:not([data-theme=light]) .tabbar{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top-color:var(--line)}
+:root:not([data-theme=light]) .cho-ring{filter:drop-shadow(0 0 24px rgba(242,163,58,.18))}
+:root:not([data-theme=light]) .foot{border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){:root:not([data-theme=light]) .cell,:root:not([data-theme=light]) .fest-row{transition:none}}
