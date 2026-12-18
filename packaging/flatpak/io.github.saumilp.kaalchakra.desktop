@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=KaalChakra
+Name[gu]=કાળચક્ર
+GenericName=Panchang calendar
+GenericName[gu]=પંચાંગ કેલેન્ડર
+Comment=Gujarati Panchang calendar: tithi, nakshatra, choghadiya and festivals
+Comment[gu]=ગુજરાતી પંચાંગ: તિથિ, નક્ષત્ર, ચોઘડિયાં અને તહેવારો
+Exec=kaalchakra-desktop %u
+Icon=io.github.saumilp.kaalchakra
+Terminal=false
+Categories=Utility;Calendar;
+Keywords=panchang;panchangam;calendar;tithi;hindu;gujarati;festival;choghadiya;muhurat;
+MimeType=x-scheme-handler/kaalchakra;
+StartupWMClass=kaalchakra-desktop

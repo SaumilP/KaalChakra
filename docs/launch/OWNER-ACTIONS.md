@@ -9,6 +9,7 @@
 ## Things only the owner can do
 - Check the name in each store and the trademark registers (02); register a project email and any handles or domains.
 - Create the Play developer account, App Store account (when needed), Microsoft Partner Center; fill data-safety and rating forms from 03.
+- Flathub listing for the Linux app: follow the numbered steps in `packaging/flatpak/README.md` (needs your GitHub account).
 - Create the feedback form and WhatsApp/community outreach (04). Nothing was posted by Claude.
 - Copy `issue-template-wrong-date.yml` into `.github/ISSUE_TEMPLATE/` once workstream I merges.
 

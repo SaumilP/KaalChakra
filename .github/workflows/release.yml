@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          pattern: "{kalachakra-site,kaalchakra-desktop-*-unsigned}"
+          pattern: "{kalachakra-site,kaalchakra-desktop-*-unsigned,kaalchakra-desktop-dist-tarball}"
           path: assets
           merge-multiple: true
       - name: Checksums
@@ -57,6 +57,7 @@ jobs:
           # Tauri artifacts keep their bundle subfolders (deb/, dmg/, msi/ ...): flatten to plain files.
           find . -mindepth 2 -type f -exec mv -n {} . \;
           find . -mindepth 1 -type d -empty -delete
+          mv kaalchakra-desktop-dist.tar.gz "kaalchakra-desktop-dist-${GITHUB_REF_NAME}.tar.gz"
           ls -l
           sha256sum -- * > SHA256SUMS
       - name: Publish release with generated notes

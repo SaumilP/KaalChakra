@@ -256,6 +256,12 @@ fn linux_render_workarounds() {
     }
 }
 
+/// The Linux tray loads libayatana-appindicator at run time and panics (the release profile aborts) when it is missing.
+/// The Flatpak does not bundle it, so inside a Flatpak sandbox there is no tray: closing the window quits.
+fn tray_supported() -> bool {
+    !(cfg!(target_os = "linux") && std::path::Path::new("/.flatpak-info").exists())
+}
+
 pub fn run() {
     #[cfg(target_os = "linux")]
     linux_render_workarounds();
@@ -302,18 +308,22 @@ pub fn run() {
 
             // The tray keeps reminders alive after the window is closed. Without a working tray (some Linux desktops)
             // closing the window really quits, so the app can never become unreachable.
-            let tray = app.default_window_icon().cloned().and_then(|icon| {
-                TrayIconBuilder::with_id("main")
-                    .icon(icon)
-                    .on_menu_event(|app, event| match event.id().as_ref() {
-                        "open" => show_main(app),
-                        "notifications" => toggle_notifications(app),
-                        "quit" => app.exit(0),
-                        _ => {}
-                    })
-                    .build(app)
-                    .ok()
-            });
+            let tray = app
+                .default_window_icon()
+                .cloned()
+                .filter(|_| tray_supported())
+                .and_then(|icon| {
+                    TrayIconBuilder::with_id("main")
+                        .icon(icon)
+                        .on_menu_event(|app, event| match event.id().as_ref() {
+                            "open" => show_main(app),
+                            "notifications" => toggle_notifications(app),
+                            "quit" => app.exit(0),
+                            _ => {}
+                        })
+                        .build(app)
+                        .ok()
+                });
             let has_tray = tray.is_some();
             let w = window.clone();
             window.on_window_event(move |e| {
