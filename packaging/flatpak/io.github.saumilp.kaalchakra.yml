@@ -3,7 +3,7 @@
 # The CI/local-build variant is io.github.saumilp.kaalchakra.local.yml (same build, sources from this checkout).
 app-id: io.github.saumilp.kaalchakra
 runtime: org.gnome.Platform
-runtime-version: "50" # check https://docs.flathub.org/docs/for-app-authors/runtimes and use the newest supported GNOME branch
+runtime-version: "51" # newest GNOME runtime on Flathub; check docs.flathub.org/docs/for-app-authors/runtimes before each release
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
