@@ -79,6 +79,6 @@ so set `git config user.email email2saumil2024@gmail.com` in the checkout you su
 
 ## Known gaps
 - Not built or run in the authoring environment (no Flatpak tooling there): the CI workflow is the first real build.
-- Runtime branch `50` is a guess for the newest supported GNOME runtime; confirm against Flathub's runtime list.
+- GNOME runtime branch `51` was the newest when Flathub linted the first submission; bump it when the linter says a newer one exists.
 - The distribution tray and "closing keeps reminders alive" behaviour need `libayatana-appindicator` and its helper libraries
   bundled as extra modules; a follow-up.
