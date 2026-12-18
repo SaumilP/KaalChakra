@@ -71,6 +71,7 @@ Not implemented, because it needs owner decisions and a key. Plan:
 - `cargo deny` is not run on `src-tauri/Cargo.lock` (separate workspace); run `cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml check licenses` on a networked machine.
 
 - Built and smoke-tested on Linux only (deb bundle and headless run). macOS and Windows builds are defined in CI but had never run when this was written; read the first CI run.
+- Blank window on Linux: WebKitGTK's DMA-BUF renderer can paint nothing on some GPU/driver setups. The shell now sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` itself unless you set it. If the window is still blank, run `KAALCHAKRA_SAFE_RENDER=1 kaalchakra-desktop` (adds `WEBKIT_DISABLE_COMPOSITING_MODE=1`). The installed binary is `/usr/bin/kaalchakra-desktop` (the .deb), not `kaal-chakra`. The v0.2.0 .deb renders correctly under Xvfb software rendering, so the blank window is GPU-path specific. Set `KAALCHAKRA_DEBUG=1` to log page loads to the terminal and open the web inspector (Console tab shows page errors).
 - The tray icon needs an AppIndicator host on Linux (GNOME needs the AppIndicator extension); without one the app falls back to quit-on-close.
 - Desktop notification clicks cannot open a deep link (the plugin has no desktop click callback), so reminders only inform.
 - The new Gujarati strings (`open_app`, `quit`, `notifications_on`) need a native reader; listed in `docs/REVIEW.md`.
