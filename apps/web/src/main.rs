@@ -39,6 +39,19 @@ fn measure_wide() -> bool {
         .unwrap_or(false)
 }
 
+/// True inside the desktop app (Tauri serves the page from `tauri://localhost`, or `http(s)://tauri.localhost` on
+/// Windows). Its data is bundled, so being offline never matters there; a Flatpak without network access even reports
+/// `navigator.onLine == false` all the time.
+fn is_bundled_app() -> bool {
+    web_sys::window()
+        .map(|w| w.location())
+        .map(|l| {
+            l.protocol().unwrap_or_default() == "tauri:"
+                || l.hostname().unwrap_or_default() == "tauri.localhost"
+        })
+        .unwrap_or(false)
+}
+
 #[component]
 fn App() -> impl IntoView {
     let s = AppState::new();
@@ -130,13 +143,15 @@ fn App() -> impl IntoView {
     // Environment: screen width, connectivity, install prompt.
     s.wide.set(measure_wide());
     window_event_listener(leptos::ev::resize, move |_| s.wide.set(measure_wide()));
-    s.online.set(
-        web_sys::window()
-            .map(|w| w.navigator().on_line())
-            .unwrap_or(true),
-    );
-    window_event_listener(leptos::ev::online, move |_| s.online.set(true));
-    window_event_listener(leptos::ev::offline, move |_| s.online.set(false));
+    if !is_bundled_app() {
+        s.online.set(
+            web_sys::window()
+                .map(|w| w.navigator().on_line())
+                .unwrap_or(true),
+        );
+        window_event_listener(leptos::ev::online, move |_| s.online.set(true));
+        window_event_listener(leptos::ev::offline, move |_| s.online.set(false));
+    }
     window_event_listener_untyped("beforeinstallprompt", move |e| {
         e.prevent_default();
         if let Some(w) = web_sys::window() {
