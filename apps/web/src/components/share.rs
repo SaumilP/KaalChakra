@@ -331,7 +331,7 @@ fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
                             <span>{t(l, "share_invite_btn")}</span>
                         </button>
                     })}
-                    {(!native).then(|| link_btn(wa_invite.clone(), "wa", "WhatsApp", "W"))}
+                    {(!native).then(|| link_btn(wa_invite.clone(), "wa", t(l, "share_invite_btn"), "W"))}
                 </div>
                 <p class="sh-live" role="status">{move || if copied.get() { t(l, "share_copied") } else { "" }}</p>
             </div>
