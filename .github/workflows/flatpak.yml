@@ -46,7 +46,6 @@ jobs:
       - run: apps/desktop/prepare.sh
       - name: Generate cargo sources
         run: |
-          pip install aiohttp tomlkit PyYAML
           packaging/flatpak/gen-cargo-sources.sh
       - name: Build Flatpak
         run: |

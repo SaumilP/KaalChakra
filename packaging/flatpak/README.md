@@ -9,7 +9,7 @@ WebKit 2.52.6 JIT dies with "invalid opcode" on an AMD Phenom II), which shows a
 | `io.github.saumilp.kaalchakra.yml` | The Flathub manifest template (pinned git tag, release payload, cargo sources). |
 | `io.github.saumilp.kaalchakra.local.yml` | Same build from this checkout, used by `build-local.sh` and CI. |
 | `*.desktop`, `*.metainfo.xml` | Launcher entry and AppStream listing (screenshots point at `docs/assets/screens` on `main`). |
-| `gen-cargo-sources.sh` | Generates `cargo-sources.json` (all crates, offline build). Never committed here. |
+| `gen-cargo-sources.sh` | Generates `cargo-sources.json` (all crates, offline build) with a checksum-pinned generator in a private virtualenv. Never committed here. |
 | `release-manifest.sh <tag>` | Fills tag, commit and payload checksum into the Flathub manifest. |
 
 How the build works: the release workflow attaches `kaalchakra-desktop-dist-<tag>.tar.gz` (web app and offline data, built once by
@@ -20,9 +20,9 @@ tray library is not in the GNOME runtime), so closing the window quits and remin
 
 ## Try it locally
 ```bash
-sudo apt install flatpak flatpak-builder     # then: flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo apt install flatpak flatpak-builder python3 python3-venv curl
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 apps/desktop/prepare.sh                      # or a small payload: KC_FROM=2026 KC_TO=2027 KC_CITIES=ahmedabad apps/desktop/prepare.sh
-pip install aiohttp tomlkit PyYAML
 packaging/flatpak/build-local.sh --run
 ```
 The `flatpak.yml` workflow does the same on pull requests and uploads `kaalchakra.flatpak`; install it with
@@ -70,4 +70,3 @@ so set `git config user.email email2saumil2024@gmail.com` in the checkout you su
 - Runtime branch `50` is a guess for the newest supported GNOME runtime; confirm against Flathub's runtime list.
 - The distribution tray and "closing keeps reminders alive" behaviour need `libayatana-appindicator` and its helper libraries
   bundled as extra modules; a follow-up.
-- `gen-cargo-sources.sh` downloads Flathub's generator from `master`; pin it to a commit after review.
