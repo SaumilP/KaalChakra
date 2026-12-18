@@ -11,6 +11,8 @@ use serde::{Deserialize, Serialize};
 
 pub use reminders;
 
+pub mod render;
+
 /// URL scheme registered by the shells: `kaalchakra://day/2026-11-08`.
 pub const DEEP_LINK_SCHEME: &str = "kaalchakra";
 

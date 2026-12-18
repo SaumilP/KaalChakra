@@ -240,19 +240,34 @@ fn toggle_notifications(app: &AppHandle) {
     tick(app);
 }
 
-/// WebKitGTK's DMA-BUF renderer paints a blank white window on many Linux GPU/driver combinations (NVIDIA, some Mesa and
-/// Wayland setups) while the page itself loads fine. Turn it off unless the user set the variable themselves. When the
-/// window is still blank, `KAALCHAKRA_SAFE_RENDER=1` also forces software compositing.
+/// Linux: choose WebKitGTK environment variables before the web view exists (see `app_core::render` for the rules and
+/// their order). Covers the blank window from the DMA-BUF renderer and the web-process crash on old x86 CPUs under
+/// distro WebKit builds that need `x86-64-v2`. Users can override with `~/.config/kaalchakra/render.env` or real
+/// environment variables; `KAALCHAKRA_SAFE_RENDER=1` forces software compositing.
 #[cfg(target_os = "linux")]
 fn linux_render_workarounds() {
-    let set_default = |key: &str, value: &str| {
-        if std::env::var_os(key).is_none() {
-            std::env::set_var(key, value);
-        }
+    let cpuinfo = std::fs::read_to_string("/proc/cpuinfo").unwrap_or_default();
+    let flags = cpuinfo
+        .lines()
+        .find(|l| l.starts_with("flags"))
+        .and_then(|l| l.split_once(':'))
+        .map(|(_, f)| f.trim());
+    let machine = app_core::render::Machine {
+        cpu_flags: flags,
+        appimage: std::env::var_os("APPIMAGE").is_some(),
     };
-    set_default("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
-    if std::env::var_os("KAALCHAKRA_SAFE_RENDER").is_some() {
-        set_default("WEBKIT_DISABLE_COMPOSITING_MODE", "1");
+    let config_dir = std::env::var_os("XDG_CONFIG_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|h| std::path::Path::new(&h).join(".config")));
+    let user_file = config_dir
+        .map(|d| d.join("kaalchakra").join("render.env"))
+        .and_then(|p| std::fs::read_to_string(p).ok())
+        .unwrap_or_default();
+    for (k, v) in app_core::render::plan(&machine, &user_file, |k| std::env::var_os(k).is_some()) {
+        if std::env::var_os("KAALCHAKRA_DEBUG").is_some() {
+            eprintln!("render: {k}={v}");
+        }
+        std::env::set_var(k, v);
     }
 }
 
