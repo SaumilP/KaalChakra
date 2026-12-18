@@ -9,7 +9,7 @@ Let people get the day's Panchang, a festival reminder or a share card in WhatsA
 storing anything about them, and without ads or a paid service (the project is non-commercial).
 
 ## Option 1: manual sharing (ships now, no cost)
-The web app's share button builds a link to `/share/{city}/{date}.png` (or `.en.png`). WhatsApp previews a direct image URL
+The web app's share button builds a link to the preview page `/s/[{lang}/]{city}/{date}` (card: `/share/{city}/{date}[.{lang}].png`) and, on phones, attaches the picture itself through the share sheet. WhatsApp previews the card
 inline, so the user sends one picture with the tithi, festival and sunrise. No account, no consent flow, no data held.
 Limits: cards exist only for four cities and about 90 days (see `docs/API.md`); other cities share text built from
 `today.json`.

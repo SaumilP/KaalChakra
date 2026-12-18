@@ -14,6 +14,44 @@ pub const FONT_FAMILY: &str = "Anek Gujarati";
 /// Anek Gujarati Bold: the Gujarati and Latin subsets of the web app's font merged into one file, so
 /// text shaping never has to switch fonts in the middle of a word.
 const FONT: &[u8] = include_bytes!("../fonts/AnekGujarati-Bold-subset.ttf");
+/// Noto Sans Devanagari Bold (OFL) merged with the Latin glyphs of Anek, used for Hindi and Marathi cards.
+const FONT_DEVA: &[u8] = include_bytes!("../fonts/DevanagariCard-Bold-subset.ttf");
+/// Font family named in the SVG for Devanagari cards.
+const FONT_FAMILY_DEVA: &str = "Noto Sans Devanagari";
+
+/// Languages that get their own picture card (the rest share the English card).
+pub const CARD_LANGS: [Lang; 4] = [Lang::Gu, Lang::En, Lang::Hi, Lang::Mr];
+
+/// The language whose card illustrates a page in `lang`.
+pub fn card_lang(lang: Lang) -> Lang {
+    if CARD_LANGS.contains(&lang) {
+        lang
+    } else {
+        Lang::En
+    }
+}
+
+/// File suffix of a language's card (`""` for Gujarati, `.en`, `.mr`, ...).
+pub fn card_suffix(lang: Lang) -> String {
+    if lang == Lang::Gu {
+        String::new()
+    } else {
+        format!(".{}", lang.code())
+    }
+}
+
+/// Path prefix of a language's preview pages (`s/` for Gujarati, `s/en/`, `s/mr/`, ...).
+pub fn page_dir(lang: Lang) -> String {
+    if lang == Lang::Gu {
+        "s".to_string()
+    } else {
+        format!("s/{}", lang.code())
+    }
+}
+
+fn is_deva(lang: Lang) -> bool {
+    matches!(lang, Lang::Hi | Lang::Mr)
+}
 
 fn esc(s: &str) -> String {
     s.replace('&', "&amp;")
@@ -41,7 +79,6 @@ fn clock(lang: Lang, minutes: i32) -> String {
 /// The card as a standalone SVG document. `names` resolves festival ids to their catalogue entries.
 pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang) -> String {
     let gu = lang == Lang::Gu;
-    let pick = |g: &'static str, e: &'static str| if gu { g } else { e };
     let n = |v: i64| i18n::number(lang, v);
     let ymd: Vec<i64> = day
         .date
@@ -57,7 +94,7 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
     let city_name = if gu { city.name_gu } else { city.name_en };
     let samvat = format!(
         "{} {}",
-        pick("વિક્રમ સંવત", "Vikram Samvat"),
+        i18n::ui(lang, "samvat"),
         n(day.vikram_samvat as i64)
     );
 
@@ -66,16 +103,10 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
         .festivals
         .iter()
         .filter_map(|id| info.iter().find(|f| &f.id == id))
-        .map(|f| {
-            if gu {
-                f.name_gu.clone()
-            } else {
-                f.name_en.clone()
-            }
-        })
+        .map(|f| f.name(lang.code()).to_string())
         .collect();
     let (ribbon, ribbon_fill) = if names.is_empty() {
-        (pick("આજનું પંચાંગ", "Today's Panchang").to_string(), "#FFD36B")
+        (i18n::ui(lang, "panchang").to_string(), "#FFD36B")
     } else {
         let mut t = clip(&names[0], if gu { 26 } else { 30 });
         if names.len() > 1 {
@@ -158,12 +189,16 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
 </svg>",
         w = WIDTH,
         h = HEIGHT,
-        ff = FONT_FAMILY,
+        ff = if is_deva(lang) {
+            FONT_FAMILY_DEVA.to_string()
+        } else {
+            FONT_FAMILY.to_string()
+        },
         back = backdrop(),
         front = frame_and_toran(),
         aria = esc(&format!("{city_name} {weekday} {d} {month_greg} {y}: {paksha} {tithi}")),
-        brand = pick("કાળચક્ર", "KaalChakra"),
-        tag = pick("ગુજરાતી પંચાંગ", "Gujarati Panchang"),
+        brand = i18n::ui(lang, "app_name"),
+        tag = i18n::ui(lang, "tagline"),
         city = esc(city_name),
         day = n(d),
         mg = month_greg,
@@ -175,9 +210,9 @@ pub fn card_svg(city: &City, day: &DayRecord, info: &[FestivalInfo], lang: Lang)
         rf = ribbon_fill,
         ribbon = esc(&ribbon),
         boxes = boxes,
-        sr = pick("સૂર્યોદય", "Sunrise"),
+        sr = i18n::ui(lang, "sunrise"),
         srt = clock(lang, day.sunrise),
-        ss = pick("સૂર્યાસ્ત", "Sunset"),
+        ss = i18n::ui(lang, "sunset"),
         sst = clock(lang, day.sunset),
     )
 }
@@ -304,60 +339,36 @@ pub fn share_page_html(
         .festivals
         .iter()
         .filter_map(|id| info.iter().find(|f| &f.id == id))
-        .map(|f| {
-            if gu {
-                f.name_gu.as_str()
-            } else {
-                f.name_en.as_str()
-            }
-        })
+        .map(|f| f.name(lang.code()))
         .collect();
+    let brand = i18n::ui(lang, "app_name");
     let title = if fests.is_empty() {
-        format!(
-            "{when} · {tithi} · {}",
-            if gu {
-                "કાળચક્ર"
-            } else {
-                "KaalChakra"
-            }
-        )
+        format!("{when} · {tithi} · {brand}")
     } else {
         format!(
-            "{} · {when} · {}",
-            fests[..fests.len().min(2)].join(", "),
-            if gu {
-                "કાળચક્ર"
-            } else {
-                "KaalChakra"
-            }
+            "{} · {when} · {brand}",
+            fests[..fests.len().min(2)].join(", ")
         )
     };
     let desc = format!(
         "{tithi} · {} · {city_name} · {} {} · {} {}",
         i18n::month(lang, day.month, day.adhik),
-        if gu {
-            "સૂર્યોદય"
-        } else {
-            "Sunrise"
-        },
+        i18n::ui(lang, "sunrise"),
         clock(lang, day.sunrise),
-        if gu {
-            "સૂર્યાસ્ત"
-        } else {
-            "Sunset"
-        },
+        i18n::ui(lang, "sunset"),
         clock(lang, day.sunset),
     );
-    let suffix = if gu { "" } else { ".en" };
-    let img = format!("{site}/share/{}/{}{suffix}.png", city.id, day.date);
-    // English pages live under /s/en/ (a dot in the last path segment would defeat clean URLs).
-    let url = format!(
-        "{site}/s/{}{}/{}",
-        if gu { "" } else { "en/" },
+    let img = format!(
+        "{site}/share/{}/{}{}.png",
         city.id,
-        day.date
+        day.date,
+        card_suffix(card_lang(lang))
     );
-    let app = format!("/#/day/{}", day.date);
+    // Pages for other languages live under /s/<code>/ (a dot in the last path segment would defeat clean URLs).
+    let url = format!("{site}/{}/{}/{}", page_dir(lang), city.id, day.date);
+    // The app opens in the sender's language, whatever the receiver's own setting was.
+    let app = format!("/?lang={}#/day/{}", lang.code(), day.date);
+    let loc = format!("{}_IN", lang.code());
     let (title, desc) = (esc(&title), esc(&desc));
     let alt = esc(&format!("{city_name} {when}: {tithi}"));
     format!(
@@ -384,11 +395,11 @@ pub fn share_page_html(
 <link rel=\"icon\" type=\"image/svg+xml\" href=\"/icons/icon.svg?v=2\">\n\
 <link rel=\"stylesheet\" href=\"/s/share.css\">\n</head>\n\
 <body><main><img src=\"{img}\" width=\"{w}\" height=\"{h}\" alt=\"{alt}\"><a class=\"go\" href=\"{app}\">{go}</a></main></body></html>\n",
-        lang = if gu { "gu" } else { "en" },
-        loc = if gu { "gu_IN" } else { "en_IN" },
+        lang = lang.code(),
+        loc = loc,
         w = WIDTH,
         h = HEIGHT,
-        go = if gu { "કાળચક્ર ખોલો" } else { "Open KaalChakra" },
+        go = i18n::ui(lang, "open_app"),
     )
 }
 
@@ -396,11 +407,15 @@ pub fn share_page_html(
 pub const SHARE_PAGE_CSS: &str = "html{background:#121c2b;color:#fff;font-family:system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center}main{display:grid;gap:20px;justify-items:center;padding:20px;max-width:960px}img{width:100%;height:auto;border-radius:16px}.go{background:#e8913a;color:#141f2e;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px}\n";
 
 /// Resolves every font request to the one bundled face, so output never depends on the machine.
-struct BundledFont;
+/// Key 0 is Anek Gujarati (Gujarati and Latin), key 1 the Devanagari face (Noto Sans Devanagari merged with the
+/// Latin and punctuation glyphs of Anek, so a card never needs a fallback). `devanagari` picks the face.
+struct BundledFont {
+    devanagari: bool,
+}
 
 impl resvg::usvg::FontResolver for BundledFont {
     fn select_font(&self, _font: &resvg::usvg::Font) -> Option<resvg::usvg::FontKey> {
-        Some(resvg::usvg::FontKey(0))
+        Some(resvg::usvg::FontKey(u64::from(self.devanagari)))
     }
 
     fn select_fallback(
@@ -412,8 +427,9 @@ impl resvg::usvg::FontResolver for BundledFont {
         None
     }
 
-    fn load(&self, _key: resvg::usvg::FontKey) -> Option<resvg::usvg::FontData> {
-        Some(resvg::usvg::FontData::new(FONT, 0))
+    fn load(&self, key: resvg::usvg::FontKey) -> Option<resvg::usvg::FontData> {
+        let bytes = if key.0 == 1 { FONT_DEVA } else { FONT };
+        Some(resvg::usvg::FontData::new(bytes, 0))
     }
 }
 
@@ -432,7 +448,9 @@ impl Renderer {
     /// Render an SVG document to PNG bytes.
     pub fn png(&self, svg: &str) -> Vec<u8> {
         let resolvers = resvg::usvg::Resolvers {
-            font: &BundledFont,
+            font: &BundledFont {
+                devanagari: svg.contains(FONT_FAMILY_DEVA),
+            },
             ..Default::default()
         };
         let tree =

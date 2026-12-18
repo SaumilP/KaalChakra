@@ -143,7 +143,7 @@ fn openapi_references_existing_schemas_and_paths() {
 }
 
 #[test]
-fn share_cards_render_in_both_languages() {
+fn share_cards_render_in_every_card_language_and_pages_in_all() {
     let eph = SwissBackend::new().unwrap();
     let rules = load_rules().unwrap();
     let info = catalogue(&rules);
@@ -152,7 +152,7 @@ fn share_cards_render_in_both_languages() {
     // Diwali 2026 falls on a festival day: pick the first day with a festival.
     let day = year.days.iter().find(|d| !d.festivals.is_empty()).unwrap();
     let r = share::Renderer::new();
-    for lang in [i18n::Lang::Gu, i18n::Lang::En] {
+    for lang in share::CARD_LANGS {
         let svg = share::card_svg(c, day, &info, lang);
         assert!(svg.starts_with("<svg") && svg.ends_with("</svg>"));
         assert!(svg.contains(i18n::tithi(lang, day.tithi.index)));
@@ -170,7 +170,7 @@ fn share_cards_render_in_both_languages() {
         assert!(png.len() > 5_000, "card looks empty");
         // The landing page crawlers read: absolute image URL, large-card Twitter tag, redirect into the app.
         let page = share::share_page_html("https://example.test", c, day, &info, lang);
-        let suffix = if lang == i18n::Lang::En { ".en" } else { "" };
+        let suffix = share::card_suffix(lang);
         for needle in [
             format!(
                 "og:image\" content=\"https://example.test/share/ahmedabad/{}{suffix}.png",
@@ -178,11 +178,25 @@ fn share_cards_render_in_both_languages() {
             ),
             "twitter:card\" content=\"summary_large_image".to_string(),
             "og:image:width\" content=\"1200".to_string(),
-            format!("url=/#/day/{}", day.date),
+            format!("url=/?lang={}#/day/{}", lang.code(), day.date),
         ] {
             assert!(page.contains(&needle), "{lang:?} page lacks {needle}");
         }
         assert!(!page.contains("<script") && !page.contains("style="));
+    }
+    // Every language has a preview page that opens the app in that language; languages without their own card
+    // show the English one.
+    for lang in i18n::Lang::ALL {
+        let page = share::share_page_html("https://example.test", c, day, &info, lang);
+        let card = share::card_suffix(share::card_lang(lang));
+        for needle in [
+            format!("<html lang=\"{}\"", lang.code()),
+            format!("/{}/ahmedabad/{}\"", share::page_dir(lang), day.date),
+            format!("/share/ahmedabad/{}{card}.png", day.date),
+            format!("url=/?lang={}#/day/{}", lang.code(), day.date),
+        ] {
+            assert!(page.contains(&needle), "{lang:?} page lacks {needle}");
+        }
     }
     let brand = r.png(&share::brand_svg());
     assert!(brand.len() > 5_000 && brand.len() < 100_000);

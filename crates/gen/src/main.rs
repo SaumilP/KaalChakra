@@ -232,18 +232,28 @@ fn main() {
                     let from = today_for(c);
                     let to = endpoints::add_days(&from, args.share_days as i64);
                     for day in data.days.iter().filter(|d| d.date >= from && d.date < to) {
-                        for lang in [Lang::Gu, Lang::En] {
-                            let svg = share::card_svg(c, day, &info, lang);
-                            let suffix = if lang == Lang::En { ".en" } else { "" };
-                            let base = args
-                                .out
-                                .join(format!("share/{}/{}{}", c.id, day.date, suffix));
-                            write(base.with_extension_str("png"), renderer.png(&svg));
-                            write(base.with_extension_str("svg"), svg);
+                        // Picture cards exist for `share::CARD_LANGS`; every language gets a preview page
+                        // (the other languages show the English card with their own text).
+                        for lang in Lang::ALL {
+                            if share::CARD_LANGS.contains(&lang) {
+                                let svg = share::card_svg(c, day, &info, lang);
+                                let base = args.out.join(format!(
+                                    "share/{}/{}{}",
+                                    c.id,
+                                    day.date,
+                                    share::card_suffix(lang)
+                                ));
+                                write(base.with_extension_str("png"), renderer.png(&svg));
+                                write(base.with_extension_str("svg"), svg);
+                            }
                             // Landing page with Open Graph tags: the link people actually share.
-                            let dir = if lang == Lang::En { "s/en" } else { "s" };
                             write(
-                                args.out.join(format!("{dir}/{}/{}.html", c.id, day.date)),
+                                args.out.join(format!(
+                                    "{}/{}/{}.html",
+                                    share::page_dir(lang),
+                                    c.id,
+                                    day.date
+                                )),
                                 share::share_page_html(&site, c, day, &info, lang),
                             );
                         }

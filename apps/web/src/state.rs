@@ -215,9 +215,23 @@ pub struct AppState {
     pub sun: RwSignal<String>,
 }
 
+/// The language named by a `?lang=` query parameter, when it is one of ours.
+fn lang_from_query() -> Option<Lang> {
+    let search = web_sys::window()?.location().search().ok()?;
+    search
+        .trim_start_matches('?')
+        .split('&')
+        .find_map(|kv| kv.strip_prefix("lang="))
+        .and_then(Lang::parse)
+}
+
 impl AppState {
     pub fn new() -> AppState {
-        let lang = RwSignal::new(Lang::from_code(&load_pref("kc_lang").unwrap_or_default()));
+        // A shared link (`/?lang=mr#/day/...`) opens in the sender's language; otherwise the saved choice.
+        let lang = RwSignal::new(
+            lang_from_query()
+                .unwrap_or_else(|| Lang::from_code(&load_pref("kc_lang").unwrap_or_default())),
+        );
         let city = RwSignal::new(
             load_pref("kc_city")
                 .filter(|c| CITIES.iter().any(|x| x.id == c))

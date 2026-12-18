@@ -1,7 +1,10 @@
-//! Share bar: send a day's panchang to WhatsApp, Telegram, Facebook or X, copy the link, or use the phone's own
-//! share sheet. The link points at a static preview page (`/s/<city>/<date>`, made by `crates/gen`) whose Open
-//! Graph tags show the day's 1200x630 card, so the message looks good wherever it lands. Nothing is sent
-//! anywhere until a button is pressed, and the buttons are plain links (no third-party scripts or widgets).
+//! Share bar: send a day's panchang to WhatsApp, Telegram, Facebook or X, copy the link, save the picture, or use
+//! the phone's own share sheet (which attaches the picture card itself, with the message as its caption). The
+//! link points at a static preview page (`/s/[<lang>/]<city>/<date>`, made by `crates/gen`) whose Open Graph
+//! tags show the day's 1200x630 card, so the message looks good wherever it lands, and whose "open" link carries
+//! `?lang=<code>`, so the receiver sees the app in the sender's language. Messages end with a short invitation
+//! in that language. Nothing is sent anywhere until a button is pressed, and the buttons are plain links (no
+//! third-party scripts or widgets).
 
 use crate::components::intro::icon;
 use crate::components::visible;
@@ -12,6 +15,7 @@ use calendar_data::DayRecord;
 use i18n::Lang;
 use leptos::prelude::*;
 use wasm_bindgen::{JsCast, JsValue};
+use wasm_bindgen_futures::JsFuture;
 
 /// Cities that have preview pages and cards (keep in step with `DEFAULT_SHARE_CITIES` in `crates/gen`).
 const SHARE_CITIES: [&str; 4] = ["ahmedabad", "vadodara", "surat", "rajkot"];
@@ -24,6 +28,15 @@ fn origin() -> String {
         .unwrap_or_default()
 }
 
+/// Languages with their own picture card (keep in step with `CARD_LANGS` in `crates/gen`); the others show the
+/// English card with their own message text.
+fn card_lang(l: Lang) -> Lang {
+    match l {
+        Lang::Gu | Lang::En | Lang::Hi | Lang::Mr => l,
+        _ => Lang::En,
+    }
+}
+
 /// The card image path for this city, date and language, when one is published.
 fn card_path(s: AppState, date: &str, l: Lang) -> Option<String> {
     let city = s.city.get_untracked();
@@ -32,63 +45,64 @@ fn card_path(s: AppState, date: &str, l: Lang) -> Option<String> {
         && date >= today.as_str()
         && date < add_days(&today, SHARE_DAYS).as_str();
     ok.then(|| {
+        let cl = card_lang(l);
         format!(
             "/share/{city}/{date}{}.png",
-            if l == Lang::Gu { "" } else { ".en" }
+            if cl == Lang::Gu {
+                String::new()
+            } else {
+                format!(".{}", cl.code())
+            }
         )
     })
 }
 
-/// The link to share: the preview page when the day has a card, otherwise the app on that day.
+/// The app's own address in a language (the receiver opens it in the sender's language).
+fn app_url(l: Lang) -> String {
+    format!("{}/?lang={}", origin(), l.code())
+}
+
+/// The link to share: the preview page when the day has a card, otherwise the app on that day. Both carry the
+/// language, so the receiver reads the same language the sender did.
 pub fn share_url(s: AppState, date: &str, l: Lang) -> String {
     let o = origin();
     match card_path(s, date, l) {
         Some(_) => format!(
             "{o}/s/{}{}/{date}",
-            if l == Lang::Gu { "" } else { "en/" },
+            if l == Lang::Gu {
+                String::new()
+            } else {
+                format!("{}/", l.code())
+            },
             s.city.get_untracked()
         ),
-        None => format!("{o}/#/day/{date}"),
+        None => format!("{o}/?lang={}#/day/{date}", l.code()),
     }
 }
 
-/// The message text (without the link): date, tithi and festivals in the reader's language.
+/// The message text (without the invitation and link): date, tithi and festivals in the reader's language.
 fn share_text(s: AppState, d: &DayRecord, l: Lang) -> String {
-    let sl = if l == Lang::Gu { Lang::Gu } else { Lang::En };
     let when = format!(
         "{}, {} {} {}",
-        i18n::weekday(sl, d.weekday),
-        i18n::number(sl, day_of(&d.date) as i64),
-        i18n::gregorian_month(sl, month_of(&d.date)),
-        i18n::number(sl, year_of(&d.date) as i64)
+        i18n::weekday(l, d.weekday),
+        i18n::number(l, day_of(&d.date) as i64),
+        i18n::gregorian_month(l, month_of(&d.date)),
+        i18n::number(l, year_of(&d.date) as i64)
     );
     let tithi = format!(
         "{} {}",
-        i18n::paksha(sl, d.paksha == 0),
-        i18n::tithi(sl, d.tithi.index)
+        i18n::paksha(l, d.paksha == 0),
+        i18n::tithi(l, d.tithi.index)
     );
     let mut out = format!(
-        "🪔 {} · {when}\n{tithi} · {}",
-        if sl == Lang::Gu {
-            "કાળચક્ર પંચાંગ"
-        } else {
-            "KaalChakra Panchang"
-        },
-        i18n::month(sl, d.month, d.adhik)
+        "🪔 {} {} · {when}\n{tithi} · {}",
+        t(l, "app_name"),
+        t(l, "panchang"),
+        i18n::month(l, d.month, d.adhik)
     );
     let fests = visible(d, &s.cat(), s.filters.get_untracked());
     if !fests.is_empty() {
-        let names: Vec<&str> = fests
-            .iter()
-            .take(3)
-            .map(|f| {
-                if sl == Lang::Gu {
-                    f.name_gu.as_str()
-                } else {
-                    f.name_en.as_str()
-                }
-            })
-            .collect();
+        let names: Vec<&str> = fests.iter().take(3).map(|f| f.name(l.code())).collect();
         out += &format!("\n✨ {}", names.join(", "));
     }
     out
@@ -98,8 +112,41 @@ fn enc(v: &str) -> String {
     js_sys::encode_uri_component(v).into()
 }
 
-/// Open the device's own share sheet when there is one. Returns false when it is missing.
-fn native_share(title: &str, text: &str, url: &str) -> bool {
+/// A `File` made from fetched picture bytes (`None` where the browser has no `File` constructor).
+fn make_file(bytes: &[u8], name: &str) -> Option<JsValue> {
+    let ctor = js_sys::Reflect::get(&js_sys::global(), &"File".into()).ok()?;
+    let ctor = ctor.dyn_ref::<js_sys::Function>()?;
+    let part = js_sys::Uint8Array::from(bytes);
+    let parts = js_sys::Array::of1(&part);
+    let opts = js_sys::Object::new();
+    js_sys::Reflect::set(&opts, &"type".into(), &"image/png".into()).ok()?;
+    js_sys::Reflect::construct(ctor, &js_sys::Array::of3(&parts, &name.into(), &opts)).ok()
+}
+
+/// Download the picture once so the share sheet can attach it (the share call must follow the tap at once,
+/// so it cannot wait for a download). Missing pictures and slow networks just leave the slot empty.
+fn fetch_picture(path: String, slot: RwSignal<Option<JsValue>, LocalStorage>) {
+    wasm_bindgen_futures::spawn_local(async move {
+        let name = path
+            .rsplit('/')
+            .next()
+            .unwrap_or("kaalchakra.png")
+            .to_string();
+        let Ok(resp) = gloo_net::http::Request::get(&path).send().await else {
+            return;
+        };
+        if !resp.ok() {
+            return;
+        }
+        if let Ok(bytes) = resp.binary().await {
+            slot.set(make_file(&bytes, &name));
+        }
+    });
+}
+
+/// Open the device's own share sheet when there is one, with the picture attached when the device can take
+/// files (the message then travels as its caption). Returns false when there is no share sheet.
+fn native_share(title: &str, text: &str, url: &str, file: Option<JsValue>) -> bool {
     let Some(nav) = web_sys::window().map(|w| w.navigator()) else {
         return false;
     };
@@ -111,11 +158,34 @@ fn native_share(title: &str, text: &str, url: &str) -> bool {
         return false;
     };
     let o = js_sys::Object::new();
-    for (k, v) in [("title", title), ("text", text), ("url", url)] {
-        let _ = js_sys::Reflect::set(&o, &k.into(), &v.into());
+    let with_file = file.and_then(|file| {
+        let files = js_sys::Array::of1(&file);
+        let probe = js_sys::Object::new();
+        js_sys::Reflect::set(&probe, &"files".into(), &files).ok()?;
+        let can = js_sys::Reflect::get(&nav, &"canShare".into()).ok()?;
+        let can = can.dyn_ref::<js_sys::Function>()?;
+        can.call1(&nav, &probe).ok()?.is_truthy().then_some(files)
+    });
+    match with_file {
+        Some(files) => {
+            // The link is part of the text: several apps drop a separate `url` when files are attached.
+            let _ = js_sys::Reflect::set(&o, &"files".into(), &files);
+            let _ = js_sys::Reflect::set(&o, &"text".into(), &format!("{text}\n{url}").into());
+        }
+        None => {
+            let _ = js_sys::Reflect::set(&o, &"text".into(), &text.into());
+            let _ = js_sys::Reflect::set(&o, &"url".into(), &url.into());
+        }
     }
+    let _ = js_sys::Reflect::set(&o, &"title".into(), &title.into());
     // A cancelled share sheet rejects the promise; that is not an error worth showing.
-    let _ = f.call1(&nav, &o);
+    if let Ok(p) = f.call1(&nav, &o) {
+        if let Ok(p) = p.dyn_into::<js_sys::Promise>() {
+            wasm_bindgen_futures::spawn_local(async move {
+                let _ = JsFuture::from(p).await;
+            });
+        }
+    }
     true
 }
 
@@ -145,25 +215,39 @@ fn can_native_share() -> bool {
         .is_some_and(|f| f.is_function())
 }
 
+/// A line of buttons that open the same message in other apps.
+fn link_btn(
+    href: String,
+    cls: &'static str,
+    label: &'static str,
+    glyph: &'static str,
+) -> impl IntoView {
+    view! {
+        <a class=format!("sh-btn {cls}") href=href target="_blank" rel="noopener noreferrer">
+            <span class="sh-g" aria-hidden="true">{glyph}</span>
+            <span>{label}</span>
+        </a>
+    }
+}
+
 /// The share card for one day: a preview of the image people will receive, and the buttons.
 fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
     let l = s.lang.get();
-    let sl = if l == Lang::Gu { Lang::Gu } else { Lang::En };
     let url = share_url(s, &d.date, l);
     let text = share_text(s, d, l);
-    let message = format!("{text}\n{url}");
-    let title = if sl == Lang::Gu {
-        "કાળચક્ર પંચાંગ"
-    } else {
-        "KaalChakra Panchang"
-    };
+    let invite = t(l, "share_invite");
+    // WhatsApp and friends: the day, the invitation, then the link (the link's preview adds the picture).
+    let message = format!("{text}\n\n{invite}\n{url}");
+    let caption = format!("{text}\n\n{invite}");
+    let title = format!("{} {}", t(l, "app_name"), t(l, "panchang"));
     let wa = format!("https://wa.me/?text={}", enc(&message));
     let tg = format!(
         "https://t.me/share/url?url={}&text={}",
         enc(&url),
-        enc(&text)
+        enc(&format!("{text}\n\n{invite}"))
     );
     let fb = format!("https://www.facebook.com/sharer/sharer.php?u={}", enc(&url));
+    // X has a short limit: the day and the link only (the link's preview carries the picture).
     let x = format!(
         "https://twitter.com/intent/tweet?text={}&url={}",
         enc(&text),
@@ -173,10 +257,14 @@ fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
     let broken = RwSignal::new(false);
     let copied = RwSignal::new(false);
     let native = can_native_share();
+    let file: RwSignal<Option<JsValue>, LocalStorage> = RwSignal::new_local(None);
+    if let Some(p) = preview.clone().filter(|_| native) {
+        fetch_picture(p, file);
+    }
     let on_native = {
-        let (text, url) = (text.clone(), url.clone());
+        let (caption, url, title) = (caption.clone(), url.clone(), title.clone());
         move |_| {
-            native_share(title, &text, &url);
+            native_share(&title, &caption, &url, file.get_untracked());
         }
     };
     let on_copy = {
@@ -187,12 +275,27 @@ fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
             }
         }
     };
-    let link = |href: String, cls: &'static str, label: &'static str, glyph: &'static str| {
+    let save = preview.clone().map(|p| {
+        let name = p.rsplit('/').next().unwrap_or("kaalchakra.png").to_string();
         view! {
-            <a class=format!("sh-btn {cls}") href=href target="_blank" rel="noopener noreferrer">
-                <span class="sh-g" aria-hidden="true">{glyph}</span>
-                <span>{label}</span>
+            <a class="sh-btn sh-save" href=p download=name>
+                <span class="sh-ico">{icon("link")}</span>
+                <span>{t(l, "share_save")}</span>
             </a>
+        }
+    });
+    // Invitation without a day: the brand picture, the invitation and the app's address in this language.
+    let app = app_url(l);
+    let invite_text = format!("{invite}\n{app}");
+    let wa_invite = format!("https://wa.me/?text={}", enc(&invite_text));
+    let brand: RwSignal<Option<JsValue>, LocalStorage> = RwSignal::new_local(None);
+    if native {
+        fetch_picture("/share/brand.png".to_string(), brand);
+    }
+    let on_invite = {
+        let (invite, app, title) = (invite.to_string(), app.clone(), title.clone());
+        move |_| {
+            native_share(&title, &invite, &app, brand.get_untracked());
         }
     };
     view! {
@@ -208,17 +311,27 @@ fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
                     {native.then(|| view! {
                         <button class="sh-btn sh-native" on:click=on_native.clone()>
                             <span class="sh-ico">{icon("share")}</span>
-                            <span>{t(l, "share")}</span>
+                            <span>{move || if file.with(|f| f.is_some()) { t(l, "share_picture") } else { t(l, "share") }}</span>
                         </button>
                     })}
-                    {link(wa, "wa", "WhatsApp", "W")}
-                    {link(tg, "tg", "Telegram", "T")}
-                    {link(fb, "fb", "Facebook", "f")}
-                    {link(x, "x", "X", "𝕏")}
+                    {link_btn(wa, "wa", "WhatsApp", "W")}
+                    {link_btn(tg, "tg", "Telegram", "T")}
+                    {link_btn(fb, "fb", "Facebook", "f")}
+                    {link_btn(x, "x", "X", "𝕏")}
+                    {save}
                     <button class="sh-btn sh-copy" on:click=on_copy>
                         <span class="sh-ico">{icon("link")}</span>
                         <span>{move || if copied.get() { t(l, "share_copied") } else { t(l, "share_copy") }}</span>
                     </button>
+                </div>
+                <div class="sh-row sh-invite">
+                    {native.then(|| view! {
+                        <button class="sh-btn sh-native" on:click=on_invite.clone()>
+                            <span class="sh-ico">{icon("share")}</span>
+                            <span>{t(l, "share_invite_btn")}</span>
+                        </button>
+                    })}
+                    {(!native).then(|| link_btn(wa_invite.clone(), "wa", t(l, "share_invite_btn"), "W"))}
                 </div>
                 <p class="sh-live" role="status">{move || if copied.get() { t(l, "share_copied") } else { "" }}</p>
             </div>
