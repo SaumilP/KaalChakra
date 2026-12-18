@@ -228,7 +228,10 @@ pub fn intro(s: AppState, day: Option<DayRecord>) -> impl IntoView {
                     <a class="btn ghost" href="#/month">{t(l, "intro_cta2")}</a>
                 </div>
             </div>
-            <div class="intro-art" node_ref=node class:paused=move || !live.get()>{wheel(l, tithi, night)}</div>
+            <div class="intro-art" node_ref=node class:paused=move || !live.get()>
+                <canvas class="v3-gl" aria-hidden="true"></canvas>
+                {wheel(l, tithi, night)}
+            </div>
         </section>
     }
 }

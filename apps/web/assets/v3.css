@@ -1,0 +1,72 @@
+/* KaalChakra v3 skin (preview branch). Loaded after style.css. Dark theme only for now: the light theme keeps the current look.
+   Original CSS; fonts are OFL and bundled. Nothing here uses inline styles, third-party origins or opacity entrance animations. */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+
+:root:not([data-theme=light]){
+  --bg:#08070C;--bg-2:#0E0C14;--surface:rgba(20,16,27,.82);--surface-2:rgba(30,24,38,.9);
+  --ink:#F4EBDD;--muted:#B3A898;--line:rgba(244,235,221,.13);--line-strong:rgba(244,235,221,.3);
+  --primary:#FFC46B;--primary-solid:#B5502F;--on-primary:#FFFFFF;--accent:#FFD58A;--saffron:#F2A33A;--saffron-ink:#FFC46B;
+  --topbar:rgba(14,11,19,.72);--tabbar:rgba(14,11,19,.92);
+  --intro-bg:radial-gradient(90% 120% at 85% 30%,#1c1226 0%,#0b0910 62%);
+  --btn-grad:linear-gradient(135deg,#FFD58A,#F2A33A 55%,#E4572E);
+  --f-serif:"Instrument Serif","Times New Roman",serif;
+  --teal:#7FC4A0;--bad:#F0948A;--good:#7FC4A0;--celestial:#9DB3CF;--neutral:#9DB3CF;
+  --c-hindu:#EBA588;--c-guj:#8FB4EB;--c-jain:#6FCFB0;--c-vrat:#E7B84A;--c-hol:#D69BCB;
+  --ring:#7FB2E6;--good-bg:rgba(127,196,160,.14);--bad-bg:rgba(240,148,138,.14);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);--shadow-2:0 8px 28px rgba(0,0,0,.5);--shadow-3:0 18px 50px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+:root:not([data-theme=light]) body{background:radial-gradient(1100px 700px at 85% -10%,#1b1226 0,transparent 60%),radial-gradient(900px 700px at -5% 35%,#1b0f0c 0,transparent 55%),var(--bg);background-attachment:fixed}
+
+/* glass floating nav */
+:root:not([data-theme=light]) .top{border-bottom-color:var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+:root:not([data-theme=light]) .brand-name{color:var(--ink)}
+:root:not([data-theme=light]) .navlink.on,:root:not([data-theme=light]) .navlink[aria-current=page]{background:rgba(244,235,221,.1);color:var(--ink)}
+
+/* cards: dark glass with a hairline gradient edge */
+:root:not([data-theme=light]) .card{background:var(--surface);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line);box-shadow:0 18px 50px -24px rgba(0,0,0,.8)}
+:root:not([data-theme=light]) .btn{color:#1B0F06;box-shadow:0 10px 40px -12px rgba(242,163,58,.5)}
+:root:not([data-theme=light]) .btn.ghost{background:rgba(244,235,221,.05);color:var(--ink);border-color:var(--line-strong);box-shadow:none}
+
+/* Today hero */
+:root:not([data-theme=light]) .intro{background:var(--intro-bg);box-shadow:inset 0 0 0 1px var(--line),0 30px 80px -40px rgba(0,0,0,.9);min-height:min(620px,78svh)}
+:root:not([data-theme=light]) .intro.night{background:var(--intro-bg)}
+:root:not([data-theme=light]) .intro::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,7,12,.78) 0%,rgba(8,7,12,.45) 40%,transparent 64%)}
+:root:not([data-theme=light]) .intro-text{z-index:2}
+:root:not([data-theme=light]) .intro h1{color:#FFF6E6;font-size:clamp(2.6rem,7.4vw,5.2rem);line-height:1.12;text-shadow:0 6px 30px rgba(8,7,12,.85)}
+:root:not([data-theme=light]) .intro .eyebrow{color:#FFD58A;letter-spacing:.2em}
+:root:not([data-theme=light]) .intro-alt{color:#FFC46B}
+:root:not([data-theme=light]) .intro-alt[lang=en]{font-family:var(--f-serif);font-style:italic;font-weight:400;font-size:clamp(1.6rem,4.4vw,3rem);line-height:1.1;color:#F4EBDD}
+:root:not([data-theme=light]) .intro-sub{color:#CFC4B4}
+@media (min-width:900px){
+  :root:not([data-theme=light]) .intro-text{max-width:50%}
+  :root:not([data-theme=light]) .intro-art{right:-2%;top:50%;transform:translateY(-50%);width:min(52%,720px);aspect-ratio:1}
+}
+
+/* WebGL wheel: fills the art box; the SVG wheel is the fallback and stays when WebGL is missing or the theme is light */
+.v3-gl{display:none;position:absolute;inset:0;width:100%;height:100%}
+:root:not([data-theme=light]) .v3-gl{display:block}
+:root:not([data-theme=light]) .intro.v3-on .intro-art .wheel{opacity:0}
+@media (max-width:899px){
+  :root:not([data-theme=light]) .intro-art{position:relative;width:min(78%,360px);aspect-ratio:1;margin:0 auto}
+  :root:not([data-theme=light]) .intro::before{background:linear-gradient(180deg,transparent 0%,rgba(8,7,12,.55) 60%)}
+}
+@media (prefers-reduced-motion:reduce){.v3-gl{display:none!important}:root:not([data-theme=light]) .intro.v3-on .intro-art .wheel{opacity:1}}
+:root[data-motion=reduce] .v3-gl{display:none!important}
+:root[data-motion=reduce]:not([data-theme=light]) .intro.v3-on .intro-art .wheel{opacity:1}
+
+/* v3: the particle wheel is the art. The sky, clouds and temple go; festival diyas and kites stay on their own days. */
+:root:not([data-theme=light]) .intro .bd::before{display:none}
+:root:not([data-theme=light]) .bd-clouds,:root:not([data-theme=light]) .bd-birds,:root:not([data-theme=light]) .bd-flies,:root:not([data-theme=light]) .bd-temple{display:none}
+:root:not([data-theme=light]) .bd-ground{height:34%;min-height:150px}
+@media (max-width:899px){:root:not([data-theme=light]) .intro-art{width:min(86%,380px)}}
+
+/* dark component rules from style.css, mirrored so the v3 default (dark unless Light is chosen) matches on light-mode devices too */
+:root:not([data-theme=light]) .d1{background:rgba(231,184,119,.26)}:root:not([data-theme=light]) .d2{background:rgba(227,154,76,.5)}:root:not([data-theme=light]) .d3{background:#E39A4C}
+:root:not([data-theme=light]) .yd.d1{background:rgba(231,184,119,.26)}:root:not([data-theme=light]) .yd.d2{background:rgba(227,154,76,.5)}:root:not([data-theme=light]) .yd.d3{background:#B5502F}
+:root:not([data-theme=light]) .banner.offline{background:#4A3300;color:#FFE7A8}
+:root:not([data-theme=light]) .foot{--foot-bg:radial-gradient(900px 300px at 85% -20%,rgba(220,164,91,.18),transparent 60%),linear-gradient(180deg,#1C2638,#111925);--foot-ink:#D9D2C6;--foot-strong:#fff;--foot-muted:#AEB6C2;--foot-link:#F2D9B8;--foot-line:rgba(255,255,255,.12);--foot-ring:#9DC3F0}
+:root:not([data-theme=light]){--edge:inset 0 1px 0 rgba(255,255,255,.06);--glow:0 8px 20px -8px rgba(0,0,0,.7)}
+:root:not([data-theme=light]){--hero-ink:#F7E3D2}
+:root[data-text]:not([data-theme=light]){--muted:#D3D7D9}

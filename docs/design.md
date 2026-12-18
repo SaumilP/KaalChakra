@@ -105,7 +105,7 @@ festival chips on the day page (Festivals and vrat card), and from "Around the s
 - **The "how the date is decided" text is generic on purpose.** The catalogue does not carry each rule's `at` (udaya, madhyahna, ...), so the page does not claim one.
 - **Motion** is CSS only and transform-only: a flame flicker, halo breathing, rising embers, a very slow turning rangoli, an entrance for the title, and a 5 x 5 class-based
   tilt of the depth layers that follows the pointer (classes `rx0..4`/`ry0..4`, no inline styles, mouse and pen only). Off on phones, under `prefers-reduced-motion` and
-  with Settings > Motion = reduce. No animation library or particle engine is shipped (the design preview used motion.dev and Phaser; both are MIT but add 90 KB and 1.5 MB).
+  with Settings > Motion = reduce. No animation library or particle engine is shipped on `main` (the design preview used motion.dev and Phaser; both are MIT but add 90 KB and 1.5 MB). The unmerged v3 preview branch adds a lazy-loaded Three.js hero on Today only (about 540 KB, 150 KB gzipped), see `apps/web/v3-src/README.md`.
 - Art is original (SVG diya and rangoli); no stock photos, no third-party origins.
 
 ## Welcome band backdrop (scene.rs)
