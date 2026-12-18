@@ -60,6 +60,11 @@ Nothing here can be done by a thread: it needs your GitHub account.
 Metadata checks before step 5: `flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest io.github.saumilp.kaalchakra.yml`
 and `... lint repo repo` (the `org.flatpak.Builder` app from Flathub). Expect to fix a few findings.
 
+## Contact details in the listing
+The metainfo names the developer as `finder_16-s4m` and gives `email2saumil2024@gmail.com` as the update contact (AppStream
+writes it obfuscated, `_at_`). Your GitHub email is not used. Flathub commits and the Flathub PR use your git author email,
+so set `git config user.email email2saumil2024@gmail.com` in the checkout you submit from, or use GitHub's no-reply address.
+
 ## Known gaps
 - Not built or run in the authoring environment (no Flatpak tooling there): the CI workflow is the first real build.
 - Runtime branch `50` is a guess for the newest supported GNOME runtime; confirm against Flathub's runtime list.

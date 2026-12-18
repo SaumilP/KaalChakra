@@ -6,7 +6,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-or-later</project_license>
   <developer id="io.github.saumilp">
-    <name>KaalChakra contributors</name>
+    <name>finder_16-s4m</name>
   </developer>
   <description>
     <p>KaalChakra is a free Panchang calendar in Gujarati and English. It shows each day's tithi, nakshatra, yoga, karana, sunrise and sunset, Rahu kaal, choghadiya, and Hindu, Gujarati and Jain festivals and vrats.</p>
@@ -18,6 +18,7 @@
       <li>Gujarati, English and several other Indian languages</li>
     </ul>
   </description>
+  <update_contact>email2saumil2024_at_gmail.com</update_contact>
   <launchable type="desktop-id">io.github.saumilp.kaalchakra.desktop</launchable>
   <url type="homepage">https://github.com/SaumilP/KaalChakra</url>
   <url type="bugtracker">https://github.com/SaumilP/KaalChakra/issues</url>
