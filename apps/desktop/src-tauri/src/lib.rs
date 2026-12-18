@@ -240,7 +240,25 @@ fn toggle_notifications(app: &AppHandle) {
     tick(app);
 }
 
+/// WebKitGTK's DMA-BUF renderer paints a blank white window on many Linux GPU/driver combinations (NVIDIA, some Mesa and
+/// Wayland setups) while the page itself loads fine. Turn it off unless the user set the variable themselves. When the
+/// window is still blank, `KAALCHAKRA_SAFE_RENDER=1` also forces software compositing.
+#[cfg(target_os = "linux")]
+fn linux_render_workarounds() {
+    let set_default = |key: &str, value: &str| {
+        if std::env::var_os(key).is_none() {
+            std::env::set_var(key, value);
+        }
+    };
+    set_default("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+    if std::env::var_os("KAALCHAKRA_SAFE_RENDER").is_some() {
+        set_default("WEBKIT_DISABLE_COMPOSITING_MODE", "1");
+    }
+}
+
 pub fn run() {
+    #[cfg(target_os = "linux")]
+    linux_render_workarounds();
     tauri::Builder::default()
         // Must be the first plugin: a second launch (or a deep link on Windows and Linux) goes to the running app.
         .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
