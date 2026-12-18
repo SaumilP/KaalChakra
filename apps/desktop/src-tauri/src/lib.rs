@@ -289,7 +289,16 @@ pub fn run() {
                         || url.host_str() == Some("tauri.localhost")
                         || url.host_str() == Some("localhost")
                 })
+                .on_page_load(|_, payload| {
+                    if std::env::var_os("KAALCHAKRA_DEBUG").is_some() {
+                        eprintln!("page {:?}: {}", payload.event(), payload.url());
+                    }
+                })
                 .build()?;
+            // Diagnostics for blank-window reports: KAALCHAKRA_DEBUG=1 opens the web inspector (Console tab shows page errors).
+            if std::env::var_os("KAALCHAKRA_DEBUG").is_some() {
+                window.open_devtools();
+            }
 
             // The tray keeps reminders alive after the window is closed. Without a working tray (some Linux desktops)
             // closing the window really quits, so the app can never become unreachable.
