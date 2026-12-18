@@ -2,6 +2,10 @@
 
 Notable changes per release. Dates in the calendar data are described in `docs/REVIEW.md`; this file covers the app.
 
+## Unreleased
+- Flatpak packaging for Flathub (`packaging/flatpak`): manifest on the GNOME runtime, AppStream metainfo, desktop file, icons, CI build.
+  Releases now attach the desktop payload tarball. Inside a Flatpak sandbox the app skips the tray (its library is not bundled).
+
 ## 0.2.0 (desktop installers for Linux, macOS and Windows; unsigned)
 
 ### Today and look

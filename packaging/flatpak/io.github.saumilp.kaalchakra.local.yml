@@ -1,0 +1,43 @@
+# Local and CI build of the Flatpak: sources come from this checkout (run packaging/flatpak/build-local.sh).
+# The Flathub submission uses io.github.saumilp.kaalchakra.yml instead (pinned git tag and release payload).
+app-id: io.github.saumilp.kaalchakra
+runtime: org.gnome.Platform
+runtime-version: "50" # check https://docs.flathub.org/docs/for-app-authors/runtimes and use the newest supported GNOME branch
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: kaalchakra-desktop
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Reminders are shown through the desktop notification service. No network, no filesystem access: the data is built in.
+  - --talk-name=org.freedesktop.Notifications
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/kaalchakra/cargo
+modules:
+  - name: kaalchakra
+    buildsystem: simple
+    build-commands:
+      - cargo --offline fetch --manifest-path apps/desktop/src-tauri/Cargo.toml --locked
+      # `tauri/custom-protocol` makes the binary serve the embedded ./dist instead of a dev server (cargo-tauri adds it
+      # for you; plain cargo does not).
+      - cargo --offline build --release --locked --manifest-path apps/desktop/src-tauri/Cargo.toml --features tauri/custom-protocol
+      - install -Dm755 apps/desktop/src-tauri/target/release/kaalchakra-desktop /app/bin/kaalchakra-desktop
+      - install -Dm644 packaging/flatpak/io.github.saumilp.kaalchakra.desktop /app/share/applications/io.github.saumilp.kaalchakra.desktop
+      - install -Dm644 packaging/flatpak/io.github.saumilp.kaalchakra.metainfo.xml /app/share/metainfo/io.github.saumilp.kaalchakra.metainfo.xml
+      - install -Dm644 apps/web/assets/icons/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.saumilp.kaalchakra.svg
+      - install -Dm644 apps/desktop/src-tauri/icons/128x128.png /app/share/icons/hicolor/128x128/apps/io.github.saumilp.kaalchakra.png
+      - install -Dm644 apps/desktop/src-tauri/icons/128x128@2x.png /app/share/icons/hicolor/256x256/apps/io.github.saumilp.kaalchakra.png
+      - install -Dm644 apps/desktop/src-tauri/icons/icon.png /app/share/icons/hicolor/512x512/apps/io.github.saumilp.kaalchakra.png
+    sources:
+      - type: dir
+        path: ../..
+        skip: [".git", "target", "node_modules", "dist"]
+      - type: dir
+        path: ../../dist
+        dest: dist
+      - cargo-sources.json

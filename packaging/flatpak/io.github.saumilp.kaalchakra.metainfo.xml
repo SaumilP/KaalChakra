@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.saumilp.kaalchakra</id>
+  <name>KaalChakra</name>
+  <summary>Gujarati-first Panchang calendar that works offline</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <developer id="io.github.saumilp">
+    <name>finder_16-s4m</name>
+  </developer>
+  <description>
+    <p>KaalChakra is a free Panchang calendar in Gujarati and English. It shows each day's tithi, nakshatra, yoga, karana, sunrise and sunset, Rahu kaal, choghadiya, and Hindu, Gujarati and Jain festivals and vrats.</p>
+    <p>All the calendar data is built into the app, so it works without an internet connection. There are no ads, no accounts and no tracking.</p>
+    <ul>
+      <li>Month, week, year and festival views with Gujarati digits</li>
+      <li>Choghadiya, moon phase and nakshatra pages</li>
+      <li>Reminders for festivals and vrats as desktop notifications</li>
+      <li>Gujarati, English and several other Indian languages</li>
+    </ul>
+  </description>
+  <update_contact>email2saumil2024_at_gmail.com</update_contact>
+  <launchable type="desktop-id">io.github.saumilp.kaalchakra.desktop</launchable>
+  <url type="homepage">https://github.com/SaumilP/KaalChakra</url>
+  <url type="bugtracker">https://github.com/SaumilP/KaalChakra/issues</url>
+  <url type="vcs-browser">https://github.com/SaumilP/KaalChakra</url>
+  <categories>
+    <category>Utility</category>
+    <category>Calendar</category>
+  </categories>
+  <keywords>
+    <keyword>panchang</keyword>
+    <keyword>calendar</keyword>
+    <keyword>tithi</keyword>
+    <keyword>gujarati</keyword>
+    <keyword>festival</keyword>
+  </keywords>
+  <provides>
+    <binary>kaalchakra-desktop</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/SaumilP/KaalChakra/main/docs/assets/screens/today-en-dark.jpg</image>
+      <caption>Today: tithi, nakshatra, sunrise and choghadiya</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/SaumilP/KaalChakra/main/docs/assets/screens/today-gu-light.jpg</image>
+      <caption>Today in Gujarati</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/SaumilP/KaalChakra/main/docs/assets/screens/month-gu.jpg</image>
+      <caption>Month calendar with festivals</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.2.0" date="2026-12-17">
+      <description>
+        <p>First desktop release: Today page, festivals, choghadiya, reminders and offline data for 2025 to 2029.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -54,7 +54,7 @@ Unsigned builds work but show OS warnings. Owner actions (nothing here can be do
 
 1. **macOS:** Apple Developer Program membership, a "Developer ID Application" certificate, then notarisation with an app-specific password or an App Store Connect API key. Tauri reads `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY` and `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID` (or the API-key variables) from CI secrets. See the Tauri macOS signing guide.
 2. **Windows:** a code-signing certificate (an OV/EV certificate or Azure Trusted Signing). Set `bundle.windows.signCommand` or the certificate thumbprint in a release-only config, with the secrets in CI. SmartScreen reputation builds slowly with OV certificates.
-3. **Linux:** no signing is needed for `.deb` and AppImage; publish SHA-256 sums with the release. Flathub or a repository is a later decision.
+3. **Linux:** no signing is needed for `.deb` and AppImage; publish SHA-256 sums with the release. Flathub: see `packaging/flatpak/README.md` (manifest, CI build and the submission steps only the owner can do).
 4. Add the secrets in GitHub Actions and ask a thread to extend the workflow with a tag-triggered signed release job. Never commit certificates or keys (`scripts/check.sh` scans for them).
 
 ## Auto-update design (not enabled)

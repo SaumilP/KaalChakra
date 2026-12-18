@@ -42,6 +42,13 @@ jobs:
           name: desktop-dist
           path: dist
           retention-days: 3
+      # The same payload as a tarball: the release attaches it so the Flathub build can fetch it (packaging/flatpak).
+      - run: tar -czf kaalchakra-desktop-dist.tar.gz -C dist .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kaalchakra-desktop-dist-tarball
+          path: kaalchakra-desktop-dist.tar.gz
+          retention-days: 3
 
   build:
     needs: payload
