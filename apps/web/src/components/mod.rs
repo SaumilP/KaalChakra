@@ -8,6 +8,7 @@ pub mod footer;
 pub mod intro;
 pub mod lang_picker;
 pub mod panel;
+pub mod reminders;
 pub mod scene;
 pub mod share;
 pub mod sky;

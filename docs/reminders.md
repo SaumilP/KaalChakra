@@ -99,3 +99,12 @@ The generator writes a `{tradition}-alarm.ics` twin of every feed with `Trigger:
 
 - Gujarati wording of the new strings (`tomorrow`, `days_later`, `rahu_alert`) and the reminder body format needs a native reader (add to `docs/REVIEW.md`).
 - Notification delivery itself (permissions, Doze, iOS limits) is for workstreams J, K and M; this crate only produces the schedule.
+
+## Web app: reminder file without an account
+
+Settings has a Reminders card. The visitor picks when to be alerted (the evening before at 19:00, the morning before at 07:00,
+or the morning of the day at 07:00) and which feed (`all`, `hindu`, `gujarati`, `jain`, `vrat`, `holiday`). The page fetches the
+plain `/ics/{city}/{feed}.ics` feed the site already serves, runs `reminders::ics::add_alarms` in the browser and downloads the
+result as `kaalchakra-{city}-{feed}-reminders.ics`. Nothing is sent anywhere and nothing is stored (no new localStorage key),
+so no privacy update is needed. To add another time, add one row to `WHEN` in `apps/web/src/components/reminders.rs` plus its
+label key. Calendar apps often ignore alerts on a subscribed link, so the card tells people to import the file.

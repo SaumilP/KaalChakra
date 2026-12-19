@@ -1,8 +1,9 @@
-//! Settings page: language, city, festival traditions, tradition profile, theme and motion. Everything chosen here is
+//! Settings page: language, city, festival traditions, reminders file, tradition profile, theme and motion. Everything chosen here is
 //! kept on this device only (`kc_lang`, `kc_city`, and `kc_theme`, `kc_motion`, `kc_text`, `kc_digits`, `kc_sun` and
 //! `kc_profile` when they differ from "match my device").
 
 use crate::components::filters::FilterBar;
+use crate::components::reminders::ReminderCard;
 use crate::state::{AppState, Filters};
 use crate::util::*;
 use i18n::Lang;
@@ -111,6 +112,7 @@ pub fn SettingsView() -> impl IntoView {
                 <h3>{move || t(s.lang.get(), "set_digits")}</h3>
                 {choice(s, s.digits, &[("auto", "digits_native"), ("ascii", "digits_ascii")], "set_digits")}
             </section>
+            <ReminderCard/>
             <section class="card profile-set">
                 <h3>{move || t(s.lang.get(), "prof_title")}</h3>
                 {choice(s, s.profile, &[("auto", "prof_none"), ("pushtimarg", "prof_pushti")], "prof_title")}

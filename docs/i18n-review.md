@@ -76,3 +76,9 @@ Fourteen keys for the festival page (`fd_next`, `fd_upcoming`, `fd_about`, `fd_h
 `fd_review`, `fd_desc_en`, `fd_all`, `fd_open_day`) are in all nine tables. Gujarati and English are written to match the rest of the interface; Hindi and Marathi are
 reviewed-style drafts; Tamil, Telugu, Kannada, Malayalam and Bengali are machine drafts like the other strings of those languages. `fd_how_text` has the placeholders
 `{lunar}` and `{city}`, and `fd_days` has `{n}`. The page shows the English festival description in every language except Gujarati and English, and says so.
+
+## Reminders card (`rem_*` keys)
+Thirteen keys for the Settings reminders card (`rem_title`, `rem_intro`, `rem_when`, `rem_eve`, `rem_morn_before`, `rem_morn`,
+`rem_feed`, `rem_all`, `rem_download`, `rem_busy`, `rem_done`, `rem_fail`, `rem_note`) exist in Gujarati and English; the other
+languages show English until a native reviewer supplies text (`FALLBACK_TO_EN`). Gujarati is a draft for family review: check
+"આયાત (import)" and "જોડાણ (subscribe)" wording, and whether "યાદ અપાવો (રિમાઇન્ડર)" is the title people expect.
