@@ -1146,6 +1146,7 @@ dependencies = [
  "i18n",
  "js-sys",
  "leptos",
+ "reminders",
  "serde",
  "serde_json",
  "wasm-bindgen",
