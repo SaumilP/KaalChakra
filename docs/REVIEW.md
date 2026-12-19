@@ -28,16 +28,33 @@ Known judgement calls that may differ from your family's almanac:
 - **Pushtimarg - Nathdwara Tippani profile** (`data/profiles/pushtimarg-nathdwara.toml`, Settings, off by default,
   `kc_profile`): added on 2026-12-19 and marked **needs_review**. It is a named tradition choice, separate from
   ISKCON/Gaudiya. What is and is not in it:
-  - Verified: nothing. No date is presented as a haveli's confirmed date, and `validated_cities` is empty.
-  - Recorded as facts with source links: ISKCON's Nathdwara listing for all 24 Ekadashis of 2026 (comparison only, from
-    Drik Panchang, geoname 1261711); the Pushtimarg utsav list on pushtimarg.net (names no haveli) for Ram Navami and
-    Janmashtami 2025 and Holi and Dolotsav 2026; one press report of Nathdwara's own Janmashtami (3 Sep 2018, Patrika).
-  - Where references disagree: Yogini 2026 (ISKCON-Nathdwara 11 Jul, Smarta sunrise rule 10 Jul), Shravana Putrada
-    (24 vs 23 Aug), Prabodhini (21 vs 20 Nov), Holi 2026 (pushtimarg.net 2 Mar vs engine Holika Dahan 3 Mar) and
-    Dolotsav (3 Mar vs engine Dhuleti 4 Mar). These are listed side by side, never resolved by us.
-  - Not available to us: the Nathdwara temple's own Tippani (the official site shows no readable calendar) and
-    vrajdwar.org (copyrighted, and its grid shows an apparent error), so the haveli date of every Ekadashi is blank.
-    No parana window is recorded for any entry.
+  - Verified: nothing. No date is presented as a haveli's *confirmed* date, and `validated_cities` is empty.
+  - **Added 2026-12-19: the Nathdwara Tippani for VS 2083** (Mar 2026 to Apr 2027, a booklet of Vidya Vibhag, Mandir
+    Mandal, Nathdwara, hosted on pushtimarg.net as month pages and a PDF; see `docs/tippani.md`). It gives a `haveli`
+    date for 26 Ekadashis (all 19 from 29 Mar to 20 Dec 2026 plus 7 from Jan to Apr 2027) and for 21 utsavs, and 138
+    day notes in `data/tippani/nathdwara-vs2083.toml` (Hindi as the booklet gives it, Gujarati and English drafts).
+    Ekadashis from Jan to 15 Mar 2026 have no haveli date: the booklet starts on 19 Mar 2026.
+  - **The Tippani agrees with ISKCON's Nathdwara list on all 19 Ekadashis they share, and disagrees with the engine's
+    Smarta sunrise date on 5**: Padmini/Kamala (haveli 27 May, engine 26 May), Yogini (11 Jul, engine 10 Jul),
+    Shravana Putrada (24 Aug, 23 Aug), Prabodhini (21 Nov, 20 Nov) and Vijaya 2027 (4 Mar, 3 Mar). It also differs
+    from the engine on: Ram Navami 2026 (haveli 27 Mar, engine 26 Mar), Rath Yatra (15 Jul, engine 16 Jul),
+    Rishi Panchami (16 Sep, engine 15 Sep), Dhanteras (7 Nov, engine 6 Nov), Annakut (haveli 9 Nov, Amavasya day;
+    the engine's Gujarati new year is 10 Nov), Bhai Bij (11 Nov, engine 10 Nov), Holi 2027 (haveli 21 Mar with
+    pradeepan after Bhadra on 22 Mar before sunrise, engine Holika Dahan 22 Mar) and Dolotsav 2027 (22 Mar, engine
+    Dhuleti 23 Mar). The profile shows both dates side by side and never picks one. Nag Panchami is a different
+    observance (haveli: Shravan Sud 5, 17 Aug; the Gujarati one the engine uses is Shravan Vad 5, 1 Sep).
+  - **Only one parana is stated in the whole booklet**: Ram Navami, Sat 28 Mar 2026, before 08:47 (kept as a day note;
+    it is not tied to a city, so no entry has a validated `parana`). No Ekadashi parana is given, and none is derived.
+  - Still recorded from before: ISKCON's Nathdwara listing for all 24 Ekadashis of 2026 (comparison only, Drik
+    Panchang geoname 1261711), the pushtimarg.net utsav list (names no haveli) for 2025 and Holi/Dolotsav 2026, and
+    one press report of Nathdwara's own Janmashtami (3 Sep 2018, Patrika). `vrajdwar.org` is copyrighted and not used.
+  - **How the booklet was read (please spot-check)**: the PDF text is in a legacy Hindi font that does not extract, so
+    the 26 calendar pages were read from page images by Claude and checked against the website's month tables: every
+    festival date on the website has a matching note (weekdays checked too), but the notes on the PDF only, names of
+    Goswami children and years in brackets, times and conditions, are one reading and need a second pair of eyes.
+    Known quirks: the website's Ekadashi list omits Varuthini (13 Apr 2026) and its tithi labels sometimes name the wrong
+    paksha (for example 3 Jan 2027), so the PDF is the primary source and the website is a cross-check; the booklet's
+    own Vallabhabda number looks inconsistent between pages, so it is not recorded.
 
   **A knowledgeable haveli reviewer must confirm, before the profile is shown as verified:**
   1. Which publication is authoritative for "Nathdwara Tippani" and where a stable public link to it exists.
@@ -54,6 +71,16 @@ Known judgement calls that may differ from your family's almanac:
   6. Which cities to validate and the sunrise convention (upper edge or disc centre) for them.
   7. The Gujarati wording of the profile name and screen text (`prof_*`, `why_trad_pushti`); the other seven languages
      show English for the long texts.
+  8. That the pushtimarg.net copy is the current, authentic Nathdwara Tippani for VS 2083 (it is hosted by a Pushtimarg
+     site, not by the temple's own website), and whether a temple-hosted link exists that should replace it.
+  9. The 138 day notes (`data/tippani/nathdwara-vs2083.toml`): the Hindi wording as the booklet gives it, the Gujarati
+     and English drafts (marked `claude_draft`), the recurrence labels (`annual`, `adhik`, `occasional`) and every
+     clock time. In particular Mesha and Makar Sankranti entry times, Raksha Bandhan before 06:49, and the Holi 2027
+     timing (pradeepan on 22 Mar 05:16 to 06:38 after Bhadra).
+  10. Whether the haveli dates above that differ from the engine should become the profile's rule (for example
+      Annakut on Amavasya, Rath Yatra on the day the booklet gives) for years the booklet does not cover.
+  A monthly job (`.github/workflows/tippani-watch.yml`) re-reads the source and opens a `tippani-review` issue when
+  anything changes; the next booklet (VS 2084) is expected around March 2027.
   Until all of this is signed off, keep `status = "needs_review"` and `validated_cities = []`.
 - **Time and date trust (large-text / city-switch work)**: please check on a real Android phone set to another time
   zone (for example Africa/Johannesburg) near midnight that Ahmedabad and London each show their own "today", that

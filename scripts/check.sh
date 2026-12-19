@@ -10,6 +10,9 @@ step() { printf '\n== %s\n' "$*"; }
 step "format";  cargo fmt --all -- --check
 step "clippy";  cargo clippy --workspace --all-targets -- -D warnings
 step "tests";   cargo test --workspace
+step "Tippani snapshot and day notes agree (offline)"
+python3 scripts/tippani_watch.py --offline > /dev/null
+
 step "speed guard (release): one day must stay under 20 ms"
 cargo test -q --release -p panchang --test robustness one_day_takes_under_20_ms_in_release
 

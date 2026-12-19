@@ -1176,6 +1176,200 @@
           }
         }
       }
+    },
+    "TippaniDays": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile",
+        "source",
+        "days"
+      ],
+      "description": "Day-by-day notes of a haveli Tippani for a profile: what each notable day is, in the booklet's Hindi plus Gujarati and English drafts, with the source it was read from. `needs_review` until a haveli reviewer signs off; never present a note as verified before then.",
+      "properties": {
+        "profile": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "publisher_en",
+            "publisher_gu",
+            "vikram_samvat",
+            "covers_from",
+            "covers_to",
+            "retrieved",
+            "pdf_url",
+            "pdf_sha256",
+            "month_url",
+            "ekadashi_url",
+            "festival_url",
+            "translations",
+            "status"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "publisher_en": {
+              "type": "string"
+            },
+            "publisher_gu": {
+              "type": "string"
+            },
+            "vikram_samvat": {
+              "type": "integer"
+            },
+            "covers_from": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "covers_to": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "retrieved": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "pdf_url": {
+              "type": "string"
+            },
+            "pdf_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "month_url": {
+              "type": "string"
+            },
+            "ekadashi_url": {
+              "type": "string"
+            },
+            "festival_url": {
+              "type": "string"
+            },
+            "translations": {
+              "type": "string",
+              "description": "`claude_draft` until a native reader has checked the Gujarati and English."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "needs_review",
+                "verified"
+              ]
+            }
+          }
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "month_hi",
+              "paksha",
+              "tithi",
+              "kind",
+              "recurrence",
+              "hi",
+              "gu",
+              "en",
+              "status"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "month_hi": {
+                "type": "string"
+              },
+              "paksha": {
+                "type": "string",
+                "enum": [
+                  "shukla",
+                  "krishna"
+                ]
+              },
+              "tithi": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "ekadashi",
+                  "vrat",
+                  "utsav",
+                  "janmotsav",
+                  "patotsav",
+                  "seva",
+                  "niyam",
+                  "punya",
+                  "sankranti",
+                  "parana"
+                ]
+              },
+              "recurrence": {
+                "type": "string",
+                "enum": [
+                  "annual",
+                  "adhik",
+                  "occasional"
+                ],
+                "description": "`annual` every year; `adhik` only in an adhik-maas year (about every third year); `occasional` depends on how tithis and yogas fall, so most years have none."
+              },
+              "rule_id": {
+                "type": "string",
+                "description": "Festival id in festivals.json when the note is the haveli's version of an engine festival."
+              },
+              "hi": {
+                "type": "string",
+                "description": "The booklet's own wording, shortened."
+              },
+              "gu": {
+                "type": "string",
+                "description": "Gujarati draft."
+              },
+              "en": {
+                "type": "string",
+                "description": "English draft."
+              },
+              "parana_before": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$",
+                "description": "Latest parana time, only where the booklet states one."
+              },
+              "time": {
+                "type": "string",
+                "pattern": "^\\d{2}:\\d{2}$",
+                "description": "A clock time the note states, 24h, Nathdwara."
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "month-page"
+                ]
+              },
+              "pdf_page": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "needs_review",
+                  "verified"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

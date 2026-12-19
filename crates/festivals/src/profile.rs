@@ -1,10 +1,11 @@
 //! Tradition profiles loaded from `data/profiles/*.toml` (see `calendar_data::profile`).
 
-use calendar_data::profile::{Profile, ProfileEntry};
+use calendar_data::profile::{DayNote, DayNotes, Profile, ProfileEntry, TippaniSource};
 use calendar_data::FestivalInfo;
 use serde::Deserialize;
 
 const PUSHTIMARG: &str = include_str!("../../../data/profiles/pushtimarg-nathdwara.toml");
+const PUSHTIMARG_DAYS: &str = include_str!("../../../data/tippani/nathdwara-vs2083.toml");
 
 #[derive(Deserialize)]
 struct Meta {
@@ -44,5 +45,23 @@ pub fn load_profiles(catalogue: &[FestivalInfo]) -> Result<Vec<Profile>, toml::d
         status: f.profile.status,
         validated_cities: f.profile.validated_cities,
         entries,
+    }])
+}
+
+#[derive(Deserialize)]
+struct DaysFile {
+    source: TippaniSource,
+    day: Vec<DayNote>,
+}
+
+/// The day-by-day Tippani notes of every bundled profile, keyed by profile id and sorted by date.
+pub fn load_day_notes() -> Result<Vec<DayNotes>, toml::de::Error> {
+    let f: DaysFile = toml::from_str(PUSHTIMARG_DAYS)?;
+    let mut days = f.day;
+    days.sort_by(|a, b| a.date.cmp(&b.date));
+    Ok(vec![DayNotes {
+        profile: "pushtimarg-nathdwara".into(),
+        source: f.source,
+        days,
     }])
 }

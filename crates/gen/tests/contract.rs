@@ -48,6 +48,9 @@ fn generator_output_validates_against_schemas() {
     for p in festivals::load_profiles(&info).unwrap() {
         check("Profile", &serde_json::to_value(&p).unwrap());
     }
+    for n in festivals::load_day_notes().unwrap() {
+        check("TippaniDays", &serde_json::to_value(&n).unwrap());
+    }
     check("Cities", &serde_json::to_value(CITIES.to_vec()).unwrap());
     check("Festivals", &serde_json::to_value(&info).unwrap());
     check(

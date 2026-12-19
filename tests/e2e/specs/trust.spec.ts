@@ -105,7 +105,7 @@ test("Why this date or time: city, local date, method, tradition and each observ
 
 test("Pushtimarg - Nathdwara profile is an explicit choice and never claims a haveli date it lacks", async ({ page }) => {
   test.setTimeout(60_000);
-  await page.clock.setFixedTime("2026-07-01T06:00:00Z");
+  await page.clock.setFixedTime("2026-03-10T06:00:00Z");
   await openApp(page, "en");
   await page.goto("/#/today");
   await expect(page.locator(".bento")).toBeVisible({ timeout: 20_000 });
@@ -118,15 +118,27 @@ test("Pushtimarg - Nathdwara profile is an explicit choice and never claims a ha
   const card = page.locator(".prof-card");
   await expect(card).toBeVisible({ timeout: 20_000 });
   await expect(card).toContainText("needs review");
-  // No Ekadashi has a haveli source yet: each says so, and shows the others only as comparison.
+  // The Tippani starts on 19 Mar 2026: an Ekadashi before it says there is no haveli date and shows the others only as
+  // comparison; the first entry the Tippani covers shows its haveli date with the source.
   await expect(card.locator("li.prof-row").first()).toContainText("Haveli date not confirmed yet");
+  await expect(card.locator("li.prof-row").first()).not.toContainText("Haveli date:");
   await expect(card).toContainText("For comparison");
-  await expect(card).toContainText("Sources disagree");
   await expect(card).toContainText("Parana window: not shown");
-  await expect(card).not.toContainText("Haveli date:");
+  const withHaveli = card.locator("li.prof-row").filter({ hasText: "Haveli date:" }).first();
+  await expect(withHaveli).toContainText("Nathdwara Tippani VS 2083");
+  // Day notes from the Tippani, with the source link.
+  await expect(card).toContainText("Haveli notes for the coming days");
+  await expect(card).toContainText("Gangaur");
+  await expect(card.getByRole("link", { name: "Nathdwara Tippani VS 2083" })).toHaveAttribute("rel", /noopener/);
   // Sources are links that leave the site safely.
   const link = card.getByRole("link", { name: "Source" }).first();
   await expect(link).toHaveAttribute("rel", /noopener/);
+  // Later in the year: Ekadashis where the haveli and the engine's Smarta date differ say so.
+  await page.clock.setFixedTime("2026-07-01T06:00:00Z");
+  await page.goto("/#/today");
+  await page.reload();
+  await expect(page.locator(".prof-card")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".prof-card")).toContainText("Sources disagree");
   // Reset puts everything back.
   await page.goto("/#/settings");
   await page.getByRole("button", { name: /reset/i }).click();

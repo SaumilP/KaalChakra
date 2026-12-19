@@ -8,7 +8,7 @@
 use crate::components::visible;
 use crate::state::{AppState, Fresh};
 use crate::util::*;
-use calendar_data::profile::{Profile, ProfileEntry, Source};
+use calendar_data::profile::{DayNote, DayNotes, Profile, ProfileEntry, Source};
 use calendar_data::DayRecord;
 use leptos::prelude::*;
 
@@ -145,13 +145,72 @@ fn entry_row(l: i18n::Lang, city: &str, validated: &[String], e: &ProfileEntry) 
     }
 }
 
+/// One Tippani day note: date, the note in the reader's language (Hindi as the booklet gives it, Gujarati and English
+/// translations, other languages show English), and chips for notes that do not come every year.
+fn note_row(l: i18n::Lang, n: &DayNote) -> impl IntoView {
+    let text = match l {
+        i18n::Lang::Gu => n.gu.clone(),
+        i18n::Lang::Hi => n.hi.clone(),
+        _ => n.en.clone(),
+    };
+    let chip = match n.recurrence.as_str() {
+        "adhik" => Some(t(l, "prof_note_adhik")),
+        "occasional" => Some(t(l, "prof_note_rare")),
+        _ => None,
+    };
+    let parana = n.parana_before.clone().map(|p| {
+        let clock = i18n::clock(l, hhmm_minutes(&p));
+        format!(" · {} {}", t(l, "prof_note_parana"), clock)
+    });
+    view! {
+        <li class="prof-ref">
+            <strong>{long_date(l, &n.date)}</strong> " · " {text}
+            {chip.map(|c| view! { " " <span class="chip">{c}</span> })}
+            {parana}
+        </li>
+    }
+}
+
+/// `HH:MM` as minutes since midnight (0 when malformed).
+fn hhmm_minutes(s: &str) -> i32 {
+    let mut it = s.split(':').map(|x| x.parse::<i32>().unwrap_or(0));
+    it.next().unwrap_or(0) * 60 + it.next().unwrap_or(0)
+}
+
+/// The next few Tippani notes from today, with the source link.
+fn notes_block(l: i18n::Lang, today: &str, notes: &DayNotes) -> impl IntoView {
+    let rows: Vec<_> = notes
+        .days
+        .iter()
+        .filter(|n| n.date.as_str() >= today)
+        .take(5)
+        .map(|n| note_row(l, n))
+        .collect();
+    let pdf = notes.source.pdf_url.clone();
+    (!rows.is_empty()).then(|| {
+        view! {
+            <h4>{t(l, "prof_notes")}</h4>
+            <ul class="plain">{rows}</ul>
+            <p class="muted">
+                <a href=pdf target="_blank" rel="noopener noreferrer">{t(l, "prof_notes_source")}</a>
+            </p>
+        }
+    })
+}
+
 /// The profile card: upcoming entries (or the nearest earlier ones when nothing is ahead).
 pub fn profile_card(s: AppState) -> impl IntoView {
     let res = LocalResource::new(move || {
         let on = s.profile.get() == "pushtimarg";
         async move {
             if on {
-                Some(fetch_profile("pushtimarg-nathdwara").await)
+                // The day notes are optional extras: the card still works without them.
+                let notes = fetch_profile_days("pushtimarg-nathdwara").await.ok();
+                Some(
+                    fetch_profile("pushtimarg-nathdwara")
+                        .await
+                        .map(|p| (p, notes)),
+                )
             } else {
                 None
             }
@@ -164,8 +223,9 @@ pub fn profile_card(s: AppState) -> impl IntoView {
         match res.get().flatten() {
             None => ().into_any(),
             Some(Err(_)) => ().into_any(),
-            Some(Ok(p)) => {
+            Some(Ok((p, notes))) => {
                 let p: Profile = p;
+                let notes_view = notes.map(|n| notes_block(l, &today, &n));
                 let mut upcoming: Vec<&ProfileEntry> = p
                     .entries
                     .iter()
@@ -185,6 +245,7 @@ pub fn profile_card(s: AppState) -> impl IntoView {
                         <h3>{t(l, "prof_card")}</h3>
                         <p class="muted">{t(l, "prof_intro")}</p>
                         <ul class="plain">{rows}</ul>
+                        {notes_view}
                     </section>
                 }
                 .into_any()

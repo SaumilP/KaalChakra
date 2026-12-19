@@ -8,6 +8,9 @@
 - JSON Schemas live in `api-spec/schema/` and are published at `/api/v1/schema/kalachakra-v1.schema.json`; the OpenAPI
   description is published at `/api/v1/openapi.yaml`. CI validates generator output against them (`cargo test -p gen`).
 
+## 1.5.0
+- Added `profiles/pushtimarg-nathdwara-days.json` (schema `TippaniDays`): day-by-day Tippani notes with `recurrence` and the source link and hash. The profile now carries `haveli` dates from the Nathdwara Tippani for VS 2083. Additive, no `schema` bump.
+
 ## 1.4.0
 - Added `profiles/pushtimarg-nathdwara.json` (schema `Profile`): a named tradition profile with dated entries, each carrying its sources. Status `needs_review`; additive, no `schema` bump.
 
