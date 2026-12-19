@@ -37,6 +37,25 @@ fn card_lang(l: Lang) -> Lang {
     }
 }
 
+/// The brand card for an invitation in this language (keep in step with `share::brand_path` in `crates/gen`).
+pub(crate) fn brand_path(l: Lang) -> String {
+    match card_lang(l) {
+        Lang::Gu => "/share/brand.png".to_string(),
+        cl => format!("/share/brand.{}.png", cl.code()),
+    }
+}
+
+/// The invitation's link: a preview page in the sender's language (`/s/[<lang>/]invite`), so the link's
+/// preview picture and text match the message.
+pub(crate) fn invite_url(l: Lang) -> String {
+    let dir = if l == Lang::Gu {
+        String::new()
+    } else {
+        format!("{}/", l.code())
+    };
+    format!("{}/s/{dir}invite", origin())
+}
+
 /// The card image path for this city, date and language, when one is published.
 fn card_path(s: AppState, date: &str, l: Lang) -> Option<String> {
     let city = s.city.get_untracked();
@@ -55,11 +74,6 @@ fn card_path(s: AppState, date: &str, l: Lang) -> Option<String> {
             }
         )
     })
-}
-
-/// The app's own address in a language (the receiver opens it in the sender's language).
-fn app_url(l: Lang) -> String {
-    format!("{}/?lang={}", origin(), l.code())
 }
 
 /// The link to share: the preview page when the day has a card, otherwise the app on that day. Both carry the
@@ -279,18 +293,18 @@ fn share_bar(s: AppState, d: &DayRecord) -> impl IntoView {
         let name = p.rsplit('/').next().unwrap_or("kaalchakra.png").to_string();
         view! {
             <a class="sh-btn sh-save" href=p download=name>
-                <span class="sh-ico">{icon("link")}</span>
+                <span class="sh-ico">{icon("download")}</span>
                 <span>{t(l, "share_save")}</span>
             </a>
         }
     });
     // Invitation without a day: the brand picture, the invitation and the app's address in this language.
-    let app = app_url(l);
+    let app = invite_url(l);
     let invite_text = format!("{invite}\n{app}");
     let wa_invite = format!("https://wa.me/?text={}", enc(&invite_text));
     let brand: RwSignal<Option<JsValue>, LocalStorage> = RwSignal::new_local(None);
     if native {
-        fetch_picture("/share/brand.png".to_string(), brand);
+        fetch_picture(brand_path(l), brand);
     }
     let on_invite = {
         let (invite, app, title) = (invite.to_string(), app.clone(), title.clone());
@@ -396,5 +410,20 @@ pub fn ShareDialog() -> impl IntoView {
                 })}
             </div>
         </Show>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The invitation's picture always matches the sender's language (or the declared fallback).
+    #[test]
+    fn invite_card_matches_language() {
+        assert_eq!(brand_path(Lang::Gu), "/share/brand.png");
+        assert_eq!(brand_path(Lang::Mr), "/share/brand.mr.png");
+        assert_eq!(brand_path(Lang::Hi), "/share/brand.hi.png");
+        assert_eq!(brand_path(Lang::En), "/share/brand.en.png");
+        assert_eq!(brand_path(Lang::Ta), "/share/brand.en.png");
     }
 }

@@ -272,38 +272,93 @@ fn frame_and_toran() -> String {
 
 /// The evergreen link-preview card used for the home page and every info page: bilingual, no date, so it never
 /// goes stale. Same size and style as the daily cards.
-pub fn brand_svg() -> String {
-    let chips = ["તિથિ", "નક્ષત્ર", "ચોઘડિયાં", "તહેવાર", "વ્રત"];
+pub fn brand_svg(lang: Lang) -> String {
+    let lang = card_lang(lang);
+    // Gujarati keeps its bilingual card (Gujarati and English); the others are single-language.
+    // Wording outside gu/en is a draft that needs a native review (docs/i18n-review.md).
+    let (chips, sub, line, promise): ([&str; 5], String, &str, &str) = match lang {
+        Lang::Gu => (
+            ["તિથિ", "નક્ષત્ર", "ચોઘડિયાં", "તહેવાર", "વ્રત"],
+            "ગુજરાતી પંચાંગ · Free Gujarati Panchang".to_string(),
+            "Tithi · Choghadiya · Festivals · Vrat",
+            "Free · Open source · No ads",
+        ),
+        Lang::Hi => (
+            ["तिथि", "नक्षत्र", "चौघड़िया", "त्योहार", "व्रत"],
+            i18n::ui(lang, "tagline").to_string(),
+            "तिथि · चौघड़िया · त्योहार · व्रत",
+            "मुफ़्त · ओपन सोर्स · विज्ञापन नहीं",
+        ),
+        Lang::Mr => (
+            ["तिथी", "नक्षत्र", "चौघडिये", "सण", "व्रत"],
+            i18n::ui(lang, "tagline").to_string(),
+            "तिथी · चौघडिये · सण · व्रत",
+            "मोफत · ओपन सोर्स · जाहिरात नाही",
+        ),
+        _ => (
+            ["Tithi", "Nakshatra", "Choghadiya", "Festivals", "Vrat"],
+            "Free Gujarati Panchang".to_string(),
+            "Tithi · Choghadiya · Festivals · Vrat",
+            "Free · Open source · No ads",
+        ),
+    };
+    let name = i18n::ui(lang, "app_name");
     let fills = ["#F29A2E", "#1FA29B", "#E0457B", "#FFD36B", "#F29A2E"];
+    let latin = !is_deva(lang) && lang != Lang::Gu;
+    let per_char = if latin { 17 } else { 26 };
     let mut pills = String::new();
     let mut x = 72;
     for (c, fill) in chips.iter().zip(fills) {
-        let w = 40 + c.chars().count() as i32 * 26;
+        let w = (40 + c.chars().count() as i32 * per_char).max(130);
         pills += &format!(
             "<rect x=\"{x}\" y=\"440\" width=\"{w}\" height=\"58\" rx=\"29\" fill=\"{fill}\"/><text x=\"{}\" y=\"480\" font-size=\"30\" fill=\"#2A1020\" text-anchor=\"middle\">{c}</text>",
             x + w / 2
         );
         x += w + 16;
     }
+    // The English card names the app once; the others show the name in their script above "KaalChakra".
+    let (title, kaal) = if lang == Lang::En {
+        (
+            "<text x=\"72\" y=\"250\" font-size=\"150\" fill=\"#FFFFFF\">KaalChakra</text>"
+                .to_string(),
+            String::new(),
+        )
+    } else {
+        (
+            format!("<text x=\"72\" y=\"250\" font-size=\"150\" fill=\"#FFFFFF\">{name}</text>"),
+            "<text x=\"76\" y=\"322\" font-size=\"60\" fill=\"#FFD36B\">KaalChakra</text>"
+                .to_string(),
+        )
+    };
     format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" font-family=\"{ff}, sans-serif\" font-weight=\"700\" role=\"img\" aria-label=\"કાળચક્ર · KaalChakra: ગુજરાતી પંચાંગ, Gujarati Panchang\">\
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" font-family=\"{ff}, sans-serif\" font-weight=\"700\" role=\"img\" aria-label=\"{aria}\">\
 {back}\
-<text x=\"72\" y=\"250\" font-size=\"150\" fill=\"#FFFFFF\">કાળચક્ર</text>\
-<text x=\"76\" y=\"322\" font-size=\"60\" fill=\"#FFD36B\">KaalChakra</text>\
-<text x=\"76\" y=\"384\" font-size=\"36\" fill=\"#FFF4DC\">ગુજરાતી પંચાંગ · Free Gujarati Panchang</text>\
+{title}\
+{kaal}\
+<text x=\"76\" y=\"384\" font-size=\"36\" fill=\"#FFF4DC\">{sub}</text>\
 {pills}\
 <rect x=\"0\" y=\"560\" width=\"{w}\" height=\"70\" fill=\"#2A0A18\"/>\
-<text x=\"72\" y=\"598\" font-size=\"28\" fill=\"#FFFFFF\">Tithi · Choghadiya · Festivals · Vrat</text>\
-<text x=\"1136\" y=\"598\" font-size=\"26\" fill=\"#FFD36B\" text-anchor=\"end\">Free · Open source · No ads</text>\
+<text x=\"72\" y=\"598\" font-size=\"28\" fill=\"#FFFFFF\">{line}</text>\
+<text x=\"1136\" y=\"598\" font-size=\"26\" fill=\"#FFD36B\" text-anchor=\"end\">{promise}</text>\
 {front}\
 </svg>",
         w = WIDTH,
         h = HEIGHT,
-        ff = FONT_FAMILY,
+        ff = if is_deva(lang) {
+            FONT_FAMILY_DEVA
+        } else {
+            FONT_FAMILY
+        },
+        aria = esc(&format!("{name} · KaalChakra: {sub}")),
         back = backdrop(),
         front = frame_and_toran(),
-        pills = pills,
     )
+}
+
+/// Path (below the site root) of the evergreen brand card for a language: `share/brand.png` for Gujarati,
+/// `share/brand.en.png`, `share/brand.mr.png`, ... The other languages use the English card.
+pub fn brand_path(lang: Lang) -> String {
+    format!("share/brand{}.png", card_suffix(card_lang(lang)))
 }
 
 /// A tiny landing page for one shared day: link previews read its Open Graph tags (they do not run scripts),
@@ -397,6 +452,56 @@ pub fn share_page_html(
 <body><main><img src=\"{img}\" width=\"{w}\" height=\"{h}\" alt=\"{alt}\"><a class=\"go\" href=\"{app}\">{go}</a></main></body></html>\n",
         lang = lang.code(),
         loc = loc,
+        w = WIDTH,
+        h = HEIGHT,
+        go = i18n::ui(lang, "open_app"),
+    )
+}
+
+/// Path (below the site root) of the invitation preview page for a language: `s/invite`, `s/en/invite`, `s/mr/invite`.
+pub fn invite_page_path(lang: Lang) -> String {
+    format!("{}/invite.html", page_dir(lang))
+}
+
+/// The invitation's landing page: the language's brand card as the preview and the invitation as the text,
+/// then straight into the app in that language. Link previews read the `/?lang=` home page's single static tags,
+/// so the invitation links here instead.
+pub fn invite_page_html(site: &str, lang: Lang) -> String {
+    let img = format!("{site}/{}", brand_path(lang));
+    let url = format!("{site}/{}/invite", page_dir(lang));
+    let app = format!("/?lang={}", lang.code());
+    let title = esc(&format!(
+        "{} · {}",
+        i18n::ui(lang, "app_name"),
+        i18n::ui(lang, "tagline")
+    ));
+    let desc = esc(i18n::ui(lang, "share_invite"));
+    let loc = format!("{}_IN", lang.code());
+    format!(
+        "<!DOCTYPE html>\n<html lang=\"{lang}\"><head><meta charset=\"utf-8\">\n\
+<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
+<title>{title}</title>\n<meta name=\"description\" content=\"{desc}\">\n\
+<meta name=\"robots\" content=\"noindex\">\n\
+<meta http-equiv=\"refresh\" content=\"0;url={app}\">\n\
+<link rel=\"canonical\" href=\"{url}\">\n\
+<meta property=\"og:type\" content=\"website\">\n\
+<meta property=\"og:site_name\" content=\"KaalChakra\">\n\
+<meta property=\"og:locale\" content=\"{loc}\">\n\
+<meta property=\"og:title\" content=\"{title}\">\n\
+<meta property=\"og:description\" content=\"{desc}\">\n\
+<meta property=\"og:url\" content=\"{url}\">\n\
+<meta property=\"og:image\" content=\"{img}\">\n\
+<meta property=\"og:image:type\" content=\"image/png\">\n\
+<meta property=\"og:image:width\" content=\"{w}\">\n<meta property=\"og:image:height\" content=\"{h}\">\n\
+<meta property=\"og:image:alt\" content=\"{title}\">\n\
+<meta name=\"twitter:card\" content=\"summary_large_image\">\n\
+<meta name=\"twitter:title\" content=\"{title}\">\n<meta name=\"twitter:description\" content=\"{desc}\">\n\
+<meta name=\"twitter:image\" content=\"{img}\">\n<meta name=\"twitter:image:alt\" content=\"{title}\">\n\
+<meta name=\"theme-color\" content=\"#141A22\">\n\
+<link rel=\"icon\" type=\"image/svg+xml\" href=\"/icons/icon.svg?v=2\">\n\
+<link rel=\"stylesheet\" href=\"/s/share.css\">\n</head>\n\
+<body><main><img src=\"{img}\" width=\"{w}\" height=\"{h}\" alt=\"{title}\"><a class=\"go\" href=\"{app}\">{go}</a></main></body></html>\n",
+        lang = lang.code(),
         w = WIDTH,
         h = HEIGHT,
         go = i18n::ui(lang, "open_app"),

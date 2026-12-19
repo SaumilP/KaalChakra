@@ -82,3 +82,6 @@ Thirteen keys for the Settings reminders card (`rem_title`, `rem_intro`, `rem_wh
 `rem_feed`, `rem_all`, `rem_download`, `rem_busy`, `rem_done`, `rem_fail`, `rem_note`) exist in Gujarati and English; the other
 languages show English until a native reviewer supplies text (`FALLBACK_TO_EN`). Gujarati is a draft for family review: check
 "આયાત (import)" and "જોડાણ (subscribe)" wording, and whether "યાદ અપાવો (રિમાઇન્ડર)" is the title people expect.
+
+## Brand card and invitation wording (draft, needs a native Hindi and Marathi review)
+`crates/gen/src/share.rs` `brand_svg`: chips, the feature line and the promise line ("मुफ़्त · ओपन सोर्स · विज्ञापन नहीं" for Hindi, "मोफत · ओपन सोर्स · जाहिरात नाही" for Marathi) were drafted by Claude. Tamil, Telugu, Kannada, Malayalam and Bengali have no picture card yet and use the English brand card.

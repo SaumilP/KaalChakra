@@ -190,10 +190,20 @@ fn main() {
         .trim_end_matches('/')
         .to_string();
     if args.emit_dynamic {
-        let brand = share::brand_svg();
-        write(args.out.join("share/brand.png"), renderer.png(&brand));
-        write(args.out.join("share/brand.svg"), brand);
+        for lang in share::CARD_LANGS {
+            let brand = share::brand_svg(lang);
+            let path = share::brand_path(lang);
+            write(args.out.join(&path), renderer.png(&brand));
+            write(args.out.join(path.replace(".png", ".svg")), brand);
+        }
         write(args.out.join("s/share.css"), share::SHARE_PAGE_CSS);
+        // One invitation landing page per language (preview = that language's brand card).
+        for lang in Lang::ALL {
+            write(
+                args.out.join(share::invite_page_path(lang)),
+                share::invite_page_html(&site, lang),
+            );
+        }
     }
     let now = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)

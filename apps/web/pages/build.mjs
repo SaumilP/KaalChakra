@@ -47,7 +47,7 @@ function layout({ slug, title, description, body, noindex = false, lang = "en", 
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${site}/share/brand.png">
+  <meta property="og:image" content="${site}/share/brand${gu ? "" : ".en"}.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@ function layout({ slug, title, description, body, noindex = false, lang = "en", 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${site}/share/brand.png">
+  <meta name="twitter:image" content="${site}/share/brand${gu ? "" : ".en"}.png">
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=2">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
