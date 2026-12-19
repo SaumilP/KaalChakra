@@ -1,0 +1,1890 @@
+# Nathdwara Tippani (Shrinathji Mandir, Vikram Samvat 2083): day notes, as facts with sources.
+#
+# Source: the Tippani booklet of Vidya Vibhag, Mandir Mandal, Nathdwara, as hosted on pushtimarg.net (month pages and
+# a PDF). A booklet is a priced publication: nothing here is copied wholesale. Each note is a date, a short fact in
+# the booklet's own words where it is a name or a time, and a plain paraphrase in Gujarati and English. Hindi (`hi`)
+# is kept as the booklet gives it (shortened); `gu` and `en` are Claude-drafted and need a native reader.
+# Languages other than hi/gu/en: where a note has an engine festival (`rule_id`) the app shows that festival's
+# translated name (see names.toml); other notes fall back to English.
+#
+# `recurrence` says how often a note's kind of day comes round: `annual`, `adhik` (only in an adhik-maas year, about
+# every third year) or `occasional` (depends on how tithis, yogas and kshaya days fall, so most years have none).
+# `parana_before` / `time` are clock times (24h, Nathdwara) exactly as the booklet states them; a parana is recorded
+# only where the booklet states one. Ishti markers and month-name/year markers are left out.
+#
+# Everything is `needs_review` until a haveli reviewer confirms it (docs/REVIEW.md). Refresh with
+# `python3 scripts/tippani_watch.py` (see docs/tippani.md); never edit these dates from memory.
+
+[source]
+id = "tippani-nathdwara-vs2083"
+publisher_en = "Vidya Vibhag, Mandir Mandal, Nathdwara (Tippani booklet), as hosted on pushtimarg.net"
+publisher_gu = "વિદ્યા વિભાગ, મંદિર મંડળ, નાથદ્વારા (ટિપ્પણી), pushtimarg.net પર પ્રકાશિત"
+vikram_samvat = 2083
+covers_from = "2026-03-19"
+covers_to = "2027-04-06"
+retrieved = "2026-12-19"
+pdf_url = "https://pushtimarg.net/wp-content/uploads/2026/03/Tippni-2083-Final.pdf"
+pdf_sha256 = "569be676eac680e6ab7b4f9b6382620be81f345461ca95134a54b22a50768d62"
+month_url = "https://pushtimarg.net/new-updates/tippani-month-wise/"
+ekadashi_url = "https://pushtimarg.net/tippani-ekadasi-wise/"
+festival_url = "https://pushtimarg.net/tippani-festival-wise/"
+translations = "claude_draft"
+status = "needs_review"
+
+
+[[day]]
+date = "2026-03-19"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 1
+kind = "niyam"
+recurrence = "annual"
+hi = "संवत्सर"
+gu = "સંવત્સર (નવું વર્ષ)"
+en = "Samvatsar (start of the Samvat year)"
+source = "month-page"
+status = "needs_review"
+
+[[day]]
+date = "2026-03-21"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 3
+kind = "utsav"
+recurrence = "annual"
+rule_id = "gangaur"
+hi = "गणगौरी (चूंदड़ी गणगौर)"
+gu = "ગણગૌરી (ચૂંદડી ગણગૌર)"
+en = "Gangaur (Chundadi Gangaur)"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-03-22"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 4
+kind = "utsav"
+recurrence = "annual"
+hi = "पंचरंगी लहरियाँ (हरि गणगौर)"
+gu = "પંચરંગી લહેરિયાં (હરિ ગણગૌર)"
+en = "Panchrangi lehariya (Hari Gangaur)"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-03-23"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 5
+kind = "utsav"
+recurrence = "annual"
+hi = "गुलाबी गणगौर"
+gu = "ગુલાબી ગણગૌર"
+en = "Gulabi Gangaur"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-03-24"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 6
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री यदुनाथजी को उत्सव (१६१५); केसरी गणगौर एवं यमुना छट्ठ"
+gu = "શ્રી યદુનાથજીનો ઉત્સવ (સં. ૧૬૧૫); કેસરી ગણગૌર અને યમુના છઠ"
+en = "Utsav of Shri Yadunathji (VS 1615); Kesari Gangaur and Yamuna Chhath"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-03-27"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 9
+kind = "vrat"
+recurrence = "annual"
+rule_id = "ram_navami"
+hi = "रामनवमी व्रतम्"
+gu = "રામનવમી વ્રત"
+en = "Ram Navami vrat"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-03-28"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 10
+kind = "parana"
+recurrence = "annual"
+hi = "रामनवमी व्रत की पारणा प्रातः ८ बजके ४७ मिनट पूर्व"
+gu = "રામનવમી વ્રતનું પારણું સવારે ૮:૪૭ પહેલાં"
+en = "Ram Navami vrat parana before 08:47 in the morning"
+parana_before = "08:47"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-03-29"
+month_hi = "चैत्र"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_kamada"
+hi = "कामदा एकादशी व्रतम्; श्रीवल्लभाचार्य चरण के उत्सव की बधाई"
+gu = "કામદા એકાદશી વ્રત; શ્રી વલ્લભાચાર્ય ચરણના ઉત્સવની વધાઈ"
+en = "Kamada Ekadashi vrat; badhai for Shri Vallabhacharya's utsav"
+pdf_page = 4
+status = "needs_review"
+
+[[day]]
+date = "2026-04-09"
+month_hi = "वैशाख (गु. चैत्र)"
+paksha = "krishna"
+tithi = 7
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री विट्ठलनाथजी को पाटोत्सवः"
+gu = "શ્રી વિઠ્ઠલનાથજીનો પાટોત્સવ"
+en = "Patotsav of Shri Vitthalnathji"
+pdf_page = 5
+status = "needs_review"
+
+[[day]]
+date = "2026-04-12"
+month_hi = "वैशाख (गु. चैत्र)"
+paksha = "krishna"
+tithi = 10
+kind = "utsav"
+recurrence = "annual"
+hi = "पाँच स्वरूप को उत्सव (गो. तिलकायित श्री गोवर्द्धनलालजी कृत)"
+gu = "પાંચ સ્વરૂપનો ઉત્સવ (ગો. તિલકાયિત શ્રી ગોવર્ધનલાલજી કૃત)"
+en = "Utsav of the five svarups (instituted by Goswami Tilkayat Shri Govardhanlalji)"
+pdf_page = 5
+status = "needs_review"
+
+[[day]]
+date = "2026-04-13"
+month_hi = "वैशाख (गु. चैत्र)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_varuthini"
+hi = "वरूथिनी एकादशी व्रतम्; श्रीवल्लभाचार्यजी (श्रीमहाप्रभुजी) को उत्सव (१५३५); श्री वल्लभाब्द का प्रारम्भ"
+gu = "વરૂથિની એકાદશી વ્રત; શ્રી વલ્લભાચાર્યજી (શ્રી મહાપ્રભુજી)નો ઉત્સવ (સં. ૧૫૩૫); શ્રી વલ્લભાબ્દનો આરંભ"
+en = "Varuthini Ekadashi vrat; utsav of Shri Vallabhacharyaji (Shri Mahaprabhuji) (VS 1535); a new Vallabhabda year begins"
+pdf_page = 5
+status = "needs_review"
+
+[[day]]
+date = "2026-04-14"
+month_hi = "वैशाख (गु. चैत्र)"
+paksha = "krishna"
+tithi = 12
+kind = "sankranti"
+recurrence = "annual"
+hi = "मेष संक्रान्ति; पुण्यकाल सूर्योदय से दोपहर १:३३ तक (प्रातः ७:३३ से अति मुख्य); संक्रान्ति प्रवेश प्रातः ६:३३"
+gu = "મેષ સંક્રાંતિ; પુણ્યકાળ સૂર્યોદયથી બપોરે ૧:૩૩ સુધી (સવારે ૭:૩૩થી અતિ મુખ્ય); સંક્રાંતિ પ્રવેશ સવારે ૬:૩૩"
+en = "Mesha Sankranti; punya kaal from sunrise to 13:33 (most important from 07:33); stated entry 06:33"
+time = "06:33"
+pdf_page = 5
+status = "needs_review"
+
+[[day]]
+date = "2026-04-20"
+month_hi = "वैशाख"
+paksha = "shukla"
+tithi = 3
+kind = "utsav"
+recurrence = "annual"
+rule_id = "akshaya_tritiya"
+hi = "अक्षय तृतीया, जलकुम्भदानम्, चन्दनयात्रा, त्रेतायुगादि"
+gu = "અક્ષય તૃતીયા, જલકુંભદાન, ચંદનયાત્રા, ત્રેતાયુગાદિ"
+en = "Akshaya Tritiya, water-pot donation, Chandan Yatra, Tretayugadi"
+pdf_page = 6
+status = "needs_review"
+
+[[day]]
+date = "2026-04-23"
+month_hi = "वैशाख"
+paksha = "shukla"
+tithi = 7
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित श्री लालगिरधारीजी महाराज को उत्सव (१६६०)"
+gu = "તિલકાયિત શ્રી લાલગિરધારીજી મહારાજનો ઉત્સવ (સં. ૧૬૬૦)"
+en = "Utsav of Tilkayat Shri Lalgiridhariji Maharaj (VS 1660)"
+pdf_page = 6
+status = "needs_review"
+
+[[day]]
+date = "2026-04-27"
+month_hi = "वैशाख"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_mohini"
+hi = "मोहिनी एकादशी व्रतम्"
+gu = "મોહિની એકાદશી વ્રત"
+en = "Mohini Ekadashi vrat"
+pdf_page = 6
+status = "needs_review"
+
+[[day]]
+date = "2026-04-30"
+month_hi = "वैशाख"
+paksha = "shukla"
+tithi = 14
+kind = "vrat"
+recurrence = "annual"
+rule_id = "narasimha_jayanti"
+hi = "श्री नृसिंह जयन्ती व्रतम्"
+gu = "શ્રી નૃસિંહ જયંતી વ્રત"
+en = "Shri Nrisimha Jayanti vrat"
+pdf_page = 6
+status = "needs_review"
+
+[[day]]
+date = "2026-05-03"
+month_hi = "निज ज्येष्ठ (गु. वैशाख)"
+paksha = "krishna"
+tithi = 3
+kind = "utsav"
+recurrence = "annual"
+hi = "चार स्वरूप को उत्सव (ति. श्री दाऊजी महाराज कृत)"
+gu = "ચાર સ્વરૂપનો ઉત્સવ (તિ. શ્રી દાઉજી મહારાજ કૃત)"
+en = "Utsav of the four svarups (instituted by Tilkayat Shri Dauji Maharaj)"
+pdf_page = 7
+status = "needs_review"
+
+[[day]]
+date = "2026-05-04"
+month_hi = "निज ज्येष्ठ (गु. वैशाख)"
+paksha = "krishna"
+tithi = 3
+kind = "seva"
+recurrence = "annual"
+hi = "कली के श्रृंगार को आरम्भः"
+gu = "કળીના શૃંગારનો આરંભ"
+en = "Start of the kali (bud) shringar"
+pdf_page = 7
+status = "needs_review"
+
+[[day]]
+date = "2026-05-13"
+month_hi = "निज ज्येष्ठ (गु. वैशाख)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_apara"
+hi = "अपरा एकादशी व्रतम्"
+gu = "અપરા એકાદશી વ્રત"
+en = "Apara Ekadashi vrat"
+pdf_page = 7
+status = "needs_review"
+
+[[day]]
+date = "2026-05-17"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "shukla"
+tithi = 1
+kind = "niyam"
+recurrence = "adhik"
+hi = "पुरुषोत्तम मास का आरम्भ; इस मास में दान, नित्य सेवा और भगवन्नाम जाप के विशेष नियम"
+gu = "પુરુષોત્તમ માસનો આરંભ; આ માસમાં દાન, નિત્ય સેવા અને નામજપના વિશેષ નિયમ"
+en = "Start of Purushottam (adhik) month; special rules for donation, daily seva and name-chanting"
+pdf_page = 8
+status = "needs_review"
+
+[[day]]
+date = "2026-05-25"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "shukla"
+tithi = 10
+kind = "punya"
+recurrence = "adhik"
+hi = "आज दोपहर ३:३९ से ८ जून दिन के १:३३ तक सूर्य रोहिणी नक्षत्र में; इन दिनों श्री के अंग में चन्दन धरना प्रशस्त"
+gu = "આજે બપોરે ૩:૩૯થી ૮ જૂન બપોરે ૧:૩૩ સુધી સૂર્ય રોહિણી નક્ષત્રમાં; આ દિવસોમાં શ્રીને ચંદન ધરાવવું પ્રશસ્ત"
+en = "Sun in Rohini nakshatra from 15:39 today to 13:33 on 8 June; applying chandan to the deity is recommended in these days"
+time = "15:39"
+pdf_page = 8
+status = "needs_review"
+
+[[day]]
+date = "2026-05-27"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "adhik"
+rule_id = "ekadashi_padmini"
+hi = "कमला (अधिक) एकादशी व्रतम्; दो द्वादशी, पूर्णिमा, अमावस्या, व्यतीपात में दान"
+gu = "કમલા (અધિક) એકાદશી વ્રત; દ્વાદશી, પૂર્ણિમા, અમાવસ્યા, વ્યતીપાતમાં દાન"
+en = "Kamala (adhik) Ekadashi vrat; donation on Dwadashi, Purnima, Amavasya and Vyatipat"
+pdf_page = 8
+status = "needs_review"
+
+[[day]]
+date = "2026-05-31"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "shukla"
+tithi = 15
+kind = "punya"
+recurrence = "adhik"
+hi = "पुण्यदिनम्"
+gu = "પુણ્યદિન"
+en = "Punya day"
+pdf_page = 8
+status = "needs_review"
+
+[[day]]
+date = "2026-06-06"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "krishna"
+tithi = 6
+kind = "punya"
+recurrence = "occasional"
+hi = "वैधृति योग १०:०५ के बाद, पुण्यदिनम्"
+gu = "વૈધૃતિ યોગ ૧૦:૦૫ પછી, પુણ્યદિન"
+en = "Vaidhriti yoga after 10:05, punya day"
+time = "10:05"
+pdf_page = 9
+status = "needs_review"
+
+[[day]]
+date = "2026-06-07"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "krishna"
+tithi = 7
+kind = "punya"
+recurrence = "occasional"
+hi = "वैधृति १०:०२ तक, अति पुण्य का समय; यथाशक्ति दान"
+gu = "વૈધૃતિ ૧૦:૦૨ સુધી, અતિ પુણ્યનો સમય; યથાશક્તિ દાન"
+en = "Vaidhriti until 10:02, very meritorious; donate as one can"
+time = "10:02"
+pdf_page = 9
+status = "needs_review"
+
+[[day]]
+date = "2026-06-11"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "adhik"
+rule_id = "ekadashi_parama"
+hi = "कमला (अधिक) एकादशी व्रतम् (कृष्ण पक्ष)"
+gu = "કમલા (અધિક) એકાદશી વ્રત (કૃષ્ણ પક્ષ)"
+en = "Kamala (adhik) Ekadashi vrat (krishna paksha)"
+pdf_page = 9
+status = "needs_review"
+
+[[day]]
+date = "2026-06-15"
+month_hi = "अधिक ज्येष्ठ"
+paksha = "krishna"
+tithi = 30
+kind = "niyam"
+recurrence = "adhik"
+hi = "सोमवती अमावस योग प्रातः ८:२५ तक, पुण्यदिनम्; पुरुषोत्तम मास की समाप्ति"
+gu = "સોમવતી અમાસ યોગ સવારે ૮:૨૫ સુધી, પુણ્યદિન; પુરુષોત્તમ માસની સમાપ્તિ"
+en = "Somvati Amavasya yoga until 08:25, punya day; end of Purushottam month"
+time = "08:25"
+pdf_page = 9
+status = "needs_review"
+
+[[day]]
+date = "2026-06-19"
+month_hi = "निज ज्येष्ठ"
+paksha = "shukla"
+tithi = 5
+kind = "seva"
+recurrence = "annual"
+hi = "श्री के नाव को मनोरथ"
+gu = "શ્રીનો નાવ મનોરથ"
+en = "Naav (boat) manorath of Shri"
+pdf_page = 10
+status = "needs_review"
+
+[[day]]
+date = "2026-06-24"
+month_hi = "निज ज्येष्ठ"
+paksha = "shukla"
+tithi = 10
+kind = "utsav"
+recurrence = "annual"
+rule_id = "ganga_dussehra"
+hi = "गंगादशमी (गंगादशहरा), श्री यमुनाजी को उत्सव"
+gu = "ગંગા દશમી (ગંગા દશેરા), શ્રી યમુનાજીનો ઉત્સવ"
+en = "Ganga Dashmi (Ganga Dussehra), utsav of Shri Yamunaji"
+pdf_page = 10
+status = "needs_review"
+
+[[day]]
+date = "2026-06-25"
+month_hi = "निज ज्येष्ठ"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_nirjala"
+hi = "निर्जला एकादशी व्रतम्"
+gu = "નિર્જલા એકાદશી વ્રત"
+en = "Nirjala Ekadashi vrat"
+pdf_page = 10
+status = "needs_review"
+
+[[day]]
+date = "2026-06-27"
+month_hi = "निज ज्येष्ठ"
+paksha = "shukla"
+tithi = 13
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित श्री गिरधारीजी महाराज को उत्सव (१८००); स्नान का जल भरना, सांझ को अधिवासन"
+gu = "તિલકાયિત શ્રી ગિરધારીજી મહારાજનો ઉત્સવ (સં. ૧૮૦૦); સ્નાનનું જળ ભરવું, સાંજે અધિવાસન"
+en = "Utsav of Tilkayat Shri Girdharji Maharaj (VS 1800); filling the snan water, adhivasan in the evening"
+pdf_page = 10
+status = "needs_review"
+
+[[day]]
+date = "2026-06-28"
+month_hi = "निज ज्येष्ठ"
+paksha = "shukla"
+tithi = 14
+kind = "utsav"
+recurrence = "annual"
+hi = "ज्येष्ठाभिषेक (स्नान यात्रा)"
+gu = "જ્યેષ્ઠાભિષેક (સ્નાન યાત્રા)"
+en = "Jyeshthabhishek (Snan Yatra)"
+pdf_page = 10
+status = "needs_review"
+
+[[day]]
+date = "2026-07-11"
+month_hi = "आषाढ़ (गु. निज ज्येष्ठ)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_yogini"
+hi = "योगिनी एकादशी व्रतम्"
+gu = "યોગિની એકાદશી વ્રત"
+en = "Yogini Ekadashi vrat"
+pdf_page = 11
+status = "needs_review"
+
+[[day]]
+date = "2026-07-14"
+month_hi = "आषाढ़ (गु. निज ज्येष्ठ)"
+paksha = "krishna"
+tithi = 30
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित बड़े श्री गिरधारीजी महाराज को उत्सव (१८२५)"
+gu = "તિલકાયિત મોટા શ્રી ગિરધારીજી મહારાજનો ઉત્સવ (સં. ૧૮૨૫)"
+en = "Utsav of Tilkayat Bade Shri Girdharji Maharaj (VS 1825)"
+pdf_page = 11
+status = "needs_review"
+
+[[day]]
+date = "2026-07-15"
+month_hi = "आषाढ़"
+paksha = "shukla"
+tithi = 1
+kind = "utsav"
+recurrence = "annual"
+rule_id = "rath_yatra"
+hi = "रथयात्रा"
+gu = "રથયાત્રા"
+en = "Rath Yatra"
+pdf_page = 12
+status = "needs_review"
+
+[[day]]
+date = "2026-07-18"
+month_hi = "आषाढ़"
+paksha = "shukla"
+tithi = 5
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री द्वारकाधीशजी को पाटोत्सवः"
+gu = "શ્રી દ્વારકાધીશજીનો પાટોત્સવ"
+en = "Patotsav of Shri Dwarkadhishji"
+pdf_page = 12
+status = "needs_review"
+
+[[day]]
+date = "2026-07-19"
+month_hi = "आषाढ़"
+paksha = "shukla"
+tithi = 6
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित श्री गोविन्दजी महाराज और श्री इन्द्रदमनजी (श्री राकेशजी) महाराज का गादी बिराजना (२०५७)"
+gu = "તિલકાયિત શ્રી ગોવિંદજી મહારાજ અને શ્રી ઇન્દ્રદમનજી (શ્રી રાકેશજી) મહારાજનું ગાદીએ બિરાજવું (સં. ૨૦૫૭)"
+en = "Accession (gaadi) of Tilkayat Shri Govindji Maharaj and of Shri Indradamanji (Shri Rakeshji) Maharaj (VS 2057)"
+pdf_page = 12
+status = "needs_review"
+
+[[day]]
+date = "2026-07-24"
+month_hi = "आषाढ़"
+paksha = "shukla"
+tithi = 10
+kind = "utsav"
+recurrence = "annual"
+hi = "बैंगन दशमी"
+gu = "રીંગણ દશમી"
+en = "Baingan Dashami"
+pdf_page = 12
+status = "needs_review"
+
+[[day]]
+date = "2026-07-25"
+month_hi = "आषाढ़"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_devshayani"
+hi = "देवशयनी एकादशी व्रतम्; चातुर्मास्य नियमारम्भः"
+gu = "દેવશયની એકાદશી વ્રત; ચાતુર્માસ્ય નિયમ આરંભ"
+en = "Devshayani Ekadashi vrat; start of Chaturmas niyams"
+pdf_page = 12
+status = "needs_review"
+
+[[day]]
+date = "2026-07-29"
+month_hi = "आषाढ़"
+paksha = "shukla"
+tithi = 15
+kind = "niyam"
+recurrence = "annual"
+hi = "पर्वात्मक उत्सव, चातुर्मास्य नियमारम्भः (एकादशी न हो पाए तो द्वादशी या पूर्णिमा, पूर्णिमा मुख्य)"
+gu = "પર્વાત્મક ઉત્સવ, ચાતુર્માસ્ય નિયમ આરંભ (એકાદશીએ ન થયો હોય તો દ્વાદશી કે પૂનમે, પૂનમ મુખ્ય)"
+en = "Parvatmak utsav, Chaturmas niyams begin (if missed on Ekadashi, Dwadashi or Purnima; Purnima is the main day)"
+pdf_page = 12
+status = "needs_review"
+
+[[day]]
+date = "2026-07-30"
+month_hi = "श्रावण (गु. आषाढ़)"
+paksha = "krishna"
+tithi = 1
+kind = "seva"
+recurrence = "annual"
+hi = "हिन्दोलारम्भः"
+gu = "હિંડોળા આરંભ"
+en = "Start of Hindola (swing) seva"
+pdf_page = 13
+status = "needs_review"
+
+[[day]]
+date = "2026-08-02"
+month_hi = "श्रावण (गु. आषाढ़)"
+paksha = "krishna"
+tithi = 4
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री चन्द्रमाजी को पाटोत्सवः"
+gu = "શ્રી ચંદ્રમાજીનો પાટોત્સવ"
+en = "Patotsav of Shri Chandramaji"
+pdf_page = 13
+status = "needs_review"
+
+[[day]]
+date = "2026-08-06"
+month_hi = "श्रावण (गु. आषाढ़)"
+paksha = "krishna"
+tithi = 8
+kind = "utsav"
+recurrence = "annual"
+hi = "जन्माष्टमी की बधाई का आरम्भ"
+gu = "જન્માષ્ટમીની વધાઈનો આરંભ"
+en = "Start of the Janmashtami badhai"
+pdf_page = 13
+status = "needs_review"
+
+[[day]]
+date = "2026-08-08"
+month_hi = "श्रावण (गु. आषाढ़)"
+paksha = "krishna"
+tithi = 10
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित श्री गोवर्द्धनेश जी महाराज को उत्सव, हाण्डी उत्सव (१७६३)"
+gu = "તિલકાયિત શ્રી ગોવર્ધનેશજી મહારાજનો ઉત્સવ, હાંડી ઉત્સવ (સં. ૧૭૬૩)"
+en = "Utsav of Tilkayat Shri Govardhaneshji Maharaj, Handi utsav (VS 1763)"
+pdf_page = 13
+status = "needs_review"
+
+[[day]]
+date = "2026-08-09"
+month_hi = "श्रावण (गु. आषाढ़)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_kamika"
+hi = "कामिका एकादशी व्रतम्"
+gu = "કામિકા એકાદશી વ્રત"
+en = "Kamika Ekadashi vrat"
+pdf_page = 13
+status = "needs_review"
+
+[[day]]
+date = "2026-08-12"
+month_hi = "श्रावण (गु. आषाढ़)"
+paksha = "krishna"
+tithi = 30
+kind = "utsav"
+recurrence = "annual"
+hi = "हरियाली अमावस"
+gu = "હરિયાળી અમાસ"
+en = "Hariyali Amavasya"
+pdf_page = 13
+status = "needs_review"
+
+[[day]]
+date = "2026-08-15"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 3
+kind = "utsav"
+recurrence = "annual"
+hi = "ठकुरानी तीज, मधुस्रवा"
+gu = "ઠકુરાણી ત્રીજ, મધુશ્રવા"
+en = "Thakurani Teej, Madhushrava"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-17"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 5
+kind = "utsav"
+recurrence = "annual"
+hi = "नाग पंचमी (शुक्ल पक्ष)"
+gu = "નાગ પંચમી (શુક્લ પક્ષ)"
+en = "Nag Panchami (shukla paksha)"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-21"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 9
+kind = "utsav"
+recurrence = "annual"
+hi = "सात स्वरूप को उत्सव (नित्य लीलास्थ गो. तिलकायित श्री गोविन्दलालजी कृत)"
+gu = "સાત સ્વરૂપનો ઉત્સવ (નિત્ય લીલાસ્થ ગો. તિલકાયિત શ્રી ગોવિંદલાલજી કૃત)"
+en = "Utsav of the seven svarups (instituted by Goswami Tilkayat Shri Govindlalji)"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-24"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 12
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_shravana_putrada"
+hi = "पुत्रदा एकादशी व्रतम्; पवित्रारोपण प्रातः श्रृंगार में"
+gu = "પુત્રદા એકાદશી વ્રત; પવિત્રારોપણ સવારે શૃંગારમાં"
+en = "Putrada Ekadashi vrat; Pavitraropan in the morning shringar"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-25"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 12
+kind = "utsav"
+recurrence = "annual"
+hi = "गुरुजनों को पवित्रा धरावना"
+gu = "ગુરુજનોને પવિત્રા ધરાવવી"
+en = "Offering the pavitra to gurus"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-26"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 13
+kind = "utsav"
+recurrence = "annual"
+hi = "ऋग्वेदियों की श्रावणी"
+gu = "ઋગ્વેદીઓની શ્રાવણી"
+en = "Shravani of Rigvedis"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-27"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 14
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री विट्ठलेशराय जी महाराज को उत्सव (१६५७); यजुर्वेदी तथा अथर्ववेदियों की श्रावणी"
+gu = "શ્રી વિઠ્ઠલેશરાયજી મહારાજનો ઉત્સવ (સં. ૧૬૫૭); યજુર્વેદી અને અથર્વવેદીઓની શ્રાવણી"
+en = "Utsav of Shri Vitthaleshrayji Maharaj (VS 1657); Shravani of Yajurvedis and Atharvavedis"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-28"
+month_hi = "श्रावण"
+paksha = "shukla"
+tithi = 15
+kind = "utsav"
+recurrence = "annual"
+rule_id = "raksha_bandhan"
+hi = "रक्षाबन्धन प्रातः श्रृंगार में, प्रातः ६:४९ पूर्व; श्री दामोदरजी महाराज को उत्सव (१६३२)"
+gu = "રક્ષાબંધન સવારે શૃંગારમાં, સવારે ૬:૪૯ પહેલાં; શ્રી દામોદરજી મહારાજનો ઉત્સવ (સં. ૧૬૩૨)"
+en = "Raksha Bandhan in the morning shringar, before 06:49; utsav of Shri Damodarji Maharaj (VS 1632)"
+time = "06:49"
+pdf_page = 14
+status = "needs_review"
+
+[[day]]
+date = "2026-08-29"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 1
+kind = "janmotsav"
+recurrence = "annual"
+hi = "गोस्वामी तिलकायित श्री गोवर्द्धनलालजी महाराज को उत्सव (१६१७), हेम हिन्दोला"
+gu = "ગોસ્વામી તિલકાયિત શ્રી ગોવર્ધનલાલજી મહારાજનો ઉત્સવ (સં. ૧૬૧૭), હેમ હિંડોળા"
+en = "Utsav of Goswami Tilkayat Shri Govardhanlalji Maharaj (VS 1617), Hem Hindola"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-08-31"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 3
+kind = "utsav"
+recurrence = "annual"
+hi = "कज्जली तीज; हिन्दोला विजय सायं संध्या में"
+gu = "કજળી ત્રીજ; હિંડોળા વિજય સાંજે સંધ્યામાં"
+en = "Kajjali Teej; Hindola Vijay in the evening sandhya"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-03"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 7
+kind = "utsav"
+recurrence = "annual"
+hi = "शयन में षष्ठी को उत्सव; विष्णुस्वामि प्राकट्योत्सव"
+gu = "શયનમાં ષષ્ઠીનો ઉત્સવ; વિષ્ણુસ્વામી પ્રાકટ્યોત્સવ"
+en = "Shashthi utsav at shayan; Vishnuswami prakatyotsav"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-04"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 8
+kind = "vrat"
+recurrence = "annual"
+rule_id = "janmashtami"
+hi = "जन्माष्टमी व्रतम्"
+gu = "જન્માષ્ટમી વ્રત"
+en = "Janmashtami vrat"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-05"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 9
+kind = "utsav"
+recurrence = "annual"
+hi = "नन्द महोत्सव"
+gu = "નંદ મહોત્સવ"
+en = "Nand Mahotsav"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-07"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_aja"
+hi = "अजा एकादशी व्रतम्"
+gu = "અજા એકાદશી વ્રત"
+en = "Aja Ekadashi vrat"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-10"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 14
+kind = "janmotsav"
+recurrence = "annual"
+hi = "काका वल्लभजी को उत्सव (१७०३)"
+gu = "કાકા વલ્લભજીનો ઉત્સવ (સં. ૧૭૦૩)"
+en = "Utsav of Kaka Vallabhji (VS 1703)"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-11"
+month_hi = "भाद्रपद (गु. श्रावण)"
+paksha = "krishna"
+tithi = 30
+kind = "utsav"
+recurrence = "annual"
+hi = "कुशग्रहणी अमावस"
+gu = "કુશગ્રહણી અમાસ"
+en = "Kushagrahani Amavasya"
+pdf_page = 15
+status = "needs_review"
+
+[[day]]
+date = "2026-09-12"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 1
+kind = "utsav"
+recurrence = "annual"
+hi = "राधाष्टमी की बधाई का आरम्भ"
+gu = "રાધાષ્ટમીની વધાઈનો આરંભ"
+en = "Start of the Radhashtami badhai"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-13"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 2
+kind = "utsav"
+recurrence = "annual"
+hi = "सामवेदियों की श्रावणी"
+gu = "સામવેદીઓની શ્રાવણી"
+en = "Shravani of Samavedis"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-14"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 3
+kind = "utsav"
+recurrence = "annual"
+rule_id = "ganesh_chaturthi"
+hi = "गणेश चतुर्थी"
+gu = "ગણેશ ચતુર્થી"
+en = "Ganesh Chaturthi"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-16"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 5
+kind = "utsav"
+recurrence = "annual"
+rule_id = "rishi_pancham"
+hi = "ऋषिपंचमी; द्वितीय स्वरूपोत्सव"
+gu = "ઋષિ પંચમી; દ્વિતીય સ્વરૂપોત્સવ"
+en = "Rishi Panchami; second-svarup utsav"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-17"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 6
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित श्री विट्ठलेशजी महाराज को उत्सव (१७४४)"
+gu = "તિલકાયિત શ્રી વિઠ્ઠલેશજી મહારાજનો ઉત્સવ (સં. ૧૭૪૪)"
+en = "Utsav of Tilkayat Shri Vitthaleshji Maharaj (VS 1744)"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-19"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 8
+kind = "utsav"
+recurrence = "annual"
+rule_id = "radhashtami"
+hi = "राधाष्टमी"
+gu = "રાધાષ્ટમી"
+en = "Radhashtami"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-22"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_parivartini"
+hi = "परिवर्तिनी (दान) एकादशी व्रतम्; श्री पुरुषोत्तमजी महाराज को उत्सव (१७१४); वामन द्वादशी; विष्णु शृंखल योग"
+gu = "પરિવર્તિની (દાન) એકાદશી વ્રત; શ્રી પુરુષોત્તમજી મહારાજનો ઉત્સવ (સં. ૧૭૧૪); વામન દ્વાદશી; વિષ્ણુ શૃંખલ યોગ"
+en = "Parivartini (Dan) Ekadashi vrat; utsav of Shri Purushottamji Maharaj (VS 1714); Vaman Dwadashi; Vishnu Shrinkhal yoga"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-26"
+month_hi = "भाद्रपद"
+paksha = "shukla"
+tithi = 15
+kind = "seva"
+recurrence = "annual"
+hi = "सांझी को आरम्भः"
+gu = "સાંઝીનો આરંભ"
+en = "Start of Sanjhi"
+pdf_page = 16
+status = "needs_review"
+
+[[day]]
+date = "2026-09-27"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 1
+kind = "niyam"
+recurrence = "annual"
+rule_id = "pitru_paksha_start"
+hi = "श्राद्ध पक्ष का आरम्भ"
+gu = "શ્રાદ્ધ પક્ષનો આરંભ"
+en = "Start of Shraddha paksha"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-01"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 5
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री हरिरायजी को उत्सव (१६४७)"
+gu = "શ્રી હરિરાયજીનો ઉત્સવ (સં. ૧૬૪૭)"
+en = "Utsav of Shri Harirayji (VS 1647)"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-03"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 7
+kind = "janmotsav"
+recurrence = "occasional"
+hi = "श्री गोपीनाथजी के पुत्र श्री पुरुषोत्तमजी को उत्सव (१५८७); अष्टमी का क्षय होने से आज"
+gu = "શ્રી ગોપીનાથજીના પુત્ર શ્રી પુરુષોત્તમજીનો ઉત્સવ (સં. ૧૫૮૭); અષ્ટમીનો ક્ષય હોવાથી આજે"
+en = "Utsav of Shri Purushottamji, son of Shri Gopinathji (VS 1587); held today because Ashtami is a kshaya tithi"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-06"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_indira"
+hi = "इन्दिरा एकादशी व्रतम् (महादान)"
+gu = "ઇન્દિરા એકાદશી વ્રત (મહાદાન)"
+en = "Indira Ekadashi vrat (maha-daan)"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-07"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 12
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री महाप्रभुजी के ज्येष्ठ पुत्र श्री गोपीनाथजी को उत्सव (१५६७)"
+gu = "શ્રી મહાપ્રભુજીના જ્યેષ્ઠ પુત્ર શ્રી ગોપીનાથજીનો ઉત્સવ (સં. ૧૫૬૭)"
+en = "Utsav of Shri Gopinathji, eldest son of Shri Mahaprabhuji (VS 1567)"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-08"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 13
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री गुसांईजी के तीसरे लाल श्री बालकृष्णजी को उत्सव (१६०६)"
+gu = "શ્રી ગુસાંઈજીના ત્રીજા લાલ શ્રી બાલકૃષ્ણજીનો ઉત્સવ (સં. ૧૬૦૬)"
+en = "Utsav of Shri Balkrishnaji, third son of Shri Gusainji (VS 1606)"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-10"
+month_hi = "आश्विन (गु. भाद्रपद)"
+paksha = "krishna"
+tithi = 30
+kind = "utsav"
+recurrence = "annual"
+rule_id = "sarva_pitru_amavasya"
+hi = "सर्वपितृ अमावस्या; कोट की आरती और सांझी की समाप्ति"
+gu = "સર્વપિતૃ અમાસ; કોટની આરતી અને સાંઝીની સમાપ્તિ"
+en = "Sarvapitru Amavasya; kot ki aarti and end of Sanjhi"
+pdf_page = 17
+status = "needs_review"
+
+[[day]]
+date = "2026-10-11"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 1
+kind = "utsav"
+recurrence = "annual"
+rule_id = "navratri"
+hi = "मातामह श्राद्ध; नवरात्रारम्भः"
+gu = "માતામહ શ્રાદ્ધ; નવરાત્રિ આરંભ"
+en = "Matamah shraddha; start of Navratri"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-14"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 4
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री दामोदरजी (दाऊजी) महाराज को उत्सव, दुहेरा मनोरथ (१८५४)"
+gu = "શ્રી દામોદરજી (દાઉજી) મહારાજનો ઉત્સવ, દુહેરા મનોરથ (સં. ૧૮૫૪)"
+en = "Utsav of Shri Damodarji (Dauji) Maharaj, Duhera manorath (VS 1854)"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-17"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 7
+kind = "utsav"
+recurrence = "annual"
+hi = "सरस्वती पूजनारम्भः"
+gu = "સરસ્વતી પૂજન આરંભ"
+en = "Start of Saraswati puja"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-20"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 9
+kind = "utsav"
+recurrence = "annual"
+rule_id = "dussehra"
+hi = "दशहरा (विजयदशमी); सरस्वती विसर्जनम्"
+gu = "દશેરા (વિજયાદશમી); સરસ્વતી વિસર્જન"
+en = "Dussehra (Vijayadashami); Saraswati visarjan"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-21"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 10
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री गिरधरजी के प्रथम लालजी श्री मुरलीधरजी को उत्सव"
+gu = "શ્રી ગિરધરજીના પ્રથમ લાલજી શ્રી મુરલીધરજીનો ઉત્સવ"
+en = "Utsav of Shri Muralidharji, first son of Shri Girdharji"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-22"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_papankusha"
+hi = "पाशांकुशा एकादशी व्रतम्"
+gu = "પાશાંકુશા એકાદશી વ્રત"
+en = "Pashankusha Ekadashi vrat"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-24"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 13
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री बालकृष्णजी को पाटोत्सवः"
+gu = "શ્રી બાલકૃષ્ણજીનો પાટોત્સવ"
+en = "Patotsav of Shri Balkrishnaji"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-25"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 14
+kind = "utsav"
+recurrence = "annual"
+rule_id = "sharad_purnima"
+hi = "शरद पूर्णिमा (रासोत्सवः)"
+gu = "શરદ પૂનમ (રાસોત્સવ)"
+en = "Sharad Purnima (Rasotsav)"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-10-26"
+month_hi = "आश्विन"
+paksha = "shukla"
+tithi = 15
+kind = "niyam"
+recurrence = "annual"
+hi = "कार्तिक स्नानारम्भः"
+gu = "કાર્તિક સ્નાન આરંભ"
+en = "Start of Kartik snan"
+pdf_page = 18
+status = "needs_review"
+
+[[day]]
+date = "2026-11-05"
+month_hi = "कार्तिक (गु. आश्विन)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_rama"
+hi = "रमा एकादशी व्रतम्"
+gu = "રમા એકાદશી વ્રત"
+en = "Rama Ekadashi vrat"
+pdf_page = 19
+status = "needs_review"
+
+[[day]]
+date = "2026-11-07"
+month_hi = "कार्तिक (गु. आश्विन)"
+paksha = "krishna"
+tithi = 13
+kind = "utsav"
+recurrence = "annual"
+rule_id = "dhanteras"
+hi = "धनतेरस"
+gu = "ધનતેરસ"
+en = "Dhanteras"
+pdf_page = 19
+status = "needs_review"
+
+[[day]]
+date = "2026-11-08"
+month_hi = "कार्तिक (गु. आश्विन)"
+paksha = "krishna"
+tithi = 14
+kind = "utsav"
+recurrence = "annual"
+rule_id = "diwali"
+hi = "रूप चतुर्दशी (अभ्यंग), दीपावली (दीपोत्सव), हटड़ी (गोकर्ण जागरणम्), कान जगाई"
+gu = "રૂપ ચતુર્દશી (અભ્યંગ), દીપાવલી (દીપોત્સવ), હટડી (ગોકર્ણ જાગરણ), કાન જગાઈ"
+en = "Roop Chaturdashi (abhyang), Deepavali (deepotsav), Hatdi (Gokarn jagaran), Kaan Jagai"
+pdf_page = 19
+status = "needs_review"
+
+[[day]]
+date = "2026-11-09"
+month_hi = "कार्तिक (गु. आश्विन)"
+paksha = "krishna"
+tithi = 30
+kind = "utsav"
+recurrence = "annual"
+rule_id = "bestu_varas"
+hi = "अन्नकूटोत्सवः, गोवर्द्धन पूजा; सोमवती अमावस्या योग १२:३२ तक"
+gu = "અન્નકૂટોત્સવ, ગોવર્ધન પૂજા; સોમવતી અમાસ યોગ ૧૨:૩૨ સુધી"
+en = "Annakut utsav, Govardhan puja; Somvati Amavasya yoga until 12:32"
+time = "12:32"
+pdf_page = 19
+status = "needs_review"
+
+[[day]]
+date = "2026-11-10"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 1
+kind = "niyam"
+recurrence = "annual"
+hi = "गुर्जराणां २०८३ वर्षारम्भः"
+gu = "ગુજરાતીઓનું વિ.સં. ૨૦૮૩ નવું વર્ષ"
+en = "Gujarati new year, VS 2083"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-11"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 2
+kind = "utsav"
+recurrence = "annual"
+rule_id = "bhai_bij"
+hi = "यम द्वितीया (भाईदूज)"
+gu = "યમ દ્વિતીયા (ભાઈબીજ)"
+en = "Yama Dwitiya (Bhai Dooj)"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-16"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 7
+kind = "utsav"
+recurrence = "annual"
+hi = "श्री नवनीत प्रभु के व्रज में पधारने का विशेष उत्सव (गो. तिलकायित श्री इन्द्रदमनजी कृत, २०६३)"
+gu = "શ્રી નવનીત પ્રભુના વ્રજમાં પધારવાનો વિશેષ ઉત્સવ (ગો. તિલકાયિત શ્રી ઇન્દ્રદમનજી કૃત, સં. ૨૦૬૩)"
+en = "Special utsav of Shri Navneet Prabhu's arrival in Vraj (instituted by Goswami Tilkayat Shri Indradamanji, VS 2063)"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-17"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 8
+kind = "utsav"
+recurrence = "annual"
+hi = "गोपाष्टमी"
+gu = "ગોપાષ્ટમી"
+en = "Gopashtami"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-18"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 9
+kind = "utsav"
+recurrence = "annual"
+hi = "अक्षयनवमी, कृतयुगादि, कूष्माण्डदानम्"
+gu = "અક્ષય નવમી, કૃતયુગાદિ, કૂષ્માંડ દાન"
+en = "Akshaya Navami, Kritayugadi, pumpkin donation"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-21"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 12
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_prabodhini"
+hi = "प्रबोधिनी एकादशी व्रतम्; देवोत्थापन सायं संध्या में; श्री गिरधरजी को उत्सव (१५६७), श्री रघुनाथजी को उत्सव (१६११)"
+gu = "પ્રબોધિની એકાદશી વ્રત; દેવોત્થાપન સાંજે સંધ્યામાં; શ્રી ગિરધરજીનો ઉત્સવ (સં. ૧૫૬૭), શ્રી રઘુનાથજીનો ઉત્સવ (સં. ૧૬૧૧)"
+en = "Prabodhini Ekadashi vrat; Devotthapan in the evening sandhya; utsavs of Shri Girdharji (VS 1567) and Shri Raghunathji (VS 1611)"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-23"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 14
+kind = "janmotsav"
+recurrence = "annual"
+hi = "तिलकायित श्री गोविन्दजी को उत्सव (१८७६)"
+gu = "તિલકાયિત શ્રી ગોવિંદજીનો ઉત્સવ (સં. ૧૮૭૬)"
+en = "Utsav of Tilkayat Shri Govindji (VS 1876)"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-24"
+month_hi = "कार्तिक"
+paksha = "shukla"
+tithi = 15
+kind = "niyam"
+recurrence = "annual"
+hi = "चार स्वरूप को उत्सव; चातुर्मास्य तथा कार्तिक नियमों की समाप्ति; गोपमासारम्भः"
+gu = "ચાર સ્વરૂપનો ઉત્સવ; ચાતુર્માસ્ય અને કાર્તિક નિયમની સમાપ્તિ; ગોપમાસ આરંભ"
+en = "Utsav of the four svarups; end of Chaturmas and Kartik niyams; start of Gopmas"
+pdf_page = 20
+status = "needs_review"
+
+[[day]]
+date = "2026-11-27"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 3
+kind = "utsav"
+recurrence = "occasional"
+hi = "छः स्वरूप को उत्सव (गो. तिलकायित श्री दाऊजी कृत); चतुर्थी का क्षय होने से आज"
+gu = "છ સ્વરૂપનો ઉત્સવ (ગો. તિલકાયિત શ્રી દાઉજી કૃત); ચતુર્થીનો ક્ષય હોવાથી આજે"
+en = "Utsav of the six svarups (instituted by Tilkayat Shri Dauji); held today because Chaturthi is a kshaya tithi"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-01"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 8
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री गुसाईंजी के दूसरे लालजी श्री गोविन्दरायजी को उत्सव (१५९६)"
+gu = "શ્રી ગુસાંઈજીના બીજા લાલજી શ્રી ગોવિંદરાયજીનો ઉત્સવ (સં. ૧૫૯૬)"
+en = "Utsav of Shri Govindrayji, second son of Shri Gusainji (VS 1596)"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-03"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 10
+kind = "seva"
+recurrence = "annual"
+hi = "घटा को आरम्भ (हरिघटा)"
+gu = "ઘટાનો આરંભ (હરિઘટા)"
+en = "Start of Ghata seva (Hari ghata)"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-04"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_utpanna"
+hi = "उत्पत्ति एकादशी व्रतम्"
+gu = "ઉત્પત્તિ એકાદશી વ્રત"
+en = "Utpatti Ekadashi vrat"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-05"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 12
+kind = "utsav"
+recurrence = "annual"
+hi = "श्री नवनीत प्रभु को व्रज से नाथद्वारा निज मंदिर में पधारने का उत्सव (२०६३)"
+gu = "શ્રી નવનીત પ્રભુને વ્રજથી નાથદ્વારા નિજ મંદિરમાં પધરાવવાનો ઉત્સવ (સં. ૨૦૬૩)"
+en = "Utsav of Shri Navneet Prabhu's arrival from Vraj in the Nathdwara nij mandir (VS 2063)"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-06"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 13
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री गुसाईंजी के सातवे लाल श्री घनश्यामजी को उत्सव (१६२८)"
+gu = "શ્રી ગુસાંઈજીના સાતમા લાલ શ્રી ઘનશ્યામજીનો ઉત્સવ (સં. ૧૬૨૮)"
+en = "Utsav of Shri Ghanshyamji, seventh son of Shri Gusainji (VS 1628)"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-08"
+month_hi = "मार्गशीर्ष (गु. कार्तिक)"
+paksha = "krishna"
+tithi = 30
+kind = "seva"
+recurrence = "annual"
+hi = "श्यामघटा"
+gu = "શ્યામ ઘટા"
+en = "Shyam ghata"
+pdf_page = 21
+status = "needs_review"
+
+[[day]]
+date = "2026-12-11"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 2
+kind = "seva"
+recurrence = "annual"
+hi = "दूज को चन्दा"
+gu = "બીજનો ચંદા"
+en = "Chanda of the second day"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-14"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 5
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री मदनमोहनजी को पाटोत्सवः"
+gu = "શ્રી મદનમોહનજીનો પાટોત્સવ"
+en = "Patotsav of Shri Madanmohanji"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-16"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 7
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री गुसांईजी के चतुर्थ लालजी श्री गोकुलनाथजी को उत्सव (१६०८); धनुर्मासारम्भ प्रातः १०:२५ से"
+gu = "શ્રી ગુસાંઈજીના ચોથા લાલજી શ્રી ગોકુળનાથજીનો ઉત્સવ (સં. ૧૬૦૮); ધનુર્માસ આરંભ સવારે ૧૦:૨૫થી"
+en = "Utsav of Shri Gokulnathji, fourth son of Shri Gusainji (VS 1608); Dhanurmas starts from 10:25"
+time = "10:25"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-17"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 8
+kind = "utsav"
+recurrence = "annual"
+hi = "सात स्वरूप को उत्सव (श्री गोवर्द्धनेशजी कृत)"
+gu = "સાત સ્વરૂપનો ઉત્સવ (શ્રી ગોવર્ધનેશજી કૃત)"
+en = "Utsav of the seven svarups (instituted by Shri Govardhaneshji)"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-18"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 9
+kind = "utsav"
+recurrence = "annual"
+hi = "श्री गुसाईंजी के उत्सव की बधाई; लालघटा"
+gu = "શ્રી ગુસાંઈજીના ઉત્સવની વધાઈ; લાલ ઘટા"
+en = "Badhai for Shri Gusainji's utsav; Lal ghata"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-20"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_mokshada"
+hi = "मोक्षदा एकादशी व्रतम्"
+gu = "મોક્ષદા એકાદશી વ્રત"
+en = "Mokshada Ekadashi vrat"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-23"
+month_hi = "मार्गशीर्ष"
+paksha = "shukla"
+tithi = 14
+kind = "niyam"
+recurrence = "occasional"
+hi = "छप्पन भोग बलदेवजी को उत्सव (कुछ मानते हैं); गोपमास की समाप्ति; पूर्णिमा का क्षय होने से आज"
+gu = "છપ્પન ભોગ બળદેવજીનો ઉત્સવ (કેટલાક માને છે); ગોપમાસની સમાપ્તિ; પૂનમનો ક્ષય હોવાથી આજે"
+en = "Chhappan bhog, Baldevji utsav (observed by some); end of Gopmas; held today because Purnima is a kshaya tithi"
+pdf_page = 22
+status = "needs_review"
+
+[[day]]
+date = "2026-12-24"
+month_hi = "पौष (गु. मार्गशीर्ष)"
+paksha = "krishna"
+tithi = 1
+kind = "janmotsav"
+recurrence = "annual"
+hi = "नित्य लीलास्थ गो. तिलक श्री दाऊजी (श्री राजीवजी) महाराज को उत्सव (२००५)"
+gu = "નિત્ય લીલાસ્થ ગો. તિલક શ્રી દાઉજી (શ્રી રાજીવજી) મહારાજનો ઉત્સવ (સં. ૨૦૦૫)"
+en = "Utsav of Goswami Tilak Shri Dauji (Shri Rajivji) Maharaj (VS 2005)"
+pdf_page = 23
+status = "needs_review"
+
+[[day]]
+date = "2026-12-30"
+month_hi = "पौष (गु. मार्गशीर्ष)"
+paksha = "krishna"
+tithi = 7
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री गुसांईजी के ज्येष्ठ पौत्र श्री कल्याणरायजी को उत्सव (१६२५)"
+gu = "શ્રી ગુસાંઈજીના જ્યેષ્ઠ પૌત્ર શ્રી કલ્યાણરાયજીનો ઉત્સવ (સં. ૧૬૨૫)"
+en = "Utsav of Shri Kalyanrayji, eldest grandson of Shri Gusainji (VS 1625)"
+pdf_page = 23
+status = "needs_review"
+
+[[day]]
+date = "2027-01-01"
+month_hi = "पौष (गु. मार्गशीर्ष)"
+paksha = "krishna"
+tithi = 9
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री विट्ठलनाथजी (श्रीगुसाईंजी) को उत्सव (१५७२)"
+gu = "શ્રી વિઠ્ઠલનાથજી (શ્રી ગુસાંઈજી)નો ઉત્સવ (સં. ૧૫૭૨)"
+en = "Utsav of Shri Vitthalnathji (Shri Gusainji) (VS 1572)"
+pdf_page = 23
+status = "needs_review"
+
+[[day]]
+date = "2027-01-03"
+month_hi = "पौष (गु. मार्गशीर्ष)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_saphala"
+hi = "सफला एकादशी व्रतम्; फल का भोग और फलों का दान; तिलकायित श्री गोविन्दजी को उत्सव (१७६६)"
+gu = "સફલા એકાદશી વ્રત; ફળનો ભોગ અને ફળનું દાન; તિલકાયિત શ્રી ગોવિંદજીનો ઉત્સવ (સં. ૧૭૬૬)"
+en = "Saphala Ekadashi vrat; offer and donate fruit; utsav of Tilkayat Shri Govindji (VS 1766)"
+pdf_page = 23
+status = "needs_review"
+
+[[day]]
+date = "2027-01-07"
+month_hi = "पौष (गु. मार्गशीर्ष)"
+paksha = "krishna"
+tithi = 30
+kind = "janmotsav"
+recurrence = "annual"
+hi = "चि. गो. श्री भूपेशकुमारजी (श्री विशाल बावा) का जन्मदिन (२०३७)"
+gu = "ચિ. ગો. શ્રી ભૂપેશકુમારજી (શ્રી વિશાલ બાવા)નો જન્મદિન (સં. ૨૦૩૭)"
+en = "Birthday of Chi. Go. Shri Bhupeshkumarji (Shri Vishal Bava) (VS 2037)"
+pdf_page = 23
+status = "needs_review"
+
+[[day]]
+date = "2027-01-14"
+month_hi = "पौष"
+paksha = "shukla"
+tithi = 6
+kind = "janmotsav"
+recurrence = "annual"
+hi = "नित्य लीलास्थ गो. श्री दामोदरलालजी महाराज को उत्सव (१६५३); भोगी; धनुर्मास की समाप्ति"
+gu = "નિત્ય લીલાસ્થ ગો. શ્રી દામોદરલાલજી મહારાજનો ઉત્સવ (સં. ૧૬૫૩); ભોગી; ધનુર્માસની સમાપ્તિ"
+en = "Utsav of Goswami Shri Damodarlalji Maharaj (VS 1653); Bhogi; end of Dhanurmas"
+pdf_page = 24
+status = "needs_review"
+
+[[day]]
+date = "2027-01-15"
+month_hi = "पौष"
+paksha = "shukla"
+tithi = 7
+kind = "sankranti"
+recurrence = "annual"
+rule_id = "makar_sankranti"
+hi = "मकर संक्रान्ति (उत्तरायण); पुण्यकाल सूर्योदय से दिन के ३:२३ तक, सूर्योदय के पास २ घंटे अति मुख्य; संक्रान्ति प्रवेश १४ जनवरी (वार गुरु) सायं ६:११"
+gu = "મકર સંક્રાંતિ (ઉત્તરાયણ); પુણ્યકાળ સૂર્યોદયથી બપોરે ૩:૨૩ સુધી, સૂર્યોદય પાસેના ૨ કલાક અતિ મુખ્ય; સંક્રાંતિ પ્રવેશ ગુરુવાર ૧૪ જાન્યુઆરી સાંજે ૬:૧૧"
+en = "Makar Sankranti (Uttarayan); punya kaal from sunrise to 15:23, the 2 hours after sunrise most important; stated entry Thursday 14 Jan 18:11"
+time = "18:11"
+pdf_page = 24
+status = "needs_review"
+
+[[day]]
+date = "2027-01-19"
+month_hi = "पौष"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_pausha_putrada"
+hi = "पुत्रदा एकादशी व्रतम्"
+gu = "પુત્રદા એકાદશી વ્રત"
+en = "Putrada Ekadashi vrat"
+pdf_page = 24
+status = "needs_review"
+
+[[day]]
+date = "2027-01-22"
+month_hi = "पौष"
+paksha = "shukla"
+tithi = 15
+kind = "niyam"
+recurrence = "annual"
+hi = "माघ स्नानारम्भः"
+gu = "માઘ સ્નાન આરંભ"
+en = "Start of Magh snan"
+pdf_page = 24
+status = "needs_review"
+
+[[day]]
+date = "2027-01-28"
+month_hi = "माघ (गु. पौष)"
+paksha = "krishna"
+tithi = 7
+kind = "seva"
+recurrence = "annual"
+hi = "पीली घटा"
+gu = "પીળી ઘટા"
+en = "Peeli ghata"
+pdf_page = 25
+status = "needs_review"
+
+[[day]]
+date = "2027-01-29"
+month_hi = "माघ (गु. पौष)"
+paksha = "krishna"
+tithi = 8
+kind = "janmotsav"
+recurrence = "annual"
+hi = "बड़े दामोदरजी (दाऊजी) महाराज को उत्सव (१७११)"
+gu = "મોટા દામોદરજી (દાઉજી) મહારાજનો ઉત્સવ (સં. ૧૭૧૧)"
+en = "Utsav of Bade Damodarji (Dauji) Maharaj (VS 1711)"
+pdf_page = 25
+status = "needs_review"
+
+[[day]]
+date = "2027-02-02"
+month_hi = "माघ (गु. पौष)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_shattila"
+hi = "षट्तिला एकादशी व्रतम्"
+gu = "ષટ્તિલા એકાદશી વ્રત"
+en = "Shattila Ekadashi vrat"
+pdf_page = 25
+status = "needs_review"
+
+[[day]]
+date = "2027-02-10"
+month_hi = "माघ"
+paksha = "shukla"
+tithi = 4
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री मुकुन्दरायजी का पाटोत्सवः"
+gu = "શ્રી મુકુંદરાયજીનો પાટોત્સવ"
+en = "Patotsav of Shri Mukundrayji"
+pdf_page = 26
+status = "needs_review"
+
+[[day]]
+date = "2027-02-11"
+month_hi = "माघ"
+paksha = "shukla"
+tithi = 5
+kind = "utsav"
+recurrence = "annual"
+rule_id = "vasant_panchami"
+hi = "बसन्त पंचमी"
+gu = "વસંત પંચમી"
+en = "Vasant Panchami"
+pdf_page = 26
+status = "needs_review"
+
+[[day]]
+date = "2027-02-17"
+month_hi = "माघ"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_jaya"
+hi = "जया एकादशी व्रतम्"
+gu = "જયા એકાદશી વ્રત"
+en = "Jaya Ekadashi vrat"
+pdf_page = 26
+status = "needs_review"
+
+[[day]]
+date = "2027-02-20"
+month_hi = "माघ"
+paksha = "shukla"
+tithi = 14
+kind = "utsav"
+recurrence = "occasional"
+hi = "माघ स्नान की समाप्ति; होरी डांडो दण्डारोपण (सायं ६:३१ के बाद); धमार का आरम्भ, रोपणी का उत्सव; चतुर्दशी का क्षय होने से आज"
+gu = "માઘ સ્નાનની સમાપ્તિ; હોળી ડાંડો દંડારોપણ (સાંજે ૬:૩૧ પછી); ધમારનો આરંભ, રોપણીનો ઉત્સવ; ચતુર્દશીનો ક્ષય હોવાથી આજે"
+en = "End of Magh snan; Holi danda planting (after 18:31); start of Dhamar, Ropani utsav; held today because Chaturdashi is a kshaya tithi"
+time = "18:31"
+pdf_page = 26
+status = "needs_review"
+
+[[day]]
+date = "2027-02-27"
+month_hi = "फाल्गुन (गु. माघ)"
+paksha = "krishna"
+tithi = 7
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्रीनाथजी को पाटोत्सवः"
+gu = "શ્રીનાથજીનો પાટોત્સવ"
+en = "Patotsav of Shrinathji"
+pdf_page = 27
+status = "needs_review"
+
+[[day]]
+date = "2027-03-04"
+month_hi = "फाल्गुन (गु. माघ)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_vijaya"
+hi = "विजया एकादशी व्रतम्"
+gu = "વિજયા એકાદશી વ્રત"
+en = "Vijaya Ekadashi vrat"
+pdf_page = 27
+status = "needs_review"
+
+[[day]]
+date = "2027-03-08"
+month_hi = "फाल्गुन (गु. माघ)"
+paksha = "krishna"
+tithi = 30
+kind = "punya"
+recurrence = "occasional"
+hi = "सोमवती अमावस योग दोपहर ३:०० बजे तक"
+gu = "સોમવતી અમાસ યોગ બપોરે ૩:૦૦ સુધી"
+en = "Somvati Amavasya yoga until 15:00"
+time = "15:00"
+pdf_page = 27
+status = "needs_review"
+
+[[day]]
+date = "2027-03-15"
+month_hi = "फाल्गुन"
+paksha = "shukla"
+tithi = 7
+kind = "patotsav"
+recurrence = "annual"
+hi = "श्री मथुरेशजी को पाटोत्सवः; गोस्वामी तिलकायित श्री इन्द्रदमनजी (श्री राकेशजी) महाराज को जन्मदिन (२००६)"
+gu = "શ્રી મથુરેશજીનો પાટોત્સવ; ગોસ્વામી તિલકાયિત શ્રી ઇન્દ્રદમનજી (શ્રી રાકેશજી) મહારાજનો જન્મદિન (સં. ૨૦૦૬)"
+en = "Patotsav of Shri Mathureshji; birthday of Goswami Tilkayat Shri Indradamanji (Shri Rakeshji) Maharaj (VS 2006)"
+pdf_page = 28
+status = "needs_review"
+
+[[day]]
+date = "2027-03-16"
+month_hi = "फाल्गुन"
+paksha = "shukla"
+tithi = 8
+kind = "niyam"
+recurrence = "annual"
+hi = "होलिकाष्टकारम्भः"
+gu = "હોલિકાષ્ટક આરંભ"
+en = "Start of Holikashtak"
+pdf_page = 28
+status = "needs_review"
+
+[[day]]
+date = "2027-03-18"
+month_hi = "फाल्गुन"
+paksha = "shukla"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_amalaki"
+hi = "आमलकी (कुंज) एकादशी व्रतम्"
+gu = "આમલકી (કુંજ) એકાદશી વ્રત"
+en = "Amalaki (Kunj) Ekadashi vrat"
+pdf_page = 28
+status = "needs_review"
+
+[[day]]
+date = "2027-03-21"
+month_hi = "फाल्गुन"
+paksha = "shukla"
+tithi = 14
+kind = "utsav"
+recurrence = "annual"
+rule_id = "holika_dahan"
+hi = "होली; होलिका प्रदीपन १५ सोम (२२ मार्च) को भद्रा निवृत्ति (प्रातः ५:१६) के बाद, सूर्योदय (६:३८) से पूर्व"
+gu = "હોળી; હોલિકા પ્રદીપન સોમવાર ૨૨ માર્ચે ભદ્રા નિવૃત્તિ (સવારે ૫:૧૬) પછી, સૂર્યોદય (૬:૩૮) પહેલાં"
+en = "Holi; Holika pradeepan on Monday 22 March after Bhadra ends (05:16) and before sunrise (06:38)"
+time = "05:16"
+pdf_page = 28
+status = "needs_review"
+
+[[day]]
+date = "2027-03-22"
+month_hi = "फाल्गुन"
+paksha = "shukla"
+tithi = 15
+kind = "utsav"
+recurrence = "annual"
+rule_id = "dhuleti"
+hi = "धूलिवन्दन (धुरेण्डी), दोलोत्सव (डोल)"
+gu = "ધૂળેટી (ધુલિવંદન), ડોલોત્સવ"
+en = "Dhulivandan (Dhurendi), Dolotsav (Dol)"
+pdf_page = 28
+status = "needs_review"
+
+[[day]]
+date = "2027-03-29"
+month_hi = "चैत्र (गु. फाल्गुन)"
+paksha = "krishna"
+tithi = 7
+kind = "janmotsav"
+recurrence = "annual"
+hi = "श्री लाल गोविन्दजी (श्री अधिराज बावा) का जन्मदिन (२०७५)"
+gu = "શ્રી લાલ ગોવિંદજી (શ્રી અધિરાજ બાવા)નો જન્મદિન (સં. ૨૦૭૫)"
+en = "Birthday of Shri Lal Govindji (Shri Adhiraj Bava) (VS 2075)"
+pdf_page = 29
+status = "needs_review"
+
+[[day]]
+date = "2027-04-02"
+month_hi = "चैत्र (गु. फाल्गुन)"
+paksha = "krishna"
+tithi = 11
+kind = "ekadashi"
+recurrence = "annual"
+rule_id = "ekadashi_papmochani"
+hi = "पापमोचिनी एकादशी व्रतम्"
+gu = "પાપમોચિની એકાદશી વ્રત"
+en = "Papmochini Ekadashi vrat"
+pdf_page = 29
+status = "needs_review"

@@ -3,6 +3,11 @@
 Notable changes per release. Dates in the calendar data are described in `docs/REVIEW.md`; this file covers the app.
 
 ## Unreleased
+- Pushtimarg - Nathdwara profile (still **needs review**): 26 Ekadashis and 21 utsavs now carry the haveli's own date from the
+  Nathdwara Tippani for VS 2083 (Mar 2026 to Apr 2027), shown beside ISKCON's and our computed date, with the places they
+  disagree. New day-by-day notes (`profiles/pushtimarg-nathdwara-days.json`: Hindi as published, Gujarati and English drafts,
+  how often each kind of day comes round) appear under the profile card. A monthly job re-checks the source and opens a review
+  issue when it changes; it never edits or publishes data. See `docs/tippani.md`.
 - Trust: a "Why this date or time?" link on Today (city and time zone, local date, method, tradition, and a link to how each
   observance is decided); days with no sunrise or sunset (midnight sun, polar night) show "Not available" instead of nominal
   times; browser tests for rapid city switches on Today, Week and Choghadiya and for London daylight-saving days.

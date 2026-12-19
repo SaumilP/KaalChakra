@@ -1,0 +1,41 @@
+name: Tippani watch
+# Once a month, re-read the Nathdwara Tippani pages and PDF (scripts/tippani_watch.py) and compare them with the committed
+# snapshot. If something changed it opens (or comments on) ONE issue labelled `tippani-review` with the differences.
+# It never edits data, opens no pull request and publishes nothing: a haveli reviewer confirms every change first.
+# About 25 polite requests (one every 3 seconds) and one 2.5 MB PDF a month. See docs/tippani.md.
+on:
+  schedule:
+    - cron: "23 5 3 * *" # the 3rd of each month, 05:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: tippani-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare the live Tippani with the snapshot
+        id: watch
+        run: |
+          set +e
+          python3 scripts/tippani_watch.py --full --report tippani-report.md
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 10 ]
+      - name: Open or update the review issue
+        if: steps.watch.outputs.code == '10'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create tippani-review --color FBCA04 --description "Nathdwara Tippani source changed; a haveli reviewer must confirm" 2>/dev/null || true
+          n=$(gh issue list --label tippani-review --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file tippani-report.md
+          else
+            gh issue create --label tippani-review --title "Nathdwara Tippani changed: haveli review needed" --body-file tippani-report.md
+          fi

@@ -326,6 +326,11 @@ pub async fn fetch_profile(id: &str) -> Result<calendar_data::profile::Profile, 
     fetch(format!("/api/v1/profiles/{id}.json")).await
 }
 
+/// Fetch the day-by-day Tippani notes of a profile (`api/v1/profiles/{id}-days.json`).
+pub async fn fetch_profile_days(id: &str) -> Result<calendar_data::profile::DayNotes, String> {
+    fetch(format!("/api/v1/profiles/{id}-days.json")).await
+}
+
 /// Clock text for a time that depends on sunrise or sunset. On polar days (midnight sun or polar night) there is no
 /// real sunrise or sunset, so it says so instead of showing the nominal 06:00 and 18:00 the data carries.
 pub fn sun_clock(lang: Lang, d: &calendar_data::DayRecord, minutes: i32) -> String {

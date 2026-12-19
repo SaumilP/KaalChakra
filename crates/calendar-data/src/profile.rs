@@ -104,3 +104,88 @@ pub struct Profile {
     /// The observances.
     pub entries: Vec<ProfileEntry>,
 }
+
+/// Where a Tippani (haveli calendar) was read from, so the same source can be re-checked later.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TippaniSource {
+    /// Stable id, for example `tippani-nathdwara-vs2083`.
+    pub id: String,
+    /// Publisher, English.
+    pub publisher_en: String,
+    /// Publisher, Gujarati.
+    pub publisher_gu: String,
+    /// Vikram Samvat the booklet covers.
+    pub vikram_samvat: i32,
+    /// First and last date covered (`YYYY-MM-DD`).
+    pub covers_from: String,
+    /// Last date covered.
+    pub covers_to: String,
+    /// Date the source was last read.
+    pub retrieved: String,
+    /// Link to the booklet PDF.
+    pub pdf_url: String,
+    /// SHA-256 of the PDF that was read, to notice a re-issue.
+    pub pdf_sha256: String,
+    /// Month-wise page, Ekadashi list and festival list on the same site.
+    pub month_url: String,
+    /// Ekadashi list page.
+    pub ekadashi_url: String,
+    /// Festival list page.
+    pub festival_url: String,
+    /// Who translated `gu`/`en` (`claude_draft` until a native reader checks).
+    pub translations: String,
+    /// `needs_review` until a haveli reviewer confirms.
+    pub status: String,
+}
+
+/// One note on one day of the Tippani: what the day is and why it matters. `hi` is the booklet's own wording
+/// (shortened); `gu` and `en` are translations.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DayNote {
+    /// `YYYY-MM-DD`.
+    pub date: String,
+    /// Month as the booklet names it (Purnimanta, with the Gujarati month in brackets where they differ).
+    pub month_hi: String,
+    /// `shukla` or `krishna`.
+    pub paksha: String,
+    /// Tithi number in the paksha (30 for Amavasya).
+    pub tithi: u8,
+    /// `ekadashi`, `vrat`, `utsav`, `janmotsav`, `patotsav`, `seva`, `niyam`, `punya`, `sankranti` or `parana`.
+    pub kind: String,
+    /// `annual`, `adhik` (only in an adhik-maas year) or `occasional` (depends on how tithis and yogas fall).
+    pub recurrence: String,
+    /// Engine festival this note is the haveli's version of, when there is one.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub rule_id: String,
+    /// Hindi, as the booklet gives it (shortened).
+    pub hi: String,
+    /// Gujarati translation (draft).
+    pub gu: String,
+    /// English translation (draft).
+    pub en: String,
+    /// Latest time of the parana, `HH:MM`, only where the booklet states one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parana_before: Option<String>,
+    /// A clock time the note states (sankranti, yoga, Bhadra end), `HH:MM`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time: Option<String>,
+    /// `month-page` when the fact is only on the website's month table; absent when read from the PDF.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    /// PDF page the note was read from.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pdf_page: Option<u32>,
+    /// `needs_review` until a haveli reviewer confirms it.
+    pub status: String,
+}
+
+/// The day notes of one Tippani with their source (written as `api/v1/profiles/{id}-days.json`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DayNotes {
+    /// Profile these notes belong to.
+    pub profile: String,
+    /// Where they were read from.
+    pub source: TippaniSource,
+    /// Notes in date order.
+    pub days: Vec<DayNote>,
+}

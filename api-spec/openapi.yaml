@@ -56,6 +56,17 @@ paths:
           content:
             application/json:
               schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/Profile" }
+  /api/v1/profiles/pushtimarg-nathdwara-days.json:
+    get:
+      summary: Nathdwara Tippani day notes (needs_review)
+      description: What each notable day of the Tippani for one Vikram Samvat is, in the booklet's Hindi plus Gujarati and English drafts, with `recurrence` (`annual`, `adhik`, `occasional`) and the source (PDF link and SHA-256) it was read from. Not a verified calendar until `status` is `verified`; a `parana_before` time is present only where the booklet states one.
+      operationId: getPushtimargDays
+      responses:
+        "200":
+          description: Day notes
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/TippaniDays" }
   /api/v1/{city}/today.json:
     get:
       summary: Build day plus six following days (widgets, bots)

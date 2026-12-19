@@ -10,7 +10,7 @@ use panchang::calendar::{lunar_month_at, next_sankranti, LunarMonth};
 use serde::Deserialize;
 
 pub mod profile;
-pub use profile::load_profiles;
+pub use profile::{load_day_notes, load_profiles};
 
 /// Rule files compiled into the crate.
 const SOURCES: [&str; 4] = [
