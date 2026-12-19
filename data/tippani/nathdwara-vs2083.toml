@@ -96,6 +96,7 @@ hi = "श्री यदुनाथजी को उत्सव (१६१५
 gu = "શ્રી યદુનાથજીનો ઉત્સવ (સં. ૧૬૧૫); કેસરી ગણગૌર અને યમુના છઠ"
 en = "Utsav of Shri Yadunathji (VS 1615); Kesari Gangaur and Yamuna Chhath"
 pdf_page = 4
+content = ["shri-yadunathji"]
 status = "needs_review"
 
 [[day]]
@@ -110,6 +111,7 @@ hi = "रामनवमी व्रतम्"
 gu = "રામનવમી વ્રત"
 en = "Ram Navami vrat"
 pdf_page = 4
+content = ["rama-navami"]
 status = "needs_review"
 
 [[day]]
@@ -178,6 +180,7 @@ hi = "वरूथिनी एकादशी व्रतम्; श्री�
 gu = "વરૂથિની એકાદશી વ્રત; શ્રી વલ્લભાચાર્યજી (શ્રી મહાપ્રભુજી)નો ઉત્સવ (સં. ૧૫૩૫); શ્રી વલ્લભાબ્દનો આરંભ"
 en = "Varuthini Ekadashi vrat; utsav of Shri Vallabhacharyaji (Shri Mahaprabhuji) (VS 1535); a new Vallabhabda year begins"
 pdf_page = 5
+content = ["mahaprabhuji-prakatyotsav"]
 status = "needs_review"
 
 [[day]]
@@ -206,6 +209,7 @@ hi = "अक्षय तृतीया, जलकुम्भदानम्, 
 gu = "અક્ષય તૃતીયા, જલકુંભદાન, ચંદનયાત્રા, ત્રેતાયુગાદિ"
 en = "Akshaya Tritiya, water-pot donation, Chandan Yatra, Tretayugadi"
 pdf_page = 6
+content = ["akshaytrutiya"]
 status = "needs_review"
 
 [[day]]
@@ -247,6 +251,7 @@ hi = "श्री नृसिंह जयन्ती व्रतम्"
 gu = "શ્રી નૃસિંહ જયંતી વ્રત"
 en = "Shri Nrisimha Jayanti vrat"
 pdf_page = 6
+content = ["nrusimha-chaudas"]
 status = "needs_review"
 
 [[day]]
@@ -424,6 +429,7 @@ hi = "गंगादशमी (गंगादशहरा), श्री य�
 gu = "ગંગા દશમી (ગંગા દશેરા), શ્રી યમુનાજીનો ઉત્સવ"
 en = "Ganga Dashmi (Ganga Dussehra), utsav of Shri Yamunaji"
 pdf_page = 10
+content = ["ganga-dashmi"]
 status = "needs_review"
 
 [[day]]
@@ -460,10 +466,12 @@ paksha = "shukla"
 tithi = 14
 kind = "utsav"
 recurrence = "annual"
+rule_id = "snan_yatra"
 hi = "ज्येष्ठाभिषेक (स्नान यात्रा)"
 gu = "જ્યેષ્ઠાભિષેક (સ્નાન યાત્રા)"
 en = "Jyeshthabhishek (Snan Yatra)"
 pdf_page = 10
+content = ["snan-yatra"]
 status = "needs_review"
 
 [[day]]
@@ -505,6 +513,7 @@ hi = "रथयात्रा"
 gu = "રથયાત્રા"
 en = "Rath Yatra"
 pdf_page = 12
+content = ["rathyatra"]
 status = "needs_review"
 
 [[day]]
@@ -703,6 +712,7 @@ hi = "पुत्रदा एकादशी व्रतम्; पवित�
 gu = "પુત્રદા એકાદશી વ્રત; પવિત્રારોપણ સવારે શૃંગારમાં"
 en = "Putrada Ekadashi vrat; Pavitraropan in the morning shringar"
 pdf_page = 14
+content = ["pavitra-agiyaras"]
 status = "needs_review"
 
 [[day]]
@@ -712,10 +722,12 @@ paksha = "shukla"
 tithi = 12
 kind = "utsav"
 recurrence = "annual"
+rule_id = "pavitra_dwadashi"
 hi = "गुरुजनों को पवित्रा धरावना"
 gu = "ગુરુજનોને પવિત્રા ધરાવવી"
 en = "Offering the pavitra to gurus"
 pdf_page = 14
+content = ["pavitra-baras"]
 status = "needs_review"
 
 [[day]]
@@ -757,6 +769,7 @@ gu = "રક્ષાબંધન સવારે શૃંગારમાં, �
 en = "Raksha Bandhan in the morning shringar, before 06:49; utsav of Shri Damodarji Maharaj (VS 1632)"
 time = "06:49"
 pdf_page = 14
+content = ["rakshabandhan"]
 status = "needs_review"
 
 [[day]]
@@ -810,6 +823,7 @@ hi = "जन्माष्टमी व्रतम्"
 gu = "જન્માષ્ટમી વ્રત"
 en = "Janmashtami vrat"
 pdf_page = 15
+content = ["janmashtami"]
 status = "needs_review"
 
 [[day]]
@@ -944,6 +958,7 @@ hi = "राधाष्टमी"
 gu = "રાધાષ્ટમી"
 en = "Radhashtami"
 pdf_page = 16
+content = ["radhashtami"]
 status = "needs_review"
 
 [[day]]
@@ -958,6 +973,7 @@ hi = "परिवर्तिनी (दान) एकादशी व्रत
 gu = "પરિવર્તિની (દાન) એકાદશી વ્રત; શ્રી પુરુષોત્તમજી મહારાજનો ઉત્સવ (સં. ૧૭૧૪); વામન દ્વાદશી; વિષ્ણુ શૃંખલ યોગ"
 en = "Parivartini (Dan) Ekadashi vrat; utsav of Shri Purushottamji Maharaj (VS 1714); Vaman Dwadashi; Vishnu Shrinkhal yoga"
 pdf_page = 16
+content = ["shri-purushottam-charan", "vaman-dwadashi", "daan-ekadashi"]
 status = "needs_review"
 
 [[day]]
@@ -998,6 +1014,7 @@ hi = "श्री हरिरायजी को उत्सव (१६४७
 gu = "શ્રી હરિરાયજીનો ઉત્સવ (સં. ૧૬૪૭)"
 en = "Utsav of Shri Harirayji (VS 1647)"
 pdf_page = 17
+content = ["shri-hariraiji"]
 status = "needs_review"
 
 [[day]]
@@ -1038,6 +1055,7 @@ hi = "श्री महाप्रभुजी के ज्येष्ठ �
 gu = "શ્રી મહાપ્રભુજીના જ્યેષ્ઠ પુત્ર શ્રી ગોપીનાથજીનો ઉત્સવ (સં. ૧૫૬૭)"
 en = "Utsav of Shri Gopinathji, eldest son of Shri Mahaprabhuji (VS 1567)"
 pdf_page = 17
+content = ["shri-gopinathiji"]
 status = "needs_review"
 
 [[day]]
@@ -1051,6 +1069,7 @@ hi = "श्री गुसांईजी के तीसरे लाल श
 gu = "શ્રી ગુસાંઈજીના ત્રીજા લાલ શ્રી બાલકૃષ્ણજીનો ઉત્સવ (સં. ૧૬૦૬)"
 en = "Utsav of Shri Balkrishnaji, third son of Shri Gusainji (VS 1606)"
 pdf_page = 17
+content = ["shri-balkrshnaji"]
 status = "needs_review"
 
 [[day]]
@@ -1119,6 +1138,7 @@ hi = "दशहरा (विजयदशमी); सरस्वती वि�
 gu = "દશેરા (વિજયાદશમી); સરસ્વતી વિસર્જન"
 en = "Dussehra (Vijayadashami); Saraswati visarjan"
 pdf_page = 18
+content = ["dassera"]
 status = "needs_review"
 
 [[day]]
@@ -1173,6 +1193,7 @@ hi = "शरद पूर्णिमा (रासोत्सवः)"
 gu = "શરદ પૂનમ (રાસોત્સવ)"
 en = "Sharad Purnima (Rasotsav)"
 pdf_page = 18
+content = ["sharad-poornima"]
 status = "needs_review"
 
 [[day]]
@@ -1214,6 +1235,7 @@ hi = "धनतेरस"
 gu = "ધનતેરસ"
 en = "Dhanteras"
 pdf_page = 19
+content = ["dhan-teras"]
 status = "needs_review"
 
 [[day]]
@@ -1228,6 +1250,7 @@ hi = "रूप चतुर्दशी (अभ्यंग), दीपाव�
 gu = "રૂપ ચતુર્દશી (અભ્યંગ), દીપાવલી (દીપોત્સવ), હટડી (ગોકર્ણ જાગરણ), કાન જગાઈ"
 en = "Roop Chaturdashi (abhyang), Deepavali (deepotsav), Hatdi (Gokarn jagaran), Kaan Jagai"
 pdf_page = 19
+content = ["roop-chaturdashi", "diwali"]
 status = "needs_review"
 
 [[day]]
@@ -1243,6 +1266,7 @@ gu = "અન્નકૂટોત્સવ, ગોવર્ધન પૂજા; 
 en = "Annakut utsav, Govardhan puja; Somvati Amavasya yoga until 12:32"
 time = "12:32"
 pdf_page = 19
+content = ["annakut"]
 status = "needs_review"
 
 [[day]]
@@ -1270,6 +1294,7 @@ hi = "यम द्वितीया (भाईदूज)"
 gu = "યમ દ્વિતીયા (ભાઈબીજ)"
 en = "Yama Dwitiya (Bhai Dooj)"
 pdf_page = 20
+content = ["bhai-beej"]
 status = "needs_review"
 
 [[day]]
@@ -1292,10 +1317,12 @@ paksha = "shukla"
 tithi = 8
 kind = "utsav"
 recurrence = "annual"
+rule_id = "gopashtami"
 hi = "गोपाष्टमी"
 gu = "ગોપાષ્ટમી"
 en = "Gopashtami"
 pdf_page = 20
+content = ["gopashtami"]
 status = "needs_review"
 
 [[day]]
@@ -1323,6 +1350,7 @@ hi = "प्रबोधिनी एकादशी व्रतम्; दे�
 gu = "પ્રબોધિની એકાદશી વ્રત; દેવોત્થાપન સાંજે સંધ્યામાં; શ્રી ગિરધરજીનો ઉત્સવ (સં. ૧૫૬૭), શ્રી રઘુનાથજીનો ઉત્સવ (સં. ૧૬૧૧)"
 en = "Prabodhini Ekadashi vrat; Devotthapan in the evening sandhya; utsavs of Shri Girdharji (VS 1567) and Shri Raghunathji (VS 1611)"
 pdf_page = 20
+content = ["prabhodini-2"]
 status = "needs_review"
 
 [[day]]
@@ -1375,6 +1403,7 @@ hi = "श्री गुसाईंजी के दूसरे लालज�
 gu = "શ્રી ગુસાંઈજીના બીજા લાલજી શ્રી ગોવિંદરાયજીનો ઉત્સવ (સં. ૧૫૯૬)"
 en = "Utsav of Shri Govindrayji, second son of Shri Gusainji (VS 1596)"
 pdf_page = 21
+content = ["shri-govindraiji"]
 status = "needs_review"
 
 [[day]]
@@ -1428,6 +1457,7 @@ hi = "श्री गुसाईंजी के सातवे लाल श
 gu = "શ્રી ગુસાંઈજીના સાતમા લાલ શ્રી ઘનશ્યામજીનો ઉત્સવ (સં. ૧૬૨૮)"
 en = "Utsav of Shri Ghanshyamji, seventh son of Shri Gusainji (VS 1628)"
 pdf_page = 21
+content = ["shri-ghanshyamji"]
 status = "needs_review"
 
 [[day]]
@@ -1481,6 +1511,7 @@ gu = "શ્રી ગુસાંઈજીના ચોથા લાલજી �
 en = "Utsav of Shri Gokulnathji, fourth son of Shri Gusainji (VS 1608); Dhanurmas starts from 10:25"
 time = "10:25"
 pdf_page = 22
+content = ["shri-gokulnathji"]
 status = "needs_review"
 
 [[day]]
@@ -1569,10 +1600,12 @@ paksha = "krishna"
 tithi = 9
 kind = "janmotsav"
 recurrence = "annual"
+rule_id = "gusainji_prakatyotsav"
 hi = "श्री विट्ठलनाथजी (श्रीगुसाईंजी) को उत्सव (१५७२)"
 gu = "શ્રી વિઠ્ઠલનાથજી (શ્રી ગુસાંઈજી)નો ઉત્સવ (સં. ૧૫૭૨)"
 en = "Utsav of Shri Vitthalnathji (Shri Gusainji) (VS 1572)"
 pdf_page = 23
+content = ["shri-gusainji"]
 status = "needs_review"
 
 [[day]]
@@ -1722,6 +1755,7 @@ hi = "बसन्त पंचमी"
 gu = "વસંત પંચમી"
 en = "Vasant Panchami"
 pdf_page = 26
+content = ["vasant-panchmi"]
 status = "needs_review"
 
 [[day]]

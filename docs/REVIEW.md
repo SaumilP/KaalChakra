@@ -79,6 +79,13 @@ Known judgement calls that may differ from your family's almanac:
      timing (pradeepan on 22 Mar 05:16 to 06:38 after Bhadra).
   10. Whether the haveli dates above that differ from the engine should become the profile's rule (for example
       Annakut on Amavasya, Rath Yatra on the day the booklet gives) for years the booklet does not cover.
+  11. **New festival rules** (tag `vaishnav`): Gopashtami (Kartik Shukla 8), Snan Yatra (Jyeshtha Purnima), Pavitra Dwadashi
+      (Shravana Shukla 12), Vaman Dwadashi (Bhadrapada Shukla 12) and Gusainji Prakatyotsav (Gujarati Margashirsha Krishna 9).
+      Gopashtami and Gusainji agree with the Tippani in 2026/27; the other three differ by one day (Snan Yatra: haveli 28 Jun,
+      rule 29 Jun; Pavitra Dwadashi 25 vs 24 Aug; Vaman Dwadashi 22 vs 23 Sep) and are shown side by side in the profile.
+      pushtimarg.net's own page gives Annakut as Kartik Sud 1, while Nathdwara's Tippani keeps it on the Amavasya day (9 Nov).
+  12. **Copied pushtimarg.net text and pictures** (35 pages): licence unknown, owner's decision to copy. Please confirm you are
+      content with that or approve a permission request to the site owner; see `docs/tippani.md`, "Copied content".
   A monthly job (`.github/workflows/tippani-watch.yml`) re-reads the source and opens a `tippani-review` issue when
   anything changes; the next booklet (VS 2084) is expected around March 2027.
   Until all of this is signed off, keep `status = "needs_review"` and `validated_cities = []`.

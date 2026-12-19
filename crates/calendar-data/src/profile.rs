@@ -169,6 +169,9 @@ pub struct DayNote {
     /// A clock time the note states (sankranti, yoga, Bhadra end), `HH:MM`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time: Option<String>,
+    /// Ids of copied source pages (`api/v1/content/pushtimarg.json`) that explain this day.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub content: Vec<String>,
     /// `month-page` when the fact is only on the website's month table; absent when read from the PDF.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,

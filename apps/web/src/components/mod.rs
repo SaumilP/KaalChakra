@@ -13,6 +13,7 @@ pub mod scene;
 pub mod share;
 pub mod sky;
 mod sky_art;
+pub mod source_content;
 pub mod topbar;
 pub mod why;
 

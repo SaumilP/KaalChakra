@@ -22,7 +22,7 @@ fn toggle(
     }
 }
 
-/// Tradition filter chips (Hindu, Gujarati, Jain, vrat, holidays).
+/// Tradition filter chips (Hindu, Gujarati, Jain, Vaishnav, vrat, holidays).
 #[component]
 pub fn FilterBar() -> impl IntoView {
     let s = expect_context::<AppState>();
@@ -31,6 +31,7 @@ pub fn FilterBar() -> impl IntoView {
             {toggle(s, "hindu", "k-hindu", |f| f.hindu, |f, v| f.hindu = v)}
             {toggle(s, "gujarati", "k-guj", |f| f.gujarati, |f, v| f.gujarati = v)}
             {toggle(s, "jain", "k-jain", |f| f.jain, |f, v| f.jain = v)}
+            {toggle(s, "vaishnav", "k-vaishnav", |f| f.vaishnav, |f, v| f.vaishnav = v)}
             {toggle(s, "vrat", "k-vrat", |f| f.vrat, |f, v| f.vrat = v)}
             {toggle(s, "holiday", "k-hol", |f| f.holiday, |f, v| f.holiday = v)}
         </section>

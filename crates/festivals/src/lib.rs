@@ -10,7 +10,7 @@ use panchang::calendar::{lunar_month_at, next_sankranti, LunarMonth};
 use serde::Deserialize;
 
 pub mod profile;
-pub use profile::{load_day_notes, load_profiles};
+pub use profile::{load_content, load_day_notes, load_profiles};
 
 /// Rule files compiled into the crate.
 const SOURCES: [&str; 4] = [
@@ -605,7 +605,10 @@ mod tests {
                         "vrat",
                         "holiday",
                         "ekadashi",
-                        "vaishnava"
+                        // `vaishnava` marks a computed Vaishnava-rule twin date; `vaishnav` is the sect filter
+                        // for Vaishnav / Pushtimarg observances.
+                        "vaishnava",
+                        "vaishnav"
                     ]
                     .contains(&t.as_str()),
                     "{}: unknown tag {t}",

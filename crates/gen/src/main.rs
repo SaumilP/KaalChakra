@@ -157,6 +157,15 @@ fn main() {
                 serde_json::to_vec(&p).unwrap(),
             );
         }
+        for c in festivals::load_content().expect("copied content") {
+            write(
+                api.join(format!(
+                    "content/{}.json",
+                    c.source.id.trim_end_matches("-net")
+                )),
+                serde_json::to_vec(&c).unwrap(),
+            );
+        }
         for n in festivals::load_day_notes().expect("tippani day notes") {
             write(
                 api.join(format!("profiles/{}-days.json", n.profile)),

@@ -2,6 +2,7 @@
 //! consumers read. Times are whole minutes since local midnight of the record's date (they can exceed
 //! 1440 for events after midnight). The crate has no astronomy dependencies.
 
+pub mod content;
 pub mod muhurat;
 pub mod profile;
 pub mod regional;

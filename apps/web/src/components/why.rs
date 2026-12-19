@@ -8,6 +8,7 @@
 use crate::components::visible;
 use crate::state::{AppState, Fresh};
 use crate::util::*;
+use calendar_data::content::ContentPages;
 use calendar_data::profile::{DayNote, DayNotes, Profile, ProfileEntry, Source};
 use calendar_data::DayRecord;
 use leptos::prelude::*;
@@ -147,7 +148,7 @@ fn entry_row(l: i18n::Lang, city: &str, validated: &[String], e: &ProfileEntry) 
 
 /// One Tippani day note: date, the note in the reader's language (Hindi as the booklet gives it, Gujarati and English
 /// translations, other languages show English), and chips for notes that do not come every year.
-fn note_row(l: i18n::Lang, n: &DayNote) -> impl IntoView {
+fn note_row(l: i18n::Lang, n: &DayNote, content: Option<&ContentPages>) -> impl IntoView {
     let text = match l {
         i18n::Lang::Gu => n.gu.clone(),
         i18n::Lang::Hi => n.hi.clone(),
@@ -167,6 +168,7 @@ fn note_row(l: i18n::Lang, n: &DayNote) -> impl IntoView {
             <strong>{long_date(l, &n.date)}</strong> " · " {text}
             {chip.map(|c| view! { " " <span class="chip">{c}</span> })}
             {parana}
+            {content.and_then(|c| crate::components::source_content::note_details(l, c, &n.content))}
         </li>
     }
 }
@@ -178,13 +180,18 @@ fn hhmm_minutes(s: &str) -> i32 {
 }
 
 /// The next few Tippani notes from today, with the source link.
-fn notes_block(l: i18n::Lang, today: &str, notes: &DayNotes) -> impl IntoView {
+fn notes_block(
+    l: i18n::Lang,
+    today: &str,
+    notes: &DayNotes,
+    content: Option<&ContentPages>,
+) -> impl IntoView {
     let rows: Vec<_> = notes
         .days
         .iter()
         .filter(|n| n.date.as_str() >= today)
         .take(5)
-        .map(|n| note_row(l, n))
+        .map(|n| note_row(l, n, content))
         .collect();
     let pdf = notes.source.pdf_url.clone();
     (!rows.is_empty()).then(|| {
@@ -206,10 +213,13 @@ pub fn profile_card(s: AppState) -> impl IntoView {
             if on {
                 // The day notes are optional extras: the card still works without them.
                 let notes = fetch_profile_days("pushtimarg-nathdwara").await.ok();
+                let content = crate::components::source_content::fetch_content()
+                    .await
+                    .ok();
                 Some(
                     fetch_profile("pushtimarg-nathdwara")
                         .await
-                        .map(|p| (p, notes)),
+                        .map(|p| (p, notes, content)),
                 )
             } else {
                 None
@@ -223,9 +233,9 @@ pub fn profile_card(s: AppState) -> impl IntoView {
         match res.get().flatten() {
             None => ().into_any(),
             Some(Err(_)) => ().into_any(),
-            Some(Ok((p, notes))) => {
+            Some(Ok((p, notes, content))) => {
                 let p: Profile = p;
-                let notes_view = notes.map(|n| notes_block(l, &today, &n));
+                let notes_view = notes.map(|n| notes_block(l, &today, &n, content.as_ref()));
                 let mut upcoming: Vec<&ProfileEntry> = p
                     .entries
                     .iter()

@@ -8,7 +8,7 @@
 use astro::SwissBackend;
 use calendar_data::city;
 use calendar_data::profile::Profile;
-use festivals::{catalogue, load_day_notes, load_profiles, load_rules};
+use festivals::{catalogue, load_content, load_day_notes, load_profiles, load_rules};
 use gen::build_year;
 
 fn profile() -> Profile {
@@ -117,6 +117,9 @@ fn at_least_one_date_where_references_disagree() {
         "rath_yatra_2026",
         "dhanteras_2026",
         "annakut_2026",
+        "snan_yatra_2026",
+        "pavitra_dwadashi_2026",
+        "vaman_dwadashi_2026",
         "holi_2027",
         "holi_2026",
         "dolotsav_2026",
@@ -127,6 +130,8 @@ fn at_least_one_date_where_references_disagree() {
     assert!(!split.contains(&"janmashtami_2025"));
     assert!(!split.contains(&"ekadashi_kamada_2026"));
     assert!(!split.contains(&"diwali_2026"));
+    assert!(!split.contains(&"gopashtami_2026"));
+    assert!(!split.contains(&"gusainji_prakatyotsav_2027"));
 }
 
 #[test]
@@ -248,4 +253,91 @@ fn rare_days_are_marked_and_adhik_notes_fall_in_the_adhik_month() {
         );
     }
     assert!(n.days.iter().any(|d| d.recurrence == "occasional"));
+}
+
+#[test]
+fn copied_pages_have_a_source_link_and_every_reference_resolves() {
+    let c = &load_content().unwrap()[0];
+    let rules = load_rules().unwrap();
+    assert_eq!(c.source.site, "https://pushtimarg.net/");
+    assert!(
+        c.source.licence.starts_with("unknown"),
+        "the licence status must stay explicit"
+    );
+    assert_eq!(c.pages.len(), 35);
+    let mut ids = std::collections::HashSet::new();
+    for p in &c.pages {
+        assert!(ids.insert(p.id.as_str()), "duplicate page {}", p.id);
+        assert!(
+            p.source_url.starts_with("https://pushtimarg.net/") && p.source_url.ends_with('/'),
+            "{}: every copy carries its source link",
+            p.id
+        );
+        assert!(!p.title_en.is_empty() && p.text_en.len() > 40, "{}", p.id);
+        for r in &p.rule_ids {
+            assert!(
+                rules.iter().any(|x| &x.id == r),
+                "{}: unknown festival {r}",
+                p.id
+            );
+        }
+        if !p.image.is_empty() {
+            let path = format!(
+                "{}/../../apps/web/assets/{}",
+                env!("CARGO_MANIFEST_DIR"),
+                p.image
+            );
+            let len = std::fs::metadata(&path)
+                .unwrap_or_else(|_| panic!("missing {path}"))
+                .len();
+            assert!(len < 80_000, "{}: pictures stay small", p.id);
+            assert!(
+                p.image_origin.starts_with("https://"),
+                "{}: picture needs its origin",
+                p.id
+            );
+        }
+    }
+    // Day notes only point at pages that exist.
+    for d in &load_day_notes().unwrap()[0].days {
+        for id in &d.content {
+            assert!(ids.contains(id.as_str()), "{}: unknown page {id}", d.date);
+        }
+    }
+    // Every page is reachable: from a festival it explains or from a day note.
+    let notes = load_day_notes().unwrap();
+    let used: std::collections::HashSet<_> = notes[0]
+        .days
+        .iter()
+        .flat_map(|d| d.content.iter().map(String::as_str))
+        .collect();
+    for p in &c.pages {
+        assert!(
+            !p.rule_ids.is_empty() || used.contains(p.id.as_str()),
+            "{} is orphaned",
+            p.id
+        );
+    }
+}
+
+#[test]
+fn vaishnav_filter_covers_the_pushtimarg_festival_list() {
+    let rules = load_rules().unwrap();
+    let tagged = |id: &str| {
+        rules
+            .iter()
+            .any(|r| r.id == id && r.tags.iter().any(|t| t == "vaishnav"))
+    };
+    for c in &load_content().unwrap()[0].pages {
+        for r in &c.rule_ids {
+            assert!(
+                tagged(r),
+                "{r} is explained by a Pushtimarg page but not tagged vaishnav"
+            );
+        }
+    }
+    // Every Ekadashi is a Vaishnav observance.
+    for r in rules.iter().filter(|r| r.id.starts_with("ekadashi_")) {
+        assert!(r.tags.iter().any(|t| t == "vaishnav"), "{}", r.id);
+    }
 }

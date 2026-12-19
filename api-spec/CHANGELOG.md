@@ -9,6 +9,7 @@
   description is published at `/api/v1/openapi.yaml`. CI validates generator output against them (`cargo test -p gen`).
 
 ## 1.5.0
+- Added `content/pushtimarg.json` (schema `ContentPages`): pages copied from pushtimarg.net with source links; day notes gain an optional `content` list of page ids. Festival entries gain the tag `vaishnav` (Vaishnav / Pushtimarg observances) and five new festivals (Gopashtami, Snan Yatra, Pavitra Dwadashi, Vaman Dwadashi, Gusainji Prakatyotsav). Additive.
 - Added `profiles/pushtimarg-nathdwara-days.json` (schema `TippaniDays`): day-by-day Tippani notes with `recurrence` and the source link and hash. The profile now carries `haveli` dates from the Nathdwara Tippani for VS 2083. Additive, no `schema` bump.
 
 ## 1.4.0
