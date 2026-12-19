@@ -139,13 +139,13 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                     <div class="sc-side">
                         <span class="sc-ico up">{super::intro::icon("sunrise")}</span>
                         <h4>{t(l, "sunrise")}</h4>
-                        <p class="big">{i18n::clock(l, d.sunrise)}</p>
+                        <p class="big">{sun_clock(l, &d, d.sunrise)}</p>
                     </div>
-                    <div class="sc-mid">{sun_arc(s, &d)}</div>
+                    <div class="sc-mid">{d.polar.is_none().then(|| sun_arc(s, &d))}</div>
                     <div class="sc-side end">
                         <span class="sc-ico down">{super::intro::icon("sunset")}</span>
                         <h4>{t(l, "sunset")}</h4>
-                        <p class="big">{i18n::clock(l, d.sunset)}</p>
+                        <p class="big">{sun_clock(l, &d, d.sunset)}</p>
                     </div>
                 </div>
                 <div class="sc-moons">
@@ -163,6 +163,8 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                     </div>
                 </div>
             </section>
+            {d.polar.is_some().then(|| view! { <p class="card polar-note" role="note">{t(l, "sun_polar_note")}</p> })}
+            {d.polar.is_none().then(|| view! {
             <section class="card kaalcard">
                 <h4>{t(l, "kaal")}</h4>
                 <ul class="plain">
@@ -176,8 +178,9 @@ pub fn day_detail_ex(s: AppState, d: DayRecord, compact: bool) -> impl IntoView 
                     {win_row("brahma", muhurat::brahma_muhurta(rise), l, true, d.weekday)}
                 </ul>
             </section>
-            {super::cho_card::cho_card(l, day_slots, false, d.weekday)}
-            {super::cho_card::cho_card(l, night_slots, true, d.weekday)}
+            {super::cho_card::cho_card(l, day_slots.clone(), false, d.weekday)}
+            {super::cho_card::cho_card(l, night_slots.clone(), true, d.weekday)}
+            })}
         </div>
     }
 }

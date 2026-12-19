@@ -1,0 +1,342 @@
+# Pushtimarg - Nathdwara Tippani profile (status: needs_review).
+#
+# Every date here is a FACT with a source link, recorded for comparison. Nothing is copied from the Tippani or any
+# calendar's text. A "haveli" source is the temple's own published date (or a report of it); no Ekadashi has one yet,
+# because the Nathdwara temple site does not publish its Tippani in a form we can read, so the fasting date for every
+# Ekadashi below is UNCONFIRMED. The ISKCON column is a comparison only, it is not Pushtimarg's date. A parana window
+# is a separate fact with its own source and must never be derived from a fasting date: none are recorded yet.
+# What a haveli reviewer must confirm is listed in docs/REVIEW.md.
+
+[profile]
+id = "pushtimarg-nathdwara"
+name_en = "Pushtimarg - Nathdwara Tippani"
+name_gu = "પુષ્ટિમાર્ગ - નાથદ્વારા ટિપ્પણી"
+status = "needs_review"
+validated_cities = []
+
+
+[[entry]]
+id = "ekadashi_shattila_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_shattila"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-01-14", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-01-14" },
+]
+
+[[entry]]
+id = "ekadashi_jaya_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_jaya"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-01-29", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-01-29" },
+]
+
+[[entry]]
+id = "ekadashi_vijaya_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_vijaya"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-02-13", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-02-13" },
+]
+
+[[entry]]
+id = "ekadashi_amalaki_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_amalaki"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-02-27", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-02-27" },
+]
+
+[[entry]]
+id = "ekadashi_papmochani_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_papmochani"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-03-15", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-03-15" },
+]
+
+[[entry]]
+id = "ekadashi_kamada_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_kamada"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-03-29", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-03-29" },
+]
+
+[[entry]]
+id = "ekadashi_varuthini_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_varuthini"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-04-13", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-04-13" },
+]
+
+[[entry]]
+id = "ekadashi_mohini_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_mohini"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-04-27", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-04-27" },
+]
+
+[[entry]]
+id = "ekadashi_apara_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_apara"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-05-13", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-05-13" },
+]
+
+[[entry]]
+id = "ekadashi_padmini_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_padmini"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-05-27", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-05-26" },
+]
+
+[[entry]]
+id = "ekadashi_parama_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_parama"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-06-11", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-06-11" },
+]
+
+[[entry]]
+id = "ekadashi_nirjala_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_nirjala"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-06-25", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-06-25" },
+]
+
+[[entry]]
+id = "ekadashi_yogini_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_yogini"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-07-11", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-07-10" },
+]
+
+[[entry]]
+id = "ekadashi_devshayani_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_devshayani"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-07-25", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-07-25" },
+]
+
+[[entry]]
+id = "ekadashi_kamika_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_kamika"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-08-09", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-08-09" },
+]
+
+[[entry]]
+id = "ekadashi_shravana_putrada_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_shravana_putrada"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-08-24", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-08-23" },
+]
+
+[[entry]]
+id = "ekadashi_aja_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_aja"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-09-07", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-09-07" },
+]
+
+[[entry]]
+id = "ekadashi_parivartini_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_parivartini"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-09-22", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-09-22" },
+]
+
+[[entry]]
+id = "ekadashi_indira_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_indira"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-10-06", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-10-06" },
+]
+
+[[entry]]
+id = "ekadashi_papankusha_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_papankusha"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-10-22", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-10-22" },
+]
+
+[[entry]]
+id = "ekadashi_rama_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_rama"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-11-05", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-11-05" },
+]
+
+[[entry]]
+id = "ekadashi_prabodhini_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_prabodhini"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-11-21", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-11-20" },
+]
+
+[[entry]]
+id = "ekadashi_utpanna_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_utpanna"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-12-04", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-12-04" },
+]
+
+[[entry]]
+id = "ekadashi_mokshada_2026"
+kind = "ekadashi"
+rule_id = "ekadashi_mokshada"
+year = 2026
+status = "needs_review"
+references = [
+  { kind = "iskcon", label = "ISKCON calendar for Nathdwara (Drik Panchang), comparison only", date = "2026-12-20", url = "https://www.drikpanchang.com/iskcon/iskcon-ekadashi-list.html?geoname-id=1261711" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-12-20" },
+]
+
+# Utsavs. pushtimarg.net lists Pushtimarg utsav dates but names no haveli, so these are community references, not the
+# haveli's published dates.
+[[entry]]
+id = "janmashtami_2018"
+kind = "utsav"
+rule_id = "janmashtami"
+year = 2018
+status = "needs_review"
+haveli = { kind = "press", label = "Patrika (Rajsamand), 2 Sep 2018: Nathdwara's Janmashtami on 3 Sep", date = "2018-09-03", url = "https://www.patrika.com/rajsamand-news/janmashtami-festival-3347753" }
+references = [
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2018-09-03" },
+]
+
+
+[[entry]]
+id = "ram_navami_2025"
+kind = "utsav"
+rule_id = "ram_navami"
+year = 2025
+status = "needs_review"
+references = [
+  { kind = "community", label = "pushtimarg.net utsav list (names no haveli)", date = "2025-04-06", url = "https://pushtimarg.net/utsav-tippani/" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2025-04-06" },
+]
+
+[[entry]]
+id = "janmashtami_2025"
+kind = "utsav"
+rule_id = "janmashtami"
+year = 2025
+status = "needs_review"
+references = [
+  { kind = "community", label = "pushtimarg.net utsav list (names no haveli)", date = "2025-08-16", url = "https://pushtimarg.net/utsav-tippani/" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2025-08-16" },
+]
+
+[[entry]]
+id = "holi_2026"
+kind = "utsav"
+rule_id = "holika_dahan"
+year = 2026
+name_en = "Holi (Pushtimarg listing: Phalguna Sud Chaudash)"
+name_gu = "હોળી (પુષ્ટિમાર્ગ યાદી: ફાગણ સુદ ચૌદશ)"
+status = "needs_review"
+references = [
+  { kind = "community", label = "pushtimarg.net utsav list (names no haveli)", date = "2026-03-02", url = "https://pushtimarg.net/utsav-tippani/" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-03-03" },
+]
+
+[[entry]]
+id = "dolotsav_2026"
+kind = "utsav"
+rule_id = "dhuleti"
+year = 2026
+name_en = "Dolotsav (Pushtimarg listing: Phalguna Sud Poonam)"
+name_gu = "ડોલોત્સવ (પુષ્ટિમાર્ગ યાદી: ફાગણ સુદ પૂનમ)"
+status = "needs_review"
+references = [
+  { kind = "community", label = "pushtimarg.net utsav list (names no haveli)", date = "2026-03-03", url = "https://pushtimarg.net/utsav-tippani/" },
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-03-04" },
+]

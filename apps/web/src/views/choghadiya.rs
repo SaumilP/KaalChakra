@@ -141,6 +141,9 @@ pub fn ChoghadiyaView() -> impl IntoView {
                 let (Some(prev), Some(d)) = (days.first().cloned(), days.get(1).cloned()) else {
                     return ().into_any();
                 };
+                if d.polar.is_some() {
+                    return view! { <p class="card polar-note" role="note">{t(l, "sun_polar_note")}</p> }.into_any();
+                }
                 let slots = slots_of(&d);
                 let is_today = d.date == s.today_iso.get();
                 let n = now.get();

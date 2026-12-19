@@ -9,6 +9,9 @@ use calendar_data::FestivalInfo;
 use panchang::calendar::{lunar_month_at, next_sankranti, LunarMonth};
 use serde::Deserialize;
 
+pub mod profile;
+pub use profile::load_profiles;
+
 /// Rule files compiled into the crate.
 const SOURCES: [&str; 4] = [
     include_str!("../../../data/festivals/hindu.toml"),

@@ -23,12 +23,38 @@ Known judgement calls that may differ from your family's almanac:
   second of two sunrise Ekadashis, or the next day when Dashami touches the 96 minutes before sunrise. Some Smarta
   almanacs also move an Ekadashi that begins mid-morning one day earlier (for example Dev Uthani 2025: Nov 1 in
   published tables, while the sunrise rule gives Nov 2); that variant is not modelled yet.
-- **Vaishnava profile (Pushtimarg / Nathdwara Tippani, ISKCON/Gaudiya)**: not offered. The `(Vaishnava, computed,
-  unverified)` entries are our own Dashami/arunodaya rule, labelled as such, and are not any haveli's or ISKCON's date.
-  A named Pushtimarg profile needs a haveli reviewer to confirm what to show: Ekadashi fasting date, the parana window
-  for the user's city, and a few utsavs, including at least one year where references disagree. A haveli's published
-  utsav date and the parana window are separate facts and must not be derived from each other. Until a reviewer signs
-  off, do not add a profile.
+- **Vaishnava profile (ISKCON/Gaudiya)**: not offered. The `(Vaishnava, computed, unverified)` entries are our own
+  Dashami/arunodaya rule, labelled as such, and are not ISKCON's or any haveli's date.
+- **Pushtimarg - Nathdwara Tippani profile** (`data/profiles/pushtimarg-nathdwara.toml`, Settings, off by default,
+  `kc_profile`): added on 2026-12-19 and marked **needs_review**. It is a named tradition choice, separate from
+  ISKCON/Gaudiya. What is and is not in it:
+  - Verified: nothing. No date is presented as a haveli's confirmed date, and `validated_cities` is empty.
+  - Recorded as facts with source links: ISKCON's Nathdwara listing for all 24 Ekadashis of 2026 (comparison only, from
+    Drik Panchang, geoname 1261711); the Pushtimarg utsav list on pushtimarg.net (names no haveli) for Ram Navami and
+    Janmashtami 2025 and Holi and Dolotsav 2026; one press report of Nathdwara's own Janmashtami (3 Sep 2018, Patrika).
+  - Where references disagree: Yogini 2026 (ISKCON-Nathdwara 11 Jul, Smarta sunrise rule 10 Jul), Shravana Putrada
+    (24 vs 23 Aug), Prabodhini (21 vs 20 Nov), Holi 2026 (pushtimarg.net 2 Mar vs engine Holika Dahan 3 Mar) and
+    Dolotsav (3 Mar vs engine Dhuleti 4 Mar). These are listed side by side, never resolved by us.
+  - Not available to us: the Nathdwara temple's own Tippani (the official site shows no readable calendar) and
+    vrajdwar.org (copyrighted, and its grid shows an apparent error), so the haveli date of every Ekadashi is blank.
+    No parana window is recorded for any entry.
+
+  **A knowledgeable haveli reviewer must confirm, before the profile is shown as verified:**
+  1. Which publication is authoritative for "Nathdwara Tippani" and where a stable public link to it exists.
+  2. The fasting (Ekadashi) date for every Ekadashi of 2026 as the haveli observes it, including the five where
+     references disagree, and the rule behind it (for example Dashami viddha handling and the Pushtimarg convention for
+     Ekadashi when it spans two sunrises).
+  3. For each of those, whether a parana (Dwadashi) window is published, its start and end for Nathdwara and for each
+     city to be validated (Ahmedabad, Vadodara first), and that it is a separate published fact, not derived from the
+     fasting date.
+  4. The haveli dates (not the community list) for Ram Navami, Janmashtami and Nand Mahotsav, Annakut, Holi and
+     Dolotsav and the Patotsav days, and the Gujarati names used for them.
+  5. Whether pushtimarg.net's Holi on 2 Mar 2026 (Phalguna Sud Chaudash) is the same observance as our Holika Dahan on
+     3 Mar (Bhadra rule), or a different one, so the two are labelled correctly.
+  6. Which cities to validate and the sunrise convention (upper edge or disc centre) for them.
+  7. The Gujarati wording of the profile name and screen text (`prof_*`, `why_trad_pushti`); the other seven languages
+     show English for the long texts.
+  Until all of this is signed off, keep `status = "needs_review"` and `validated_cities = []`.
 - **Time and date trust (large-text / city-switch work)**: please check on a real Android phone set to another time
   zone (for example Africa/Johannesburg) near midnight that Ahmedabad and London each show their own "today", that
   Week and Choghadiya follow a rapid Ahmedabad, London, Ahmedabad switch, and that the night Choghadiya ending after

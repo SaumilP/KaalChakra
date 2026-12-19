@@ -1230,3 +1230,17 @@ h1,h2,h3{text-wrap:balance}
 :root[data-motion=reduce] .fa *{animation:none!important}
 
 @media (max-width:899px){.bd-ground{height:32%;min-height:150px}.bd-kites{display:none}}
+
+/* Why this date or time, polar days and the Pushtimarg profile card */
+.why-link{display:inline-flex;align-items:center;min-height:44px;margin-inline-start:var(--s-2);font-size:.9em;text-decoration:underline}
+.why-list{display:grid;grid-template-columns:max-content 1fr;gap:var(--s-2) var(--s-4);margin:var(--s-2) 0 0}
+.why-list dt{font-weight:700}
+.why-list dd{margin:0;color:var(--muted)}
+@media (max-width:640px){.why-list{grid-template-columns:1fr}.why-list dd{margin-bottom:var(--s-2)}}
+.polar-note{margin:var(--s-3) 0;padding:var(--s-3) var(--s-4)}
+.prof-card{margin-top:var(--s-4);padding:var(--s-3) var(--s-4)}
+.prof-row{padding:var(--s-3) 0;border-top:1px solid var(--line, currentColor)}
+.prof-row h4{margin:0 0 var(--s-2);display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center}
+.prof-ref{margin:var(--s-1) 0;overflow-wrap:anywhere}
+.prof-k{font-weight:700}
+.chip.warn{border:1px solid currentColor;padding:0 var(--s-2);border-radius:999px;font-size:.8em}
