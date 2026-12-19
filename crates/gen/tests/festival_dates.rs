@@ -195,3 +195,33 @@ fn gujarati_and_jain_additions_2025() {
     // Tarnetar fair spans three days.
     assert_eq!(dates(&d, "tarnetar_mela").len(), 3);
 }
+
+/// Observances added from a checklist of names in a public Hindu calendar. The dates are our own engine output
+/// (Ahmedabad, 2026, a year with an Adhik month); they were compared with widely published 2026 dates as a sanity
+/// check only and agree. Known one-day differences in other years are in docs/REVIEW.md.
+#[test]
+fn checklist_observances_2026() {
+    let d = year(2026);
+    for (id, date) in [
+        ("mauni_amavasya", "01-18"),
+        ("sakat_chauth", "01-06"),
+        ("bhishma_ashtami", "01-26"),
+        ("kumbha_sankranti", "02-13"),
+        ("sheetala_ashtami", "03-11"),
+        ("yamuna_chhath", "03-24"),
+        ("mesha_sankranti", "04-14"),
+        ("parashurama_jayanti", "04-19"),
+        ("narada_jayanti", "05-02"),
+        ("shani_jayanti", "05-16"),
+        ("karka_sankranti", "07-16"),
+        ("hariyali_teej", "08-15"),
+        ("vishwakarma_puja", "09-17"),
+        ("maha_navami", "10-19"),
+        ("ahoi_ashtami", "11-01"),
+        ("chhath_puja", "11-15"),
+        ("gita_jayanti", "12-20"),
+        ("dhanu_sankranti", "12-16"),
+    ] {
+        assert_eq!(dates(&d, id), [date], "{id} in 2026");
+    }
+}
