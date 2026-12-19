@@ -204,8 +204,33 @@ fn share_cards_render_in_every_card_language_and_pages_in_all() {
             assert!(page.contains(&needle), "{lang:?} page lacks {needle}");
         }
     }
-    let brand = r.png(&share::brand_svg());
-    assert!(brand.len() > 5_000 && brand.len() < 100_000);
+    // One evergreen brand card per card language, and every language resolves to one of them.
+    let mut seen = std::collections::HashSet::new();
+    for lang in share::CARD_LANGS {
+        let svg = share::brand_svg(lang);
+        let brand = r.png(&svg);
+        assert!(brand.len() > 5_000 && brand.len() < 100_000, "{lang:?}");
+        assert!(svg.contains(i18n::ui(lang, "tagline")) || lang == i18n::Lang::Gu);
+        assert!(seen.insert(share::brand_path(lang)));
+    }
+    // The invitation page previews the sender's language card, and opens the app in it.
+    for lang in i18n::Lang::ALL {
+        let page = share::invite_page_html("https://example.test", lang);
+        for needle in [
+            format!(
+                "og:image\" content=\"https://example.test/{}\"",
+                share::brand_path(lang)
+            ),
+            format!("url=/?lang={}\"", lang.code()),
+            format!("<html lang=\"{}\"", lang.code()),
+            format!("https://example.test/{}/invite\"", share::page_dir(lang)),
+        ] {
+            assert!(page.contains(&needle), "{lang:?} invite lacks {needle}");
+        }
+    }
+    assert_eq!(share::brand_path(i18n::Lang::Gu), "share/brand.png");
+    assert_eq!(share::brand_path(i18n::Lang::Mr), "share/brand.mr.png");
+    assert_eq!(share::brand_path(i18n::Lang::Ta), "share/brand.en.png");
     // Markup in names must be escaped.
     assert_eq!(
         share::card_svg(c, day, &info, i18n::Lang::En)
