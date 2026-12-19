@@ -43,12 +43,16 @@ pub fn WeekView() -> impl IntoView {
                         let (rise, set) = (d.sunrise as f64 / 1440.0, d.sunset as f64 / 1440.0);
                         let rahu = muhurat::rahu_kaal(d.weekday, rise, set);
                         let date = d.date.clone();
-                        let rahu_text = format!(
-                            "{} {} – {}",
-                            t(l, "rahu"),
-                            i18n::clock(l, (rahu.start * 1440.0).round() as i32),
-                            i18n::clock(l, (rahu.end * 1440.0).round() as i32)
-                        );
+                        let rahu_text = if d.polar.is_some() {
+                            String::new()
+                        } else {
+                            format!(
+                                "{} {} – {}",
+                                t(l, "rahu"),
+                                i18n::clock(l, (rahu.start * 1440.0).round() as i32),
+                                i18n::clock(l, (rahu.end * 1440.0).round() as i32)
+                            )
+                        };
                         view! {
                             <button
                                 id=format!("d-{date}")
@@ -72,8 +76,8 @@ pub fn WeekView() -> impl IntoView {
                                     </span>
                                     <span class="chips wrap">{chips(&fests, l)}</span>
                                     <span class="wk-meta">
-                                        <span>"☀ " {i18n::clock(l, d.sunrise)}</span>
-                                        <span>"☾ " {i18n::clock(l, d.sunset)}</span>
+                                        <span>"☀ " {sun_clock(l, &d, d.sunrise)}</span>
+                                        <span>"☾ " {sun_clock(l, &d, d.sunset)}</span>
                                         <span class="bad-text">{rahu_text}</span>
                                     </span>
                                 </span>

@@ -45,6 +45,9 @@ fn generator_output_validates_against_schemas() {
         build_year(&eph, &rules, c, 2027),
     ];
 
+    for p in festivals::load_profiles(&info).unwrap() {
+        check("Profile", &serde_json::to_value(&p).unwrap());
+    }
     check("Cities", &serde_json::to_value(CITIES.to_vec()).unwrap());
     check("Festivals", &serde_json::to_value(&info).unwrap());
     check(

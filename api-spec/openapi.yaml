@@ -45,6 +45,17 @@ paths:
           content:
             application/json:
               schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/Festivals" }
+  /api/v1/profiles/pushtimarg-nathdwara.json:
+    get:
+      summary: Pushtimarg - Nathdwara Tippani profile (needs_review)
+      description: Dates recorded as facts with source links, for comparison. Until `status` is `verified` no date here is the haveli's confirmed date; `parana` is present only where separately sourced.
+      operationId: getPushtimargProfile
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/Profile" }
   /api/v1/{city}/today.json:
     get:
       summary: Build day plus six following days (widgets, bots)

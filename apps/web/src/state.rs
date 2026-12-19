@@ -213,6 +213,9 @@ pub struct AppState {
     /// Sunrise and sunset method: `auto` (upper edge of the Sun, the default) or `centre` (centre of the disc, also
     /// moves moonrise and moonset); stored as `kc_sun` when not the default.
     pub sun: RwSignal<String>,
+    /// Tradition profile: `auto` (standard, Smarta) or `pushtimarg` (Nathdwara Tippani, needs review); stored as
+    /// `kc_profile` when not the default.
+    pub profile: RwSignal<String>,
 }
 
 /// The language named by a `?lang=` query parameter, when it is one of ours.
@@ -275,6 +278,7 @@ impl AppState {
             text: RwSignal::new(pref_of("kc_text", &["large", "xl"])),
             digits: digits_sig,
             sun: RwSignal::new(pref_of("kc_sun", &["centre"])),
+            profile: RwSignal::new(pref_of("kc_profile", &["pushtimarg"])),
         }
     }
 

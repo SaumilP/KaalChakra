@@ -1,5 +1,6 @@
-//! Settings page: language, city, festival traditions, theme and motion. Everything chosen here is kept on this
-//! device only (`kc_lang`, `kc_city`, and `kc_theme`, `kc_motion`, `kc_text` and `kc_digits` when they differ from "match my device").
+//! Settings page: language, city, festival traditions, tradition profile, theme and motion. Everything chosen here is
+//! kept on this device only (`kc_lang`, `kc_city`, and `kc_theme`, `kc_motion`, `kc_text`, `kc_digits`, `kc_sun` and
+//! `kc_profile` when they differ from "match my device").
 
 use crate::components::filters::FilterBar;
 use crate::state::{AppState, Filters};
@@ -43,6 +44,7 @@ pub fn SettingsView() -> impl IntoView {
             "kc_text",
             "kc_digits",
             "kc_sun",
+            "kc_profile",
         ] {
             remove_pref(key);
         }
@@ -53,6 +55,7 @@ pub fn SettingsView() -> impl IntoView {
         s.text.set("auto".to_string());
         s.digits.set("auto".to_string());
         s.sun.set("auto".to_string());
+        s.profile.set("auto".to_string());
         s.filters.set(Filters::default());
         done.set(true);
         s.announce.set(t(Lang::Gu, "set_reset_done").to_string());
@@ -107,6 +110,12 @@ pub fn SettingsView() -> impl IntoView {
                 {choice(s, s.text, &[("auto", "text_std"), ("large", "text_large"), ("xl", "text_xl")], "set_text")}
                 <h3>{move || t(s.lang.get(), "set_digits")}</h3>
                 {choice(s, s.digits, &[("auto", "digits_native"), ("ascii", "digits_ascii")], "set_digits")}
+            </section>
+            <section class="card profile-set">
+                <h3>{move || t(s.lang.get(), "prof_title")}</h3>
+                {choice(s, s.profile, &[("auto", "prof_none"), ("pushtimarg", "prof_pushti")], "prof_title")}
+                <p class="muted">{move || t(s.lang.get(), "prof_intro")}</p>
+                <p class="muted"><strong>{move || t(s.lang.get(), "prof_review")}</strong></p>
             </section>
             <section class="card sun-set">
                 <h3>{move || t(s.lang.get(), "set_sun")}</h3>

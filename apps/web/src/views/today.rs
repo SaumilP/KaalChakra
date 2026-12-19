@@ -40,6 +40,7 @@ pub fn TodayView() -> impl IntoView {
                         </span>
                         <span aria-hidden="true">"⇄"</span>
                     </button>
+                    {crate::components::why::why_link(s)}
                 </p>
                 {resource_view(s, ahead, 6, move |days| {
                     let _ = (s.lang.get(), s.filters.get());
@@ -61,17 +62,8 @@ pub fn TodayView() -> impl IntoView {
                     })
                 })}
             </div>
-            <details class="why-time card">
-                <summary>{move || t(s.lang.get(), "why_time")}</summary>
-                <p>
-                    {move || {
-                        let l = s.lang.get();
-                        let id = s.city.get();
-                        let name = calendar_data::city(&id).map(|c| city_name(c, l)).unwrap_or("");
-                        t(l, "why_time_body").replace("{city}", name).replace("{tz}", tz_of(&id))
-                    }}
-                </p>
-            </details>
+            {crate::components::why::profile_card(s)}
+            {crate::components::why::why_panel(s, ahead)}
             <section class="upcoming">
                 <h3>{move || t(s.lang.get(), "upcoming")}</h3>
                 {move || match ahead.get() {

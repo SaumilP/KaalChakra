@@ -44,15 +44,6 @@ fn runs_of(days: &[DayRecord], id: &str, from: &str) -> Vec<Run> {
     out
 }
 
-fn long_date(l: i18n::Lang, date: &str) -> String {
-    format!(
-        "{} {} {}",
-        i18n::number(l, day_of(date) as i64),
-        i18n::gregorian_month(l, month_of(date)),
-        i18n::number(l, year_of(date) as i64)
-    )
-}
-
 fn lunar_text(l: i18n::Lang, d: &DayRecord) -> String {
     format!(
         "{} {} {}",
@@ -230,7 +221,7 @@ fn page(
                 </div>
                 <div>
                     <dt>{t(l, "sunrise")}</dt>
-                    <dd>{i18n::clock(l, d.sunrise)}</dd>
+                    <dd>{sun_clock(l, d, d.sunrise)}</dd>
                 </div>
             </dl>
         }

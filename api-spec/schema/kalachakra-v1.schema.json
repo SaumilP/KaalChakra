@@ -1024,6 +1024,158 @@
           "description": "Minutes since local midnight when the Moon enters the next sign."
         }
       }
+    },
+    "ProfileSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "label",
+        "date"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "haveli",
+            "press",
+            "community",
+            "iskcon",
+            "computed"
+          ],
+          "description": "`haveli` is the temple's own Tippani; `press` a report of the haveli's date; `community` a listing that names no haveli; `iskcon` comparison only; `computed` is KaalChakra's own rule, not a source."
+        },
+        "label": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "Profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name_en",
+        "name_gu",
+        "status",
+        "validated_cities",
+        "entries"
+      ],
+      "description": "A named tradition profile (for example Pushtimarg - Nathdwara Tippani). `status` is `needs_review` until a haveli reviewer signs it off.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name_en": {
+          "type": "string"
+        },
+        "name_gu": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "needs_review",
+            "verified"
+          ]
+        },
+        "validated_cities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "City ids for which fasting dates and parana windows are validated. Empty while nothing is verified."
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "year",
+              "name_en",
+              "name_gu",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "ekadashi",
+                  "utsav"
+                ]
+              },
+              "rule_id": {
+                "type": "string"
+              },
+              "year": {
+                "type": "integer"
+              },
+              "name_en": {
+                "type": "string"
+              },
+              "name_gu": {
+                "type": "string"
+              },
+              "haveli": {
+                "$ref": "#/$defs/ProfileSource",
+                "description": "The haveli's own published date; absent until recorded."
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ProfileSource"
+                },
+                "description": "Other references, for comparison only."
+              },
+              "parana": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "city",
+                  "from",
+                  "to",
+                  "source"
+                ],
+                "description": "A separate fact with its own source; never derived from the fasting date.",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "from": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/ProfileSource"
+                  }
+                }
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "needs_review",
+                  "verified"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

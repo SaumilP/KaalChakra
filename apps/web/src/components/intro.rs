@@ -255,8 +255,8 @@ pub fn today_card(s: AppState, d: &DayRecord) -> impl IntoView {
             </span>
             <span class="hero-city">"⌖ " {city}</span>
             <span class="hero-sun">
-                <span><b>{t(l, "sunrise")}</b>" "{i18n::clock(l, d.sunrise)}</span>
-                <span><b>{t(l, "sunset")}</b>" "{i18n::clock(l, d.sunset)}</span>
+                <span><b>{t(l, "sunrise")}</b>" "{sun_clock(l, d, d.sunrise)}</span>
+                <span><b>{t(l, "sunset")}</b>" "{sun_clock(l, d, d.sunset)}</span>
             </span>
             <span class="chips wrap">{super::chips(&fests, l)}</span>
         </button>
@@ -567,7 +567,7 @@ pub fn quicklinks(s: AppState) -> impl IntoView {
 pub fn now_strip(s: AppState, d: &DayRecord) -> impl IntoView {
     use calendar_data::muhurat;
     let l = s.lang.get();
-    if d.date != s.today_iso.get_untracked() {
+    if d.date != s.today_iso.get_untracked() || d.polar.is_some() {
         return ().into_any();
     }
     let tz = calendar_data::city(&s.city.get_untracked())

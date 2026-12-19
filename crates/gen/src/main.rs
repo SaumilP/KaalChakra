@@ -151,6 +151,12 @@ fn main() {
             api.join("festivals.json"),
             serde_json::to_vec(&info).unwrap(),
         );
+        for p in festivals::load_profiles(&info).expect("profiles") {
+            write(
+                api.join(format!("profiles/{}.json", p.id)),
+                serde_json::to_vec(&p).unwrap(),
+            );
+        }
         write(
             api.join("meta.json"),
             serde_json::to_vec(&serde_json::json!({

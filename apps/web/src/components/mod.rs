@@ -13,6 +13,7 @@ pub mod share;
 pub mod sky;
 mod sky_art;
 pub mod topbar;
+pub mod why;
 
 use crate::state::{AppState, Filters, Fresh};
 use crate::util::*;

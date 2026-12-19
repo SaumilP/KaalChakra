@@ -311,6 +311,31 @@ pub fn chip_class(f: &FestivalInfo) -> &'static str {
 }
 
 /// UI label: the main table first, then the web-specific table.
+/// `12 June 2026` in the language's month name and digits.
+pub fn long_date(l: Lang, date: &str) -> String {
+    format!(
+        "{} {} {}",
+        i18n::number(l, day_of(date) as i64),
+        i18n::gregorian_month(l, month_of(date)),
+        i18n::number(l, year_of(date) as i64)
+    )
+}
+
+/// Fetch a tradition profile (`api/v1/profiles/{id}.json`).
+pub async fn fetch_profile(id: &str) -> Result<calendar_data::profile::Profile, String> {
+    fetch(format!("/api/v1/profiles/{id}.json")).await
+}
+
+/// Clock text for a time that depends on sunrise or sunset. On polar days (midnight sun or polar night) there is no
+/// real sunrise or sunset, so it says so instead of showing the nominal 06:00 and 18:00 the data carries.
+pub fn sun_clock(lang: Lang, d: &calendar_data::DayRecord, minutes: i32) -> String {
+    if d.polar.is_some() {
+        t(lang, "sun_na").to_string()
+    } else {
+        i18n::clock(lang, minutes)
+    }
+}
+
 pub fn t(lang: Lang, key: &'static str) -> &'static str {
     let v = i18n::ui(lang, key);
     if v == key {

@@ -3,6 +3,12 @@
 Notable changes per release. Dates in the calendar data are described in `docs/REVIEW.md`; this file covers the app.
 
 ## Unreleased
+- Trust: a "Why this date or time?" link on Today (city and time zone, local date, method, tradition, and a link to how each
+  observance is decided); days with no sunrise or sunset (midnight sun, polar night) show "Not available" instead of nominal
+  times; browser tests for rapid city switches on Today, Week and Choghadiya and for London daylight-saving days.
+- New, off by default and marked **needs review**: a "Pushtimarg - Nathdwara Tippani" tradition profile in Settings
+  (`kc_profile`). It lists dates as facts with source links, never presents a comparison date as the haveli's, and shows no
+  parana window until one is validated. `docs/REVIEW.md` lists what a haveli reviewer must confirm.
 - Better sharing: the phone's share sheet now attaches the day's picture card with the message as its caption, there is a
   "Save picture" button and an "Invite friends" share (brand picture, a short invitation and the site link), and every message
   ends with an invitation in the sender's language. Shared links carry the language (`/?lang=mr`), so a Marathi share opens in
