@@ -3,6 +3,8 @@
 Notable changes per release. Dates in the calendar data are described in `docs/REVIEW.md`; this file covers the app.
 
 ## Unreleased
+- Small phones: choghadiya time rows wrap instead of running into the colour dot and name, and the Explore tiles stack the icon
+  above the text so long names (Choghadiya, Nakshatra) stay inside their card.
 - Vaishnav community: a new **Vaishnav** filter on the month and festival views (all nine languages) for Vaishnav and Pushtimarg
   observances and every Ekadashi, plus five festivals the standard list lacked (Gopashtami, Snan Yatra, Pavitra Dwadashi, Vaman
   Dwadashi, Shri Gusainji Prakatyotsav). Festival pages and the Tippani notes now show text and a picture copied from

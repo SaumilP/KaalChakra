@@ -775,7 +775,8 @@ h1,h2,h3{text-wrap:balance}
 .cho-ico .ico-svg{width:22px;height:22px}
 .cho-span{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .cho-body{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:var(--s-5);align-items:center}
-@container (max-width:560px){.cho-body{grid-template-columns:1fr;justify-items:center}.cho-table{width:100%}.cr{grid-template-columns:auto minmax(0,1fr);gap:14px}.ct{white-space:nowrap}}
+@container (max-width:560px){.cho-body{grid-template-columns:1fr;justify-items:center}.cho-table{width:100%}.cr{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.ct{overflow-wrap:anywhere}.cn{white-space:nowrap}}
+@container (max-width:440px){.cr{grid-template-columns:minmax(0,1fr);gap:2px}}
 .cho-ring{width:100%;max-width:260px;height:auto}
 .cs{stroke:var(--surface);stroke-width:2}
 .cl{font-size:12.5px;font-weight:700;fill:#242D35;font-family:var(--f-display)}
@@ -1256,3 +1257,11 @@ h1,h2,h3{text-wrap:balance}
 .src-line{margin-top:.6rem}
 .src-more{margin-top:.4rem}
 .src-more>summary{cursor:pointer;font-weight:600}
+
+/* narrow phones: explore tiles stack icon over text so long names (Choghadiya, Nakshatra) never spill out of the card */
+.tile{grid-template-columns:auto minmax(0,1fr)}
+.tile-t{overflow-wrap:anywhere;min-width:0}
+@media (max-width:480px){
+  .view-explore .tile{grid-template-columns:minmax(0,1fr);grid-template-areas:"i" "t" "d";grid-template-rows:auto;row-gap:6px;padding:14px;align-items:start}
+  .tile-t{font-size:var(--t-md)}
+}
