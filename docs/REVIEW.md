@@ -207,3 +207,31 @@ after 2026.
 - Name-start letters per rashi (ગ.શ.સ.ષ. for Kumbh, દ.ચ.ઝ.થ. for Meen were checked against the 17 Dec 2026 Gujarat Samachar panchang; the other ten follow the usual Gujarati almanac scheme and are unverified). They are shown in Gujarati script in every language.
 - Rashi names for hi, mr, bn, ta, te, kn, ml are standard names, not reviewed by native readers.
 - Disc-centre sunrise for Ahmedabad on 17 Dec 2026 is 7:15 (paper 7:16), sunset 17:56 (paper 17:56). The remaining one minute is within the paper's rounding and reference-point uncertainty.
+
+## Observances added from a public calendar checklist (2026-12-19) — please verify
+
+Twenty-seven rules were added after comparing our catalogue with the observance *names* listed in a public Hindu calendar
+(names only; no dates, descriptions or text were copied, and the entries carry no source link). Each is computed by our own
+engine from tithi, month and paksha, or from the Sun's sign entry. All are `needs_review` (Gujarati wording) and their names
+in the seven other languages are machine drafts. Added: Mauni Amavasya, Sakat Chauth, Bhishma Ashtami, Sheetala Ashtami
+(Basoda), Yamuna Chhath, Parashurama Jayanti, Narada Jayanti, Shani Jayanti, Hariyali Teej, Kajari Teej, Maha Navami, Ahoi
+Ashtami, Chhath Puja, Kansa Vadh, Gita Jayanti, Vishwakarma Puja and the eleven Sankrantis other than Makar.
+
+Choices to confirm: Gujarat counts months Amanta, so a "Magha Krishna" north-Indian observance sits in the Pausha Krishna
+slot (Mauni Amavasya, Sakat Chauth), Sheetala Ashtami in Phalguna Krishna, Ahoi Ashtami in Ashwin Krishna, Kajari Teej in
+Shravan Krishna and Shani Jayanti in Vaishakha Krishna. Evening observances (Chhath, Ahoi, Parashurama) use the pradosh
+rule and moonrise ones (Sakat, Kajari) the moonrise rule; midday ones (Maha Navami, Kansa Vadh, Bhishma Ashtami) use madhyahna.
+
+A sanity comparison with the dates in the same public calendar for 2026 and 2027 (conventions differ, so nothing was forced):
+
+- **2026**: 18 of 20 compared dates agree. Kajari Teej: engine 30 Aug, listing 31 Aug. Kansa Vadh: engine 19 Nov, listing 20 Nov.
+- **2027**: 11 of 20 agree. The engine is one day later on Mauni Amavasya (6 Feb vs 5), Sakat Chauth (25 Jan vs 24), Bhishma
+  Ashtami (14 Feb vs 13), Sheetala Ashtami (30 Mar vs 29), Narada Jayanti (21 May vs 20), Ahoi Ashtami (22 Oct vs 21), Chhath
+  (4 Nov vs 3), Karka Sankranti (17 Jul vs 16, the same sunrise-day rule as Makar Sankranti) and Kumbha Sankranti (13 Feb vs 12).
+  Most of these are tithis that straddle sunrise or moonrise; which day to keep is a convention for a reviewer to decide.
+
+Not added, because the rule engine cannot express them or they are regional or dubious: Pongal and Onam (Tamil and Kerala
+solar or nakshatra festivals), Varalakshmi Vrat and Somavati Amavasya (weekday rules), Saraswati Avahan/Puja (nakshatra),
+Agastya Arghya, Gayatri Jayanti and Balarama Jayanti (tithi differs between traditions), the north-Indian Vat Savitri Vrat on
+Amavasya (Gujarat keeps Vat Purnima), Hanuman Janmotsava, Simhasta and Ardha Kumbha events (one-offs), and eclipses (already
+in the day data).

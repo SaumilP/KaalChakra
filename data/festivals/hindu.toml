@@ -715,3 +715,323 @@ tags = ["hindu", "vaishnav"]
 month = 9
 paksha = "krishna"
 tithi = 9
+
+[[festival]]
+id = "mauni_amavasya"
+name_gu = "મૌની અમાવસ્યા"
+name_en = "Mauni Amavasya"
+desc_gu = "માઘ (ઉત્તર ભારતીય ગણતરી) અમાસે મૌન વ્રત અને પવિત્ર સ્નાન."
+desc_en = "Silent fast and holy bathing on the Amavasya of Magha (north-Indian reckoning, Pausha Amavasya in Gujarat)."
+tags = ["hindu"]
+needs_review = true
+month = 10
+paksha = "krishna"
+tithi = 15
+
+[[festival]]
+id = "sakat_chauth"
+name_gu = "સકટ ચોથ"
+name_en = "Sakat Chauth"
+desc_gu = "માતાઓ સંતાનોના કલ્યાણ માટે ચંદ્રોદય સુધી ઉપવાસ કરે છે; ગણેશ પૂજન."
+desc_en = "Mothers fast until moonrise for their children's wellbeing, with Ganesha worship (Magha Krishna Chaturthi, north-Indian reckoning)."
+tags = ["hindu"]
+needs_review = true
+month = 10
+paksha = "krishna"
+tithi = 4
+at = "moonrise"
+
+[[festival]]
+id = "bhishma_ashtami"
+name_gu = "ભીષ્મ અષ્ટમી"
+name_en = "Bhishma Ashtami"
+desc_gu = "મહાભારતના ભીષ્મ પિતામહની સ્મૃતિમાં તર્પણ અને પૂજન; મહા સુદ આઠમ."
+desc_en = "Remembrance of Bhishma Pitamah of the Mahabharata with tarpan; Magha Shukla Ashtami."
+tags = ["hindu"]
+needs_review = true
+month = 11
+paksha = "shukla"
+tithi = 8
+at = "madhyahna"
+
+[[festival]]
+id = "sheetala_ashtami"
+name_gu = "શીતળા આઠમ (બાસોડા)"
+name_en = "Sheetala Ashtami (Basoda)"
+desc_gu = "શીતળા માતાનું પૂજન; આગલા દિવસે બનાવેલું ઠંડું ભોજન ખવાય છે."
+desc_en = "Worship of Sheetala Mata, with cold food cooked the previous day (Phalguna Krishna Ashtami in Gujarat, Chaitra Krishna Ashtami in the north)."
+tags = ["hindu"]
+needs_review = true
+month = 12
+paksha = "krishna"
+tithi = 8
+
+[[festival]]
+id = "yamuna_chhath"
+name_gu = "યમુના છઠ"
+name_en = "Yamuna Chhath"
+desc_gu = "યમુના નદીનું પૂજન; ચૈત્ર સુદ છઠ."
+desc_en = "Worship of the river Yamuna on Chaitra Shukla Shashthi."
+tags = ["hindu", "vaishnav"]
+needs_review = true
+month = 1
+paksha = "shukla"
+tithi = 6
+
+[[festival]]
+id = "parashurama_jayanti"
+name_gu = "પરશુરામ જયંતી"
+name_en = "Parashurama Jayanti"
+desc_gu = "ભગવાન વિષ્ણુના છઠ્ઠા અવતાર પરશુરામનો જન્મોત્સવ; વૈશાખ સુદ ત્રીજ."
+desc_en = "Birth anniversary of Parashurama, the sixth avatar of Vishnu; Vaishakha Shukla Tritiya, usually the day of Akshaya Tritiya."
+tags = ["hindu"]
+needs_review = true
+month = 2
+paksha = "shukla"
+tithi = 3
+at = "pradosh"
+
+[[festival]]
+id = "narada_jayanti"
+name_gu = "નારદ જયંતી"
+name_en = "Narada Jayanti"
+desc_gu = "દેવર્ષિ નારદ મુનિનો જન્મોત્સવ; વૈશાખ પૂર્ણિમા પછીનો દિવસ."
+desc_en = "Birth anniversary of the sage Narada, the day after Vaishakha Purnima."
+tags = ["hindu", "vaishnav"]
+needs_review = true
+month = 2
+paksha = "krishna"
+tithi = 1
+
+[[festival]]
+id = "shani_jayanti"
+name_gu = "શનિ જયંતી"
+name_en = "Shani Jayanti"
+desc_gu = "શનિદેવનો જન્મોત્સવ; અમાસે તેલ અને તલનું દાન, શનિ પૂજન."
+desc_en = "Birth anniversary of Shani Dev, on Amavasya (Vaishakha Amavasya in Gujarat, Jyeshtha Amavasya in the north)."
+tags = ["hindu", "gujarati"]
+needs_review = true
+month = 2
+paksha = "krishna"
+tithi = 15
+
+[[festival]]
+id = "hariyali_teej"
+name_gu = "હરિયાળી તીજ"
+name_en = "Hariyali Teej"
+desc_gu = "શ્રાવણ સુદ ત્રીજે શિવ-પાર્વતીના મિલનનું સ્ત્રીઓનું વ્રત; ઝૂલા અને લીલા રંગ."
+desc_en = "Women's festival of the reunion of Shiva and Parvati on Shravana Shukla Tritiya, with swings and green attire."
+tags = ["hindu"]
+needs_review = true
+month = 5
+paksha = "shukla"
+tithi = 3
+
+[[festival]]
+id = "kajari_teej"
+name_gu = "કજરી તીજ"
+name_en = "Kajari Teej"
+desc_gu = "શ્રાવણ વદ ત્રીજે સ્ત્રીઓનું વ્રત; લીમડાનું પૂજન અને ચંદ્રને અર્ઘ્ય."
+desc_en = "Women's vrat on Shravana Krishna Tritiya (Bhadrapada Krishna in the north), with neem worship and an offering to the Moon."
+tags = ["hindu"]
+needs_review = true
+month = 5
+paksha = "krishna"
+tithi = 3
+at = "moonrise"
+
+[[festival]]
+id = "maha_navami"
+name_gu = "મહા નોમ"
+name_en = "Maha Navami"
+desc_gu = "નવરાત્રિનો નવમો દિવસ; દેવી સિદ્ધિદાત્રીનું પૂજન અને હવન."
+desc_en = "The ninth day of Navratri, with worship of Goddess Siddhidatri and havan."
+tags = ["hindu", "gujarati"]
+needs_review = true
+month = 7
+paksha = "shukla"
+tithi = 9
+at = "madhyahna"
+
+[[festival]]
+id = "ahoi_ashtami"
+name_gu = "અહોઈ આઠમ"
+name_en = "Ahoi Ashtami"
+desc_gu = "માતાઓ સંતાનોના દીર્ઘાયુ માટે તારા દેખાય ત્યાં સુધી ઉપવાસ કરે છે; આસો વદ આઠમ."
+desc_en = "Mothers fast until stars appear for their children's long life; Ashwin Krishna Ashtami (Kartik Krishna in the north)."
+tags = ["hindu"]
+needs_review = true
+month = 7
+paksha = "krishna"
+tithi = 8
+at = "pradosh"
+
+[[festival]]
+id = "chhath_puja"
+name_gu = "છઠ પૂજા"
+name_en = "Chhath Puja"
+desc_gu = "સૂર્યદેવ અને છઠ્ઠી મૈયાનું વ્રત; અસ્ત થતા સૂર્યને અર્ઘ્ય. કારતક સુદ છઠ."
+desc_en = "Vrat for Surya and Chhathi Maiya, with an offering to the setting Sun; Kartik Shukla Shashthi."
+tags = ["hindu"]
+needs_review = true
+month = 8
+paksha = "shukla"
+tithi = 6
+at = "pradosh"
+
+[[festival]]
+id = "kansa_vadh"
+name_gu = "કંસ વધ"
+name_en = "Kansa Vadh"
+desc_gu = "શ્રીકૃષ્ણે મામા કંસનો વધ કર્યાનો દિવસ; કારતક સુદ દશમ."
+desc_en = "The day Krishna defeated his uncle Kansa; Kartik Shukla Dashami."
+tags = ["hindu", "vaishnav"]
+needs_review = true
+month = 8
+paksha = "shukla"
+tithi = 10
+at = "madhyahna"
+
+[[festival]]
+id = "gita_jayanti"
+name_gu = "ગીતા જયંતી"
+name_en = "Gita Jayanti"
+desc_gu = "કુરુક્ષેત્રમાં શ્રીકૃષ્ણે અર્જુનને ગીતાનો ઉપદેશ આપ્યાનો દિવસ; માગશર સુદ અગિયારસ."
+desc_en = "The day Krishna taught the Bhagavad Gita to Arjuna at Kurukshetra; Margashirsha Shukla Ekadashi."
+tags = ["hindu", "vaishnav"]
+needs_review = true
+month = 9
+paksha = "shukla"
+tithi = 11
+
+[[festival]]
+id = "vishwakarma_puja"
+name_gu = "વિશ્વકર્મા પૂજા"
+name_en = "Vishwakarma Puja"
+desc_gu = "સર્જક દેવ વિશ્વકર્માનું પૂજન; કારીગરો ઓજારો અને યંત્રોની પૂજા કરે છે. કન્યા સંક્રાંતિ."
+desc_en = "Worship of Vishwakarma, the divine architect, when craftsmen honour their tools and machines; on Kanya Sankranti."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 6
+
+[[festival]]
+id = "mesha_sankranti"
+name_gu = "મેષ સંક્રાંતિ"
+name_en = "Mesha Sankranti"
+desc_gu = "સૂર્યનો મેષ રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Mesha; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 1
+
+[[festival]]
+id = "vrishabha_sankranti"
+name_gu = "વૃષભ સંક્રાંતિ"
+name_en = "Vrishabha Sankranti"
+desc_gu = "સૂર્યનો વૃષભ રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Vrishabha; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 2
+
+[[festival]]
+id = "mithuna_sankranti"
+name_gu = "મિથુન સંક્રાંતિ"
+name_en = "Mithuna Sankranti"
+desc_gu = "સૂર્યનો મિથુન રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Mithuna; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 3
+
+[[festival]]
+id = "karka_sankranti"
+name_gu = "કર્ક સંક્રાંતિ"
+name_en = "Karka Sankranti"
+desc_gu = "સૂર્યનો કર્ક રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Karka; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 4
+
+[[festival]]
+id = "simha_sankranti"
+name_gu = "સિંહ સંક્રાંતિ"
+name_en = "Simha Sankranti"
+desc_gu = "સૂર્યનો સિંહ રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Simha; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 5
+
+[[festival]]
+id = "kanya_sankranti"
+name_gu = "કન્યા સંક્રાંતિ"
+name_en = "Kanya Sankranti"
+desc_gu = "સૂર્યનો કન્યા રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Kanya; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 6
+
+[[festival]]
+id = "tula_sankranti"
+name_gu = "તુલા સંક્રાંતિ"
+name_en = "Tula Sankranti"
+desc_gu = "સૂર્યનો તુલા રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Tula; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 7
+
+[[festival]]
+id = "vrishchika_sankranti"
+name_gu = "વૃશ્ચિક સંક્રાંતિ"
+name_en = "Vrishchika Sankranti"
+desc_gu = "સૂર્યનો વૃશ્ચિક રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Vrishchika; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 8
+
+[[festival]]
+id = "dhanu_sankranti"
+name_gu = "ધનુ સંક્રાંતિ"
+name_en = "Dhanu Sankranti"
+desc_gu = "સૂર્યનો ધનુ રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Dhanu; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 9
+
+[[festival]]
+id = "kumbha_sankranti"
+name_gu = "કુંભ સંક્રાંતિ"
+name_en = "Kumbha Sankranti"
+desc_gu = "સૂર્યનો કુંભ રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Kumbha; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 11
+
+[[festival]]
+id = "meena_sankranti"
+name_gu = "મીન સંક્રાંતિ"
+name_en = "Meena Sankranti"
+desc_gu = "સૂર્યનો મીન રાશિમાં પ્રવેશ; દિવસ ખગોળીય સંક્રમણ મુજબ."
+desc_en = "The Sun enters Meena; the exact day follows the astronomical transit."
+tags = ["hindu", "gujarati"]
+needs_review = true
+kind = "solar"
+sankranti = 12
