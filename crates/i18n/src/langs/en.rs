@@ -307,7 +307,6 @@ pub static DATA: Data = Data {
         ("prof_note_rare", "Comes only in some years"),
         ("prof_note_parana", "Parana before"),
         ("prof_notes_source", "Nathdwara Tippani VS 2083"),
-        ("content_from", "From the Pushtimarg site"),
         ("content_source", "Source"),
         ("content_open", "Open the original page"),
         ("content_notice", "Copied from pushtimarg.net, which states no licence. It is not covered by the KaalChakra licence, is shown with its source and will be removed on request. English only."),

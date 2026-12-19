@@ -64,7 +64,7 @@ pushtimarg.net) to be copied, with their pictures, and shown with their source a
 - **Licence status: unknown.** pushtimarg.net publishes no terms and no licence, so this text and these pictures are not
   covered by the project's AGPL licence and are not claimed by KaalChakra. They are third-party works copied on the owner's
   instruction. A test pins the `licence` field to `unknown...` and every page to its source link.
-- Shown: on the festival page (`#/festival/<id>`, card "From the Pushtimarg site") and, expandable, under the Tippani notes in
+- Shown: on the festival page (`#/festival/<id>`, source card) and, expandable, under the Tippani notes in
   the profile card. Always with "Open the original page" and the notice. English only (no translation).
 - Take-down: remove a page's entry in the TOML and its picture file, or empty both files; the app handles an absent page.
 - Not copied: ISKCON material (no source chosen yet), audio kirtans and aarti links on the pages.

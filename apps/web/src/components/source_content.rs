@@ -60,7 +60,6 @@ pub fn festival_card(
     (!pages.is_empty()).then(|| {
         view! {
             <section class="card fd-wide src-card">
-                <h2>{t(l, "content_from")}</h2>
                 {pages}
                 <p class="muted">{t(l, "content_notice")}</p>
             </section>
