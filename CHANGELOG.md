@@ -3,6 +3,11 @@
 Notable changes per release. Dates in the calendar data are described in `docs/REVIEW.md`; this file covers the app.
 
 ## Unreleased
+- Vaishnav community: a new **Vaishnav** filter on the month and festival views (all nine languages) for Vaishnav and Pushtimarg
+  observances and every Ekadashi, plus five festivals the standard list lacked (Gopashtami, Snan Yatra, Pavitra Dwadashi, Vaman
+  Dwadashi, Shri Gusainji Prakatyotsav). Festival pages and the Tippani notes now show text and a picture copied from
+  pushtimarg.net (35 pages, English only) with the source link and a notice; that site states no licence, so the copies are
+  third-party content and are removed on request. See `docs/tippani.md`.
 - Pushtimarg - Nathdwara profile (still **needs review**): 26 Ekadashis and 21 utsavs now carry the haveli's own date from the
   Nathdwara Tippani for VS 2083 (Mar 2026 to Apr 2027), shown beside ISKCON's and our computed date, with the places they
   disagree. New day-by-day notes (`profiles/pushtimarg-nathdwara-days.json`: Hindi as published, Gujarati and English drafts,

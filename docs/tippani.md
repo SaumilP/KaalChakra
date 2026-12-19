@@ -54,3 +54,19 @@ this app are the engine's Smarta sunrise dates unless a profile says otherwise, 
 Hindi is kept as published. Gujarati and English are drafts by Claude (`claude_draft`). Notes tied to an engine festival
 (`rule_id`) show that festival's translated name in all nine languages elsewhere in the app; note texts themselves are
 Hindi, Gujarati and English only, and other languages show English.
+
+## Copied content (pushtimarg.net pages and pictures)
+On 2026-12-19 the owner asked for the pages the Tippani links to (26 festival pages and 9 personality pages of
+pushtimarg.net) to be copied, with their pictures, and shown with their source and link.
+- Data: `data/content/pushtimarg-pages.toml` (English text as the site gives it, cleaned of page furniture, with `source_url`
+  and `rule_ids`), pictures re-encoded to at most 560 px in `apps/web/assets/content/pushtimarg/`, API
+  `/api/v1/content/pushtimarg.json`. Day notes list the pages that explain them in `content`.
+- **Licence status: unknown.** pushtimarg.net publishes no terms and no licence, so this text and these pictures are not
+  covered by the project's AGPL licence and are not claimed by KaalChakra. They are third-party works copied on the owner's
+  instruction. A test pins the `licence` field to `unknown...` and every page to its source link.
+- Shown: on the festival page (`#/festival/<id>`, card "From the Pushtimarg site") and, expandable, under the Tippani notes in
+  the profile card. Always with "Open the original page" and the notice. English only (no translation).
+- Take-down: remove a page's entry in the TOML and its picture file, or empty both files; the app handles an absent page.
+- Not copied: ISKCON material (no source chosen yet), audio kirtans and aarti links on the pages.
+- The `vaishnav` tag and the Vaishnav filter on the month and festival views cover the observances these pages explain,
+  every Ekadashi and five new rules (Gopashtami, Snan Yatra, Pavitra Dwadashi, Vaman Dwadashi, Gusainji Prakatyotsav).

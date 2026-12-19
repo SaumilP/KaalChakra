@@ -162,7 +162,7 @@ fn page(
 ) -> impl IntoView {
     let next = runs.first().cloned();
     let name = fest_name(f, l);
-    let tags: Vec<&'static str> = ["hindu", "gujarati", "jain", "vrat", "holiday"]
+    let tags: Vec<&'static str> = ["hindu", "gujarati", "jain", "vaishnav", "vrat", "holiday"]
         .into_iter()
         .filter(|t| f.tags.iter().any(|x| x == t))
         .collect();
@@ -297,6 +297,15 @@ fn page(
         })
         .collect_view();
 
+    // Copied Pushtimarg pages for this festival, with their source link (loaded after the page, optional).
+    let content = LocalResource::new(crate::components::source_content::fetch_content);
+    let fid = f.id.clone();
+    let source_card = move || {
+        content
+            .get()
+            .and_then(|r| r.ok())
+            .and_then(|c| crate::components::source_content::festival_card(l, &c, &fid))
+    };
     let related_view = (!related.is_empty()).then(|| {
         view! {
             <section class="card fd-wide">
@@ -412,6 +421,7 @@ fn page(
                 <h2>{t(l, "fd_names")}</h2>
                 <ul class="fd-names">{names}</ul>
             </section>
+            {source_card}
             {related_view}
         </div>
     }

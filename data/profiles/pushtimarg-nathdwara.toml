@@ -679,3 +679,58 @@ haveli = { kind = "haveli", label = "Nathdwara Tippani VS 2083 (Mandir Mandal), 
 references = [
   { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2027-03-23" },
 ]
+
+[[entry]]
+id = "gopashtami_2026"
+kind = "utsav"
+rule_id = "gopashtami"
+year = 2026
+status = "needs_review"
+haveli = { kind = "haveli", label = "Nathdwara Tippani VS 2083 (Mandir Mandal), PDF p.20, via pushtimarg.net", date = "2026-11-17", url = "https://pushtimarg.net/wp-content/uploads/2026/03/Tippni-2083-Final.pdf" }
+references = [
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-11-17" },
+]
+
+[[entry]]
+id = "snan_yatra_2026"
+kind = "utsav"
+rule_id = "snan_yatra"
+year = 2026
+status = "needs_review"
+haveli = { kind = "haveli", label = "Nathdwara Tippani VS 2083 (Mandir Mandal), PDF p.10, via pushtimarg.net", date = "2026-06-28", url = "https://pushtimarg.net/wp-content/uploads/2026/03/Tippni-2083-Final.pdf" }
+references = [
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-06-29" },
+]
+
+[[entry]]
+id = "pavitra_dwadashi_2026"
+kind = "utsav"
+rule_id = "pavitra_dwadashi"
+year = 2026
+status = "needs_review"
+haveli = { kind = "haveli", label = "Nathdwara Tippani VS 2083 (Mandir Mandal), PDF p.14, via pushtimarg.net", date = "2026-08-25", url = "https://pushtimarg.net/wp-content/uploads/2026/03/Tippni-2083-Final.pdf" }
+references = [
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-08-24" },
+]
+
+[[entry]]
+id = "vaman_dwadashi_2026"
+kind = "utsav"
+rule_id = "vaman_dwadashi"
+year = 2026
+status = "needs_review"
+haveli = { kind = "haveli", label = "Nathdwara Tippani VS 2083 (Mandir Mandal), PDF p.16, via pushtimarg.net", date = "2026-09-22", url = "https://pushtimarg.net/wp-content/uploads/2026/03/Tippni-2083-Final.pdf" }
+references = [
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2026-09-23" },
+]
+
+[[entry]]
+id = "gusainji_prakatyotsav_2027"
+kind = "utsav"
+rule_id = "gusainji_prakatyotsav"
+year = 2027
+status = "needs_review"
+haveli = { kind = "haveli", label = "Nathdwara Tippani VS 2083 (Mandir Mandal), PDF p.23, via pushtimarg.net", date = "2027-01-01", url = "https://pushtimarg.net/wp-content/uploads/2026/03/Tippni-2083-Final.pdf" }
+references = [
+  { kind = "computed", label = "KaalChakra computed, Smarta sunrise tithi, Ahmedabad (not a source)", date = "2027-01-01" },
+]

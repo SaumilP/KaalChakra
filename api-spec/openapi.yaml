@@ -67,6 +67,17 @@ paths:
           content:
             application/json:
               schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/TippaniDays" }
+  /api/v1/content/pushtimarg.json:
+    get:
+      summary: Pages copied from pushtimarg.net (festival and personality descriptions)
+      description: English text and a picture per page, copied at the owner's request. pushtimarg.net publishes no licence, so these are third-party works, not covered by the project's licence; always show `source_url` with the text and remove on request. Picture paths are relative to the site root.
+      operationId: getPushtimargContent
+      responses:
+        "200":
+          description: Pages
+          content:
+            application/json:
+              schema: { $ref: "schema/kalachakra-v1.schema.json#/$defs/ContentPages" }
   /api/v1/{city}/today.json:
     get:
       summary: Build day plus six following days (widgets, bots)

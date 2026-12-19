@@ -1,10 +1,12 @@
 //! Tradition profiles loaded from `data/profiles/*.toml` (see `calendar_data::profile`).
 
+use calendar_data::content::ContentPages;
 use calendar_data::profile::{DayNote, DayNotes, Profile, ProfileEntry, TippaniSource};
 use calendar_data::FestivalInfo;
 use serde::Deserialize;
 
 const PUSHTIMARG: &str = include_str!("../../../data/profiles/pushtimarg-nathdwara.toml");
+const PUSHTIMARG_CONTENT: &str = include_str!("../../../data/content/pushtimarg-pages.toml");
 const PUSHTIMARG_DAYS: &str = include_str!("../../../data/tippani/nathdwara-vs2083.toml");
 
 #[derive(Deserialize)]
@@ -63,5 +65,20 @@ pub fn load_day_notes() -> Result<Vec<DayNotes>, toml::de::Error> {
         profile: "pushtimarg-nathdwara".into(),
         source: f.source,
         days,
+    }])
+}
+
+#[derive(Deserialize)]
+struct ContentFile {
+    source: calendar_data::content::ContentSource,
+    page: Vec<calendar_data::content::ContentPage>,
+}
+
+/// Pages copied from pushtimarg.net (with source links), keyed by source id in the returned list.
+pub fn load_content() -> Result<Vec<ContentPages>, toml::de::Error> {
+    let f: ContentFile = toml::from_str(PUSHTIMARG_CONTENT)?;
+    Ok(vec![ContentPages {
+        source: f.source,
+        pages: f.page,
     }])
 }

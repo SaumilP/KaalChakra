@@ -12,6 +12,7 @@ pub struct Filters {
     pub hindu: bool,
     pub gujarati: bool,
     pub jain: bool,
+    pub vaishnav: bool,
     pub vrat: bool,
     pub holiday: bool,
 }
@@ -22,6 +23,7 @@ impl Default for Filters {
             hindu: true,
             gujarati: true,
             jain: true,
+            vaishnav: true,
             vrat: true,
             holiday: true,
         }
@@ -36,10 +38,11 @@ impl Filters {
         if has("vrat") && !self.vrat {
             return false;
         }
-        if has("hindu") || has("gujarati") || has("jain") {
+        if has("hindu") || has("gujarati") || has("jain") || has("vaishnav") {
             (has("hindu") && self.hindu)
                 || (has("gujarati") && self.gujarati)
                 || (has("jain") && self.jain)
+                || (has("vaishnav") && self.vaishnav)
         } else if has("holiday") {
             self.holiday
         } else {

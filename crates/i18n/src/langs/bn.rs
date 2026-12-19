@@ -152,6 +152,7 @@ pub static DATA: Data = Data {
         ("hindu", "হিন্দু"),
         ("gujarati", "গুজরাটি"),
         ("jain", "জৈন"),
+        ("vaishnav", "বৈষ্ণব"),
         ("vrat", "ব্রত"),
         ("holiday", "ছুটি"),
         ("sunrise", "সূর্যোদয়"),
