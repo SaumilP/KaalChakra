@@ -307,7 +307,6 @@ pub static DATA: Data = Data {
         ("prof_note_rare", "કેટલાંક જ વર્ષોમાં આવે છે"),
         ("prof_note_parana", "પારણું ત્યાં સુધીમાં"),
         ("prof_notes_source", "નાથદ્વારા ટિપ્પણી વિ.સં. ૨૦૮૩"),
-        ("content_from", "પુષ્ટિમાર્ગ સાઇટ પરથી"),
         ("content_source", "સ્રોત"),
         ("content_open", "મૂળ પાનું ખોલો"),
         ("content_notice", "pushtimarg.net પરથી નકલ કરેલ; તેમણે કોઈ લાઇસન્સ જણાવ્યું નથી. તે KaalChakra ના લાઇસન્સમાં આવતું નથી, સ્રોત સાથે બતાવાય છે અને વિનંતી પર દૂર કરાશે. માત્ર અંગ્રેજીમાં."),

@@ -9,7 +9,8 @@ test("a festival page shows the copied Pushtimarg text with its source link, not
   await page.goto("/#/festival/ram_navami");
   const card = page.locator(".src-card");
   await expect(card).toBeVisible({ timeout: 20_000 });
-  await expect(card).toContainText("From the Pushtimarg site");
+  await expect(card).not.toContainText("From the Pushtimarg site");
+  await expect(card).toContainText("pushtimarg.net");
   await expect(card).toContainText("states no licence");
   const link = card.getByRole("link", { name: "Open the original page" });
   await expect(link).toHaveAttribute("href", "https://pushtimarg.net/festivals/rama-navami/");
