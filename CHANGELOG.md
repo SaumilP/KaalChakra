@@ -13,6 +13,7 @@ Notable changes per release. Dates in the calendar data are described in `docs/R
   "Save picture" button and an "Invite friends" share (brand picture, a short invitation and the site link), and every message
   ends with an invitation in the sender's language. Shared links carry the language (`/?lang=mr`), so a Marathi share opens in
   Marathi; link-preview pages exist in all nine languages, with picture cards in Gujarati, English, Hindi and Marathi.
+- Reminders card in Settings: builds a calendar file with day-before alerts, no account needed.
 - Flatpak packaging for Flathub (`packaging/flatpak`): manifest on the GNOME runtime, AppStream metainfo, desktop file, icons, CI build.
   Releases now attach the desktop payload tarball. Inside a Flatpak sandbox the app skips the tray (its library is not bundled).
 

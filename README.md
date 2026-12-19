@@ -46,18 +46,25 @@ feature, so accuracy comes first, and every build is checked against an independ
 - **Choghadiya** dial for day and night, plus Rahu Kaal and other muhurat windows
 - **Moon** page with phase and lunar details, and a **Nakshatra** page
 - Solar and lunar **eclipses** with local visibility and sutak start times
-- Polar-day handling (midnight sun and polar night) for far-north cities
+- Polar-day handling: cities with no sunrise or sunset on a day show "Not available" instead of made-up times
+- A **Why this date or time?** link on Today shows the city and time zone, the method and the tradition behind what you see
+- Sunrise method setting (upper edge or disc centre) and **Janma rashi**
 
 ### Festivals and vrat
 - Hindu, Gujarati, Jain, vrat and public-holiday tags with filters, so you only see what you observe
 - Ekadashi with Smarta and Vaishnava dates where they differ
 - Rule-based engine: each festival is a small declarative rule in `data/festivals/*.toml`, not a hand-typed date
-- Search across festivals, and **Learn** guides that explain the terms in plain language
+- Festival detail and celebration pages, with a colour for each tradition and nine languages
+- Search across festivals, and **Learn** guides (including choghadiya) that explain the terms in plain language
+- Optional **Pushtimarg - Nathdwara** profile in Settings, off by default and marked **needs review**. It lists dates with
+  source links and does not claim to be the haveli's own Tippani; no haveli date or parana window has been validated yet
+  (see [REVIEW.md](docs/REVIEW.md))
 
 ### Calendar views
 - Today, week, month, year and per-day detail pages
-- Time-of-day sky on the home screen that follows dawn, day, dusk and night in your city
-- Light and dark themes, optional motion, designed to be readable on a phone in sunlight
+- Welcome band on Today with a time-of-day sky that follows dawn, day, dusk and night in your city; festival symbols such as diyas or kites appear only on their own days
+- Light and dark themes (the footer and every static page follow your choice), optional motion, and a large-text Today, designed to be readable on a phone in sunlight
+- A5 print sheet for the month calendar
 
 ### Languages and regions
 - Gujarati, English, Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam and Bengali
@@ -68,8 +75,10 @@ feature, so accuracy comes first, and every build is checked against an independ
 ### For developers and communities
 - **Static API v1/v2** on any CDN: per-city year, month, today and next-festivals JSON, with an OpenAPI spec and JSON Schemas
 - **`.ics` feeds** for Google, Apple and Outlook calendars, per tradition, with optional reminder variants
-- **Share cards**: 1200x630 images of any day, in Gujarati or English, for WhatsApp and social posts
-- **Reminders core** shared by web, desktop and (soon) mobile shells
+- **Share cards**: 1200x630 images of any day for WhatsApp and social posts, in Gujarati, English, Hindi and Marathi
+  (other languages show the English card). The phone share sheet attaches the picture with your message, and there is
+  a Save picture button and an Invite friends share. Shared links keep the sender's language (`/?lang=mr`) in all nine languages
+- **Reminders**: a Settings card that builds a calendar file with day-before alerts, with no account, plus a reminders core shared by web, desktop and (soon) mobile shells
 
 ## A look around
 
@@ -93,7 +102,8 @@ feature, so accuracy comes first, and every build is checked against an independ
 | Platform | Status | How |
 | --- | --- | --- |
 | Web and installable PWA | Live | <https://kaal-chakra-kappa.vercel.app> |
-| Linux, macOS, Windows | Pre-release | [GitHub Releases](https://github.com/SaumilP/KaalChakra/releases), a Tauri app with offline data, tray summary and notifications |
+| Linux, macOS, Windows | Pre-release (0.2.0, unsigned) | [GitHub Releases](https://github.com/SaumilP/KaalChakra/releases), a Tauri app with offline data, tray summary and notifications |
+| Linux Flatpak | In progress | Packaging is in `packaging/flatpak`, built in CI; not on Flathub yet |
 | Calendar feeds | Live | Subscribe to `/ics/{city}/{tradition}.ics` in any calendar app, see [API](docs/API.md) |
 | Android and iOS | Planned | Native shells reuse the same core, see [PLAN](docs/PLAN.md) |
 | Widgets and WhatsApp | Planned | Powered by the static API, see [WhatsApp plan](docs/integrations/whatsapp.md) |
