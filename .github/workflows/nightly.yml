@@ -23,8 +23,8 @@ jobs:
       - name: Regenerate the oracle with the C Swiss Ephemeris and fail on drift
         run: |
           pip install pyswisseph
-          python3 scripts/gen_oracle.py
-          git diff --exit-code -- tests/oracle || { echo "::error::oracle CSV differs from the committed one"; exit 1; }
+          python3 scripts/gen_oracle.py "$RUNNER_TEMP/limbs.csv"
+          python3 scripts/compare_oracle.py tests/oracle/limbs_2016_2036.csv "$RUNNER_TEMP/limbs.csv"
       - name: Engine vs oracle (sun, moon, sunrise, sunset)
         run: cargo test --release -p astro --test oracle -- --nocapture
       - name: Panchang and festival date tests
