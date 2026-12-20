@@ -5,7 +5,7 @@
 | Layer | Where | Runs |
 | --- | --- | --- |
 | Unit and rule tests | `crates/*/src`, `crates/*/tests` | `check.sh`, CI `gate` |
-| Oracle (engine vs C Swiss Ephemeris) | `crates/astro/tests/oracle.rs`, `tests/oracle/*.csv` | `check.sh`; nightly regenerates the CSV with pyswisseph and fails on drift |
+| Oracle (engine vs C Swiss Ephemeris) | `crates/astro/tests/oracle.rs`, `tests/oracle/*.csv` | `check.sh`; nightly regenerates the CSV with pyswisseph and fails on drift beyond 1e-6 (`scripts/compare_oracle.py`) |
 | Festival date fixtures | `crates/gen/tests/festival_dates.rs` | `check.sh`, nightly |
 | Browser smoke | `scripts/smoke.mjs` | `check.sh --full`, CI `web` |
 | Playwright e2e | `tests/e2e/specs` | `check.sh --full`, CI `web` |
@@ -35,7 +35,7 @@ today, accessibility >= 0.95. Workstream A's targets are performance >= 0.9, acc
 the numbers in the same PR that reaches them.
 
 ## Nightly
-`nightly.yml` (02:17 UTC) regenerates the oracle with pyswisseph (fails if the committed CSV drifts), runs the 2016-2036
+`nightly.yml` (02:17 UTC) regenerates the oracle with pyswisseph (fails if the committed CSV drifts by more than 1e-6), runs the 2016-2036
 comparison, generates every city for 2016-2036, and runs `cargo audit` plus `cargo deny` advisories. A failure opens an issue
 
 
