@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: "{kalachakra-site,kaalchakra-desktop-*-unsigned,kaalchakra-desktop-dist-tarball}"
           path: assets
