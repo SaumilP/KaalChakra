@@ -29,4 +29,4 @@ name = "gen"
 path = "src/main.rs"
 
 [dev-dependencies]
-jsonschema = { version = "0.30", default-features = false }
+jsonschema = { version = "0.66", default-features = false }
